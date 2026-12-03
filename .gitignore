@@ -1,6 +1,8 @@
 .venv/
 papers/
 .cache/
+
+.cache
 .env
 assignment-2.md
 requests_and_responses.md
