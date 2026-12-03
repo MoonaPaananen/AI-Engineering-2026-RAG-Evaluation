@@ -11,7 +11,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="rag",  # placeholder: the library requires it, the assignment's curl example omits it
+    model="rag",
     messages=[{"role": "user", "content": "What is WOLF?"}],
 )
 
