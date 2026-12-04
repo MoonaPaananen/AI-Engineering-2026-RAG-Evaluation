@@ -1,7 +1,8 @@
+
 import json
 import sys
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 folder = Path(sys.argv[1] if len(sys.argv) > 1 else "responses")
 TOKEN_KEYS = ("prompt_tokens", "completion_tokens", "total_tokens")
@@ -32,11 +33,16 @@ for f in ("context", "generation"):
                 print(f"Warning: no {key} in {path.name}")
             else:
                 values[key].append(value)
+
     print(f"\n{f}:")
     for key, numbers in values.items():
         if not numbers:
             print(f"  {key}: no values found in '{folder}'")
         elif key == "latency_s":
-            print(f"  {key}: mean = {mean(numbers):.3f} s")
+            print(f"  {key}:")
+            print(f"    mean = {mean(numbers):.3f} s")
+            print(f"    median = {median(numbers):.3f} s")
+            print(f"    min = {min(numbers):.3f} s")
+            print(f"    max = {max(numbers):.3f} s")
         else:
             print(f"  {key}: mean = {mean(numbers):.1f}")

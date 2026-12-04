@@ -1,4 +1,4 @@
-# RAG Evaluation Results
+# Ragas Evaluation Results
 
 ## Single-hop questions
 

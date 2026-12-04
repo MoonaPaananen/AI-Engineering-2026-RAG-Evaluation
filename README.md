@@ -53,12 +53,16 @@ Existing response files are skipped. Remove them to run a test again.
 ```
 python latency_and_cost.py
 ```
+
+### Latency (s)
+
+| Request | Mean | Median | Min | Max
+|---|---|---|---|---|
+| Context retrieval | 0.887 |  0.808 | 0.721 | 3.793
+| Generation (includes retrieval) | 1.437 | 1.361 | 1.047 | 4.822
  
-| Request | Mean latency (s) |
-|---|---|
-| Context retrieval | 0.887 |
-| Generation (includes retrieval) | 1.437 |
- 
+### Token usage
+
 | Tokens per generation request | Mean |
 |---|---|
 | Prompt | 1620.9 |
