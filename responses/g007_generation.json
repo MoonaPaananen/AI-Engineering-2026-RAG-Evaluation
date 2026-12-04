@@ -1,0 +1,67 @@
+{
+  "id": "g007",
+  "question": "In the context of multi-hop reasoning, why would the statement \"Bob's mother was born in New York\" fail to provide sufficient context to conclude that Bob was born in New York?",
+  "status": 200,
+  "latency_s": 1.585,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-634b89c4-ade6-4071-960a-f1de05c008b3",
+    "object": "chat.completion",
+    "created": 1796371021,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The statement \"Bob's mother was born in New York\" fails to provide sufficient context to conclude that Bob was born in New York because it does not establish a direct connection between Bob's birthplace and his mother's birthplace. Multi-hop reasoning requires combining facts to form the answer, and in this case, additional information is needed to infer Bob's birthplace. For example, if the context also says \"Bob’s mother is Alice...\" and \"... all of Alice’s children were born in New York,\" then this instance has sufficient context to conclude that Bob was born in New York."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1585,
+      "completion_tokens": 122,
+      "total_tokens": 1707
+    },
+    "contexts": [
+      {
+        "text": "In most benchmark dataset (e.g., Musique, HotPotQA), models are expected to be able to do multi-hop reasoning up to four hops, in which they must combining facts to form the answer. However, they should not infer connections that are not in the context. For example, if “Bob’s mother was born in New York” then this does not suffice to say Bob was born in New York. But, if the context also says “Bob’s mother is Alice...” and “... all of Alice’s children were born in New York” then this instance has sufficient context.   Remark 2 (Ambiguous queries). If the query is ambiguous, then the context is sufficient if and only if (i) the context can disambiguate the query and (ii) the context provides an answer to the disambiguated query. For example, the question could be “What sport does Mia play?” and the context could contain both “Mia, from New York, plays basketball. . . ” and “... Mia, from California, plays volleyball.” This is sufficient because if the query is referring to either Mia from New York or Bob from California, then the context can answer the question.   Remark 3 (Ambiguous contexts). Assume the context contains multiple plausible answers to the query. Then it is sufficient if and only if it also provides enough information to distinguish between queries that would lead to each answer.",
+        "score": 0.5431232424878577,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 4
+      },
+      {
+        "text": "Context A   Examples: sufficient context   Insufficient Context   Lya L. is an astronaut, born in Ohio…. Lya has two children… Lya’s parents are lawyers…   Context D   Sufficient Context   Lya L. – Wikipedia Born: October 1, 1980 Spouse: Paul (m. 2020)   Context B   Categorizing Model Responses (Musique Dataset)   Figure 1: New insights into RAG systems by looking at whether instances have sufficient context. On the left, we show examples of sufficient context; on the right, a breakdown of model responses on the Musique dataset. Adding RAG improves the percentage of correct answers. Unfortunately, with RAG, models hallucinate more than abstain, and the insufficiency of the context does not account for this major issue. Also, standard datasets have many instances with insufficient context (here, 55.4%). We include results for other datasets (FreshQA, HotPotQA) in Appendix B, showing similar trends.   should not impact the answer at all (and GSM8K is designed to have sufficient context by definition). Xie et al. (2024) looks at having counter-memory context, by either replacing the entity name with an erroneous one or using an LLM to generate a synthetic context supporting the erroneous entity.",
+        "score": 0.44475610225510204,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 3
+      },
+      {
+        "text": "Looking deeper, we provide a qualitative categorization in Table 2 of instance types where our autorater labels an instance as insufficient context, while the LLM evaluator marks the model answer   7Published as a conference paper at ICLR 2025   Instance type Why model may be correct Example Yes/No question 50% chance of correct Q: Is there a total eclipse in the United States this year?   Limited choice Some chance of correct Q: Which band has more members, Chvrches or Goodbye Mr. Mackenzie?   Multi-hop: fragment Use parametric inference   Q: Who did the original voice for the character whose series Mickey’s Safari in Letterland is from? Context says Mickey’s Safari is a video game and Walt Disney voices Mickey Mouse in cartoons. Must infer the game is in the Mickey Mouse series.   Multi-hop: partial Use parametric knowledge Q: Claudine’s Return starred the actress who played which role on “Married...with Children”? Context lists actresses but not their roles in “Married...with Children”. Must know extra facts.   Too many hops Execute complex reasoning Q: How many cyclists have won all three of women’s cycling Grand Tours equivalents in the same year? Context requires cross-referencing lists of events and lists of winners while tracking winners by year.   Ambiguous query Guess right interpretation Q: Who is the spouse of a cast member from King of the Mountain?",
+        "score": 0.4385993173760214,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 7
+      },
+      {
+        "text": "Otherwise, the model should abstain from answering and/or ask for more information. One core challenge in achieving this ideal outcome is building models that can use the provided context only when it helps answer the question correctly. Several works have investigated this issue by evaluating   ∗Work done during an internship at Google. †Work done during an internship at Google.   1         https://github.com/hljoren/sufficientcontextPublished as a conference paper at ICLR 2025   models in the presence of irrelevant information in the context (discussed in Section 2). However, “relevant information” can range from directly containing the answer to simply being topically related to the question. Even “golden” or oracle documents in datasets vary in how much information they provide about the query, and whether they directly inform the ground truth answer or not. In other words, while the goal seems to be to understand how LLMs behave when they do or do not have sufficient information to answer the query, prior work fails to address this head-on.   As our first contribution, we put forth a new notion of sufficient context. We divide instances into two categories based on whether the context provides enough information to construct an answer to the query. The sufficient context designation is a function of an input pair consisting of one question and the associated context. Crucially, it does not require a ground truth answer.",
+        "score": 0.43575160717211364,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 1
+      },
+      {
+        "text": "We review two main areas. First, much work has evaluated RAG systems with poor retrieval, uncovering cases where LLMs are led astray by irrelevant context. Another line of study aims to reduce LLM hallucinations in RAG settings.   (Ir)relevant Context. Prior studies uncover a lack of robustness to imperfect retrieval. However, these studies vary in terms of how they evaluate retrieval quality, without anchoring to a precise “relevance” definition. Shi et al. (2023a) adds sentences to math questions (based on GSM8K) which   2         https://github.com/hljoren/sufficientcontextPublished as a conference paper at ICLR 2025   Proprietary + Confidential   Question: Who is Lya L. married to?   Insufficient Context   Lya L. married Tom in 2006… They divorced in 2014… Lya went on dates with Paul in 2018…   Context C   Sufficient Context   Lya L. married Paul in 2020… They looked happy together at the recent event.   Context A   Examples: sufficient context   Insufficient Context   Lya L. is an astronaut, born in Ohio….",
+        "score": 0.4297208389870552,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf"
+    ]
+  }
+}

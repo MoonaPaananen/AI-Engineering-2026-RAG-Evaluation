@@ -1,0 +1,42 @@
+{
+  "id": "g040",
+  "question": "...:.sdwefe ?",
+  "status": 200,
+  "latency_s": 0.773,
+  "attempts": 1,
+  "body": {
+    "query": "...:.sdwefe ?",
+    "contexts": [
+      {
+        "text": "Swe-bench: Can language models resolve real-world github issues?, 2024. URL https://arxiv.org/abs/2310.06770.   Luo, M., Jain, N., Singh, J., Tan, S., Patel, A., Wu, Q., Ariyak, A., Cai, C., Venkat, T., Zhu, S., Athiwaratkun, B., Roongta, M., Zhang, C., Li, L. E., Popa, R. A., Sen, K., and Stoica, I. Deepswe: Training a state-of-the-art coding agent from scratch by scaling rl. https://pretty-r adio-b75.notion.site/DeepSWE-Trainin g-a-Fully-Open-sourced-State-of-the -Art-Coding-Agent-by-Scaling-RL-22281 902c1468193aabbe9a8c59bbe33, 2025. Notion Blog.   Mhatre, S., Bajpai, Y., Gulwani, S., Murphy-Hill, E., and Soares, G. Swe-sharp-bench: A reproducible benchmark for c# software engineering tasks, 2025. URL https: //arxiv.org/abs/2511.02352.   Oliva, G. A., Rajbahadur, G.",
+        "score": 0.40595455583936224,
+        "source": "151 - SWE-rebench V2 Language-Agnostic SWE Task Collection at Scale.pdf",
+        "page": 10
+      },
+      {
+        "text": "Chowdhury, N., Aung, J., Shern, C. J., Jaffe, O., Sherburn, D., Starace, G., Mays, E., Dias, R., Aljubeh, M., Glaese, M., Jimenez, C. E., Yang, J., Ho, L., Patwardhan, T., Liu, K., and Madry, A. Introducing SWE-bench verified, 2024. URL https://openai.com/index/int roducing-swe-bench-verified/.   DeepSeek-AI, Liu, A., Mei, A., Lin, B., Xue, B., Wang, B., Xu, B., Wu, B., Zhang, B., Lin, C., Dong, C., Lu, C., Zhao, C., Deng, C., Xu, C., Ruan, C., Dai, D., Guo, D., Yang, D., Chen, D., Li, E., Zhou, F., Lin, F., Dai, F., Hao, G., Chen, G., Li, G., Zhang, H., Xu, H., Li, H., Liang, H., Wei, H., Zhang, H., Luo, H., Ji, H., Ding, H., Tang, H., Cao, H., Gao, H., Qu, H., Zeng, H., Huang, J., Li, J., Xu",
+        "score": 0.40041340594604224,
+        "source": "151 - SWE-rebench V2 Language-Agnostic SWE Task Collection at Scale.pdf",
+        "page": 9
+      },
+      {
+        "text": "We follow the official SWE-Bench-Pro Resolve Rate metric, defined as the percentage of tasks for which the agent’s proposed patch successfully passes all repository-provided tests without human intervention.1 Each trial is repeated with different random seeds for trajectory sampling to account for randomness in tool invocation and LLM responses. We report mean Resolve Rate (Pass@1) across three runs.   3.2 Main Results on SWE-Bench-Pro   BackboneModel Scaffold Resolve Rate (Pass@1)   Claude 4 Sonnet SWE-Agent (Yang et al., 2024) 42.7 CCA 45.5   Claude 4.5 Sonnet SWE-Agent 43.6 Live-SWE-Agent (Xia et al., 2025) 45.8 CCA 52.7   Claude 4.5 Opus Anthropic* 52.0 CCA 54.3   GPT-5.2 OpenAI* 56.0 CCA 59.0   Table 1 SWE-Bench-Pro public split comparison across scaffolds and backbone models. All methods share identical environments; improvements arise solely from the agent scaffolds. (* Anthropic’s proprietary scaffold, from Claude Opus 4.5 system card; * OpenAI’s proprietary scaffold, from GPT-5.2 report.)   Table 1 summarizes our main results on the SWE-Bench-Pro public split.",
+        "score": 0.39463777507794684,
+        "source": "123 - Confucius Code Agent An Open-sourced AI Software Engineer at Industrial Scale.pdf",
+        "page": 7
+      },
+      {
+        "text": "., Ge,   10         https://arxiv.org/abs/2512.02556        https://arxiv.org/abs/2509.16941        https://arxiv.org/abs/2509.16941        https://arxiv.org/abs/2508.03501        https://arxiv.org/abs/2506.10954        https://arxiv.org/abs/2506.10954        https://arxiv.org/abs/2310.06770        https://pretty-radio-b75.notion.site/DeepSWE-Training-a-Fully-Open-sourced-State-of-the-Art-Coding-Agent-by-Scaling-RL-22281902c1468193aabbe9a8c59bbe33        https://pretty-radio-b75.notion.site/DeepSWE-Training-a-Fully-Open-sourced-State-of-the-Art-Coding-Agent-by-Scaling-RL-22281902c1468193aabbe9a8c59bbe33        https://pretty-radio-b75.notion.site/DeepSWE-Training-a-Fully-Open-sourced-State-of-the-Art-Coding-Agent-by-Scaling-RL-22281902c1468193aabbe9a8c59bbe33",
+        "score": 0.3945536354626272,
+        "source": "151 - SWE-rebench V2 Language-Agnostic SWE Task Collection at Scale.pdf",
+        "page": 10
+      },
+      {
+        "text": "] NA 185 (37.00%) Amazon Q Developer [Amazon 2024] NA 128 (25.60%)   Composio SWEkit [Composio 2024] Claude 3.5 Sonnet 203 (40.60%) AutoCodeRover-v2 [AutoCodeRover 2024] GPT-4o 192 (38.40%) SWE-agent [Yang et al. 2024a] Claude 3.5 Sonnet 168 (33.60%)   GPT-4o 116 (23.20%) GPT-4 112 (22.40%)   Alibaba Lingma Agent [Lingma 2024] Lingma SWE-GPT 72b 144 (28.80%) AppMap Navie [AppMap 2024] GPT-4o 131 (26.20%)   Agentless GPT-4o 194 (38.80%) Agentless Claude 3.5 Sonnet (20241022) 254 (50.80%)   Similar to SWE-bench Lite-? and inspired by similar concerns in Section 6.1, OpenAI has produced a newly filtered dataset of SWE-bench Verified [Chowdhury et al. 2024] validated by human developers to ensure each issue has sufficient amounts of information to be solved. Table 6 shows   Proc. ACM Softw.",
+        "score": 0.39375782306947554,
+        "source": "045 - Agentless.pdf",
+        "page": 19
+      }
+    ]
+  }
+}

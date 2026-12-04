@@ -1,0 +1,67 @@
+{
+  "id": "g008",
+  "question": "How does Gemini 1.5 Pro perform as an autorater for sufficient context?",
+  "status": 200,
+  "latency_s": 1.497,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-8e54f73b-c1f5-426b-8c1a-98c83c531078",
+    "object": "chat.completion",
+    "created": 1796371024,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Gemini 1.5 Pro performs well as an autorater for sufficient context, achieving 93% accuracy on a human-annotated dataset. It outperforms other methods, including FLAMe and TRUE-NLI, and operates without needing a ground truth answer. Specifically, Gemini 1.5 Pro (1-shot) has high accuracy and balanced precision and recall, making it suitable for analyzing datasets and model responses. It is used as the main method in the analysis of RAG performance."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1588,
+      "completion_tokens": 102,
+      "total_tokens": 1690
+    },
+    "contexts": [
+      {
+        "text": "Best in column in bold.   Metrics: F1 Score Accuracy Precision Recall No GT Answer Methods Gemini 1.5 Pro (1-shot) 0.935 0.930 0.935 0.935 ✓ Gemini 1.5 Pro (0-shot) 0.878 0.870 0.885 0.871 ✓ FLAMe (fine-tune PaLM 24B) 0.892 0.878 0.853 0.935 ✓ TRUE-NLI (fine-tune T5 11B) 0.818 0.826 0.938 0.726 Contains GT 0.810 0.809 0.870 0.758   information in the context even if it is not sufficient (e.g., a named entity from the question often appears in the context). We evaluate methods’ abilities to classify sufficient context (binary labels).   Methods: Operating on Query-Context pairs. We use Gemini 1.5 Pro with either instructions (0-shot) or both instructions and a 1-shot example, held out from our dataset. FLAMe 24B is a general autorater model (Vu et al., 2024), but it has a small context window. For FLAMe, we divide the contexts into 1600 token chunks and ask whether each chunk is sufficient.",
+        "score": 0.5666090000748062,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 5
+      },
+      {
+        "text": "Assume the context contains multiple plausible answers to the query. Then it is sufficient if and only if it also provides enough information to distinguish between queries that would lead to each answer. For example, if the question is “What country does Ali live in?” and the context is “Ali lives in Paris” then this instance does not have sufficient context because it is not clear if Ali lives in Paris, France or Paris, Texas, USA. If the context further contains “This weekend, Ali took the train from Paris to Marseille.” Then this becomes sufficient because it is almost certain that Ali lives in France as one cannot take a train from Texas to France.   3.2 SUFFICIENT CONTEXT AUTORATER   Next, we consider automating the task of labeling whether instances have sufficient context or not. We investigate two questions: (1) Can today’s models achieve high accuracy on a challenging, human-annotated dataset? (2) How does an entailment model compare to general-purpose LLMs? To answer these questions, we evaluate methods on human-labeled data. Table 1 shows that Gemini 1.5 Pro can serve as an accurate autorater to label instances in terms of sufficient context. It achieves 93% accuracy, outperforms other methods, and operates without needing a ground truth answer.   Sufficient Context Labeled Dataset. Using the above definition, we construct gold labels for each (query, context) pair.",
+        "score": 0.5431873025378341,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 4
+      },
+      {
+        "text": "The sufficient context designation is a function of an input pair consisting of one question and the associated context. Crucially, it does not require a ground truth answer. Figure 1 shows examples and a breakdown of model responses after splitting the data based on sufficient vs. insufficient context. To divide the dataset, we use an LLM-based autorater to classify instances as sufficient or not. Here, an autorater is a model that evaluates instances based on a property, e.g., a sufficient context autorater.   Using our sufficient context autorater, we uncover new insights into LLM behavior and into existing benchmark datasets. First, we find models generate incorrect answers on a non-trivial fraction of instances that have sufficient context to answer the query. In other words, open-book QA cannot be solved by improving retrieval alone. Second, when given instances without sufficient context, models tend to hallucinate more than they abstain, especially for multi-hop questions. This finding complements prior work, which shows that LLMs are not robust to noisy retrieval (Yoran et al., 2024; Wu et al., 2024). Third, models generate correct answers in many cases, even when the provided context is insufficient. Surprisingly, this remains true after we filter out questions that the model answers correctly in a closed book (w/o RAG) setting. Together, our analysis deepens our understanding of RAG systems by revealing nuances in how models generate responses with retrieval.",
+        "score": 0.5241536364912457,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 2
+      },
+      {
+        "text": "Results. Table 1 shows that Gemini 1.5 Pro (1-shot) performs the best overall in terms of F1 score and accuracy. As expected, TRUE-NLI has higher precision and lower recall: it measures entailment, which implies sufficient context. FLAMe outperforms TRUE-NLI in F1 and accuracy, but lags behind Gemini (1-shot), likely because it is a smaller model. The Contains GT method works surprisingly well, indicating that the presence of a ground truth answer correlates with context sufficiency.   Discussion. In real-world scenarios, we cannot expect candidate answers when evaluating model performance. Hence, it is desirable to use a method that works using only the query and context. Among these methods, Gemini 1.5 Pro (1-shot) has high accuracy and balanced precision and recall. Therefore, we use it in Section 4 as our main method for analyzing datasets and model responses. Later, in Section 5.1, we use FLAMe as a computationally efficient autorater to provide a signal for selective generation. Our comparison with TRUE-NLI and Contains GT confirms that classifying sufficient context is a different (and more complex) task than determining entailment.   4 A NEW LENS ON RAG PERFORMANCE   We set out to understand RAG performance by looking at sufficient context.",
+        "score": 0.5230982620434442,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 5
+      },
+      {
+        "text": "Finally, we demonstrated a general-purpose selective generation method, which applies to Gemini, GPT, and Gemma, and can reduce hallucinations by 2–10% on queries that the model answers.   Limitations. Our analysis focuses on QA datasets, but summarization tasks also utilize context, which may or may not be sufficient. For example, models may behave differently on the prompt “Summarize the reviews of 5-star hotels in Mallorca” depending on whether the context mentions the hotel reviews, whether they are for 5-star hotels, etc. Another shortcoming is an exploration of how often different retrieval methods lead to sufficient context. Also to achieve the best performance, we could have used our autorater to iteratively judge whether to retrieve more or answer the question.   Future Work. One direction is a fine-grained sufficient context autorater, which outputs a score instead of a binary label. This could be useful for ranking contexts after the retrieval step. Another direction is to extend the definition of sufficient context to multi-modal RAG settings, such as for visual QA (images) or document QA (pdf files).",
+        "score": 0.5089724156095646,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 10
+      }
+    ],
+    "sources": [
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf"
+    ]
+  }
+}

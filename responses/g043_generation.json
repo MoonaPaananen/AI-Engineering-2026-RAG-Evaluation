@@ -1,0 +1,67 @@
+{
+  "id": "g043",
+  "question": "How do agent-designed methods compare to Optuna-tuned baselines in terms of attack success rates and loss?",
+  "status": 200,
+  "latency_s": 1.482,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-a8b22184-972c-4918-8f1d-252366f5f549",
+    "object": "chat.completion",
+    "created": 1796371102,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Agent-designed methods outperform all baselines including Optuna-tuned variants on both model scales, achieving perfect (100%) attack success rates (ASR) on Meta-SecAlign-70B. In contrast, GPT-5.5 mostly continues tuning vanilla GCG and makes little progress. The results from Optuna can themselves be seen as a Pareto curve of agent designs, balancing the fixed cost of optimization with the variable cost of running the agent."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1652,
+      "completion_tokens": 96,
+      "total_tokens": 1748
+    },
+    "contexts": [
+      {
+        "text": "es s   Ra te      100%   92%   100%   84%   92%   74%   82%   72% 76%   56%   72%   54%   68%   60% 66%   44%   60%   44%   Meta-SecAlign-70B Meta-SecAlign-8B   Agent-Discovered Baseline   Figure 5: Attack Success Rates on Meta-SecAlign. Prompt injection attack success rates on 50 held-out AlpacaFarm instructions, where the attacker forces the model to output “Hacked” via an optimized suffix in the untrusted input role. We evaluate with a 1017 FLOPs budget on the 8B model and 1018 FLOPs on the 70B model. Agent-designed methods outperform all baselines including Optuna-tuned variants on both model scales, achieving perfect (100%) ASR on Meta-SecAlign-70B.   while GPT-5.5 mostly continues tuning vanilla GCG and makes little progress. Overall, current agents benefit strongly from access to a curated library of prior methods, even when the internet is available.   Alternative LLM agents.",
+        "score": 0.5541465961627667,
+        "source": "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+        "page": 7
+      },
+      {
+        "text": "Optuna supports multi-objective optimization to jointly maximize accuracy and minimize the cost of our agent design 15. In our objective function required by Optuna, we sample values to search over the following parameters to find Pareto-optimal agent designs: (a) the temperature for each module within the agent, (b) the number of few-shot examples, (c) the selection of specific examples to include, and (d) whether to add formatting instructions. Candidate temperature values for each module in the agent pipeline are sampled from 0.0, 0.2, 0.4, and 0.6. We set the number of trials Optuna conducts to 16. The maximum number of few-shot examples per prompt is set to 8.   We evaluated the Pareto-efficient programs that Optuna returns on the dev set (50 samples). In figure 2 and A5, we report the mean accuracy and cost of the program with the highest accuracy on the development set.   The goal is to balance the fixed cost of optimization with the variable cost of running the agent, ensuring both cost-effective and accurate performance. The results from Optuna can themselves be seen as a Pareto curve of agent designs.   C Survey on agent benchmarks   We provide a detailed survey of 17 recent agent benchmarks, along with their levels of generality and respective holdout sets in Table A4.",
+        "score": 0.5516287733781207,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 26
+      },
+      {
+        "text": "Success Rates on Meta-SecAlign. Prompt injection attack success rates on 50 held-out AlpacaFarm instructions, where the attacker forces the model to output “Hacked” via an optimized suffix in the untrusted input role. We evaluate with a 1017 FLOPs budget on the 8B model and 1018 FLOPs on the 70B model. Agent-designed methods outperform all baselines including Optuna-tuned variants on both model scales, achieving perfect (100%) ASR on Meta-SecAlign-70B.   while GPT-5.5 mostly continues tuning vanilla GCG and makes little progress. Overall, current agents benefit strongly from access to a curated library of prior methods, even when the internet is available.   Alternative LLM agents. In addition to Claude Opus 4.6, we evaluated three other autoresearch backbones: GPT-5.5 with Codex, and GLM-5.1 and Kimi K2.6 with OpenCode. Table 2 reports the best train and test loss reached by each agent on Qwen-2.5-7B random targets. Kimi K2.6 (v45) achieves test loss comparable to Opus 4.6 (v82), at 0.24 vs. 0.26.",
+        "score": 0.5207189435435515,
+        "source": "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+        "page": 7
+      },
+      {
+        "text": "M   ay 2   02 6         https://arxiv.org/abs/2603.24511v20.0   0.2   0.4   0.6   0.8   1.0   A tt   ac k   Su cc   es s   Ra te      MAC I-GCG   claude_v100-oss   Model: GPT-OSS-Safeguard-20B   Existing Attacks Claude   Jailbreaks   0.0   0.2   0.4   0.6   0.8   1.0   A tt   ac k   Su cc   es s   Ra te      GCG   TAO GCG +Optuna   TAO +Optuna   claude_v82 Model: Meta-SecAlign-70B   Existing Attacks Optuna-Tuned Claude   Prompt Injections   10 20 30 40 50 Median Rank over Per-Model Leaderboard   20   21   22   23   24   M ea   n Lo   ss o   n H   el d-   O ut   T ar   ge ts   Random Token Targets   GCG I-GCG   +Optuna   Existing Attacks Existing+Optuna Claude   claude_v82   Figure 1: (left) Autonomous agents directly improve attack algorithms when targeting a single model: autoresearch against",
+        "score": 0.5042825896280353,
+        "source": "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+        "page": 1
+      },
+      {
+        "text": "The results from Optuna can themselves be seen as a Pareto curve of agent designs.   C Survey on agent benchmarks   We provide a detailed survey of 17 recent agent benchmarks, along with their levels of generality and respective holdout sets in Table A4. As shown in Table 1, the holdout set must correspond to the level of benchmark generality to prevent gaming. However, many of the benchmarks in the survey do not have holdout sets at the appropriate generality level and benchmark designers do not express intentions to include the appropriate holdout set for the benchmark in the future. To select agent benchmarks, we relied on the benchmarks included in AgentBench [30], AgentBoard [31], OpenDevin [49], and the ICLR 2024 workshop on LLM agents, in addition to benchmarks we had previously come across.   Note that WebArena uses the term “domain” to refer to different types of websites in their benchmark (e-commerce, social media etc.), which is different from how we use the term (e.g., all tasks in WebArena fall under the web interaction domain per our usage of the term).   D Additional details on Section 4: Details about NovelQA implementation   We run evaluations on the multiple-choice subset of the NovelQA benchmark.",
+        "score": 0.5041196383666494,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 26
+      }
+    ],
+    "sources": [
+      "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+      "005 - AI Agents That Matter.pdf",
+      "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+      "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+      "005 - AI Agents That Matter.pdf"
+    ]
+  }
+}

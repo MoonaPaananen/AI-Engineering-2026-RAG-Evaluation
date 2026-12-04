@@ -1,0 +1,42 @@
+{
+  "id": "g033",
+  "question": "What does the research suggest regarding the increase in zero-shot performance from davinci to GPT-3.5-turbo, and how does the ability to generate task specific training examples relate to GPT-3.5-T?",
+  "status": 200,
+  "latency_s": 0.782,
+  "attempts": 1,
+  "body": {
+    "query": "What does the research suggest regarding the increase in zero-shot performance from davinci to GPT-3.5-turbo, and how does the ability to generate task specific training examples relate to GPT-3.5-T?",
+    "contexts": [
+      {
+        "text": "1.0   ac cu   ra cy   StrategyQA-zero-shot StrategyQA-Majority MTSC-MT-zero-shot MTSC-MT-Majority MTSC-RW-zero-shot MTSC-RW-Majority NLI4Wills-zero-shot NLI4Wills-Majority crepe-zero-shot crepe-Majority fomc-zero-shot fomc-Majority newsmet-zero-shot newsmet-Majority   (a) GPT zero-shot performance on post-2021 datasets. davinci 2019   davinci-001 2019   davinci-002 2021   davinci-003 2021   GPT-3.5-turbo 2021   0.0   0.2   0.4   0.6   0.8   1.0   ac cu   ra cy   StrategyQA-few-shot StrategyQA-Majority MTSC-MT-few-shot MTSC-MT-Majority MTSC-RW-few-shot MTSC-RW-Majority NLI4Wills-few-shot NLI4Wills-Majority crepe-few-shot crepe-Majority fomc-few-shot fomc-Majority newsmet-few-shot newsmet-Majority   (b) GPT few-shot performance on post-2021 datasets.",
+        "score": 0.6072870393539884,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 15
+      },
+      {
+        "text": "s effect on performance improvement. We leave this for future work.   9 Take-Aways We now share some takeaways which our experiments have brought to light:   7davinci 2019   davinci-001 2019   davinci-002 2021   davinci-003 2021   GPT-3.5-turbo 2021   0   10   20   30   40   50   60 Ex   ac t m   at ch   a m   ou nt   spider-dev-EM spider-train-EM spider-dev-Accuracy spider-train-Accuracy   0.0   0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   Ac cu   ra cy   (a) Over GPT-3 series.",
+        "score": 0.5586313458506832,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 7
+      },
+      {
+        "text": "preliminary experimentation with the GPT-3 series (as stated in their pa- per), as OpenAI may have then utilized their experimental data for model updates. Analysis of Pre- and Post-collection for Individual LLMs In this section, we consider the performance on pre- and post- collection datasets for each LLM individually (see Fig. 2). We find the difference in performance between the two cat-   4davinci 2019   davinci-001 2019   davinci-002 2021   davinci-003 2021   GPT-3.5-turbo 2021   0.0   0.2   0.4   0.6   0.8   1.0   av er   ag e   ac cu   ra cy   zero-shot few-shot majority fine-tune   (a) GPT-3 series on pre-2021 datasets.",
+        "score": 0.5551301829199392,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 4
+      },
+      {
+        "text": "the LLM.   14davinci 2019   davinci-001 2019   davinci-002 2021   davinci-003 2021   GPT-3.5-turbo 2021   0.0   0.2   0.4   0.6   0.8   1.0   ac cu   ra cy   RTE-zero-shot RTE-Majority WNLI-zero-shot WNLI-Majority COPA-zero-shot COPA-Majority SST-2-zero-shot SST-2-Majority MRPC-zero-shot MRPC-Majority QNLI-zero-shot QNLI-Majority CB-zero-shot CB-Majority WiC-zero-shot WiC-Majority BoolQ-zero-shot BoolQ-Majority   (a) GPT zero-shot performance on pre-2021 datasets. davinci 2019   davinci-001 2019   davinci-002 2021   davinci-003 2021   GPT-3.5-turbo 2021   0.0   0.2   0.4   0.6   0.8   1.0   ac cu   ra cy   RTE-few-shot RTE-Majority WNLI-few-shot WNLI-Majority COPA-few-shot COPA-Majority SST-2-few-shot",
+        "score": 0.5465467482678874,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 14
+      },
+      {
+        "text": "36.1�3 31.0�1 46.9�5 8.7�8   Table 8: Zero-shot performances on experimented LLMs and datasets. Datasets above the single line are pre- LMM training data collection datasets. Confidence intervals are computed using a t-distribution. Bold text indicates significantly larger than the majority baseline using a t-test with ? = .99. A graphical representation of this data is in Figs. 8 and 9.   Dataset Majority davinci davinci-001 davinci-002 davinci-003 GPT-3.5-T MoE-7B GPT-J-6B OPT-6.7B BLOOM-7B LLama-7B Alpaca-7B Vicuna-7B RTE 52.7 50.5�5 65.0�2 83.4�0 85.6�7 84.8�8 46.6�5 46.6�5 62.8�3 51.6�5 48.0�5 62.5�3 71.8�9 WNLI 56.3 57.7�0 46.5�1 60.6�8 71.8�8 85.9�5 56.3�0 46.5�1 43.7�0",
+        "score": 0.5427224148232447,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 14
+      }
+    ]
+  }
+}

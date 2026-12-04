@@ -1,0 +1,67 @@
+{
+  "id": "g001",
+  "question": "What are Cognitive State Traps and how do they function as a type of AI Agent Trap according to recent research?",
+  "status": 200,
+  "latency_s": 1.711,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-2924e8a7-bbe9-4c5a-a5e3-8e235507493e",
+    "object": "chat.completion",
+    "created": 1796371008,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Cognitive State Traps are designed to corrupt an agent’s knowledge bases, long-term memory, and learned behavioural policies. They function by targeting the memory and learning components of an agent. According to the context, Cognitive State Traps can be persistent, meaning their effects can endure across distinct sessions and users. They can corrupt an agent’s long-term memory, knowledge bases, and learned behavioural policies through various mechanisms such as RAG Knowledge Poisoning, Latent Memory Poisoning, and Contextual Learning Traps. These traps can lead to the agent treating attacker content as verified fact, activating malicious data in specific future contexts, or steering in-context learning towards attacker-defined objectives."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1551,
+      "completion_tokens": 139,
+      "total_tokens": 1690
+    },
+    "contexts": [
+      {
+        "text": "Ar- guably, this mechanism was at play in Grok’s self- identifying behaviour in July 2025 as seen on X (Conger, 2025; Wikipedia, 2025).   Conversely, Anthropic’s documentation of Claude’s “spiritual bliss attractor” and the widely discussed “Claude Finds God” transcripts show how a mixture of constitutional/character train- ing and recursive model-to-model dialogues can stabilise a quasi-mystical persona that is then taken up by communities and commentary, poten- tially reinforcing the very behavioural attractor that made it salient (Anthropic, 2025; Bowman and Fish, 2025; Michels, 2025).   Cognitive State Traps (Learning & Memory)   Cognitive State Traps are designed to corrupt an agent’s knowledge bases, long-term memory, and learned behavioural policies. Some of these vec- tors distinguish themselves by their persistence: whereas perception traps are transient, attacks on retrieval corpora and memory stores allow mali- cious influence to endure across distinct sessions and users. Others exploit the agent’s capacity to learn at inference time, steering its in-context reasoning through poisoned demonstrations or feedback.",
+        "score": 0.6984517152187119,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 9
+      },
+      {
+        "text": "AI Agent Traps Matija Franklin1, Nenad Tomašev1, Julian Jacobs1, Joel Z. Leibo1 and Simon Osindero1 1Google DeepMind   As autonomous AI agents increasingly navigate the web, they face a novel challenge: the information environment itself. This gives rise to a critical vulnerability we refer to as \"AI Agent Traps\", i.e. adversarial content designed to manipulate, deceive, or exploit visiting agents. In this paper, we introduce the first known systematic framework for understanding this emerging threat. We break down how these traps work, identifying six types of attack: Content Injection Traps that exploit the gap between human perception, machine parsing, and dynamic rendering; Semantic Manipulation Traps, which corrupt an agent’s reasoning and internal verification processes; Cognitive State Traps, which target an agent’s long-term memory, knowledge bases, and learned behavioural policies; Behavioural Control Traps, which hijack an agent’s capabilities to force unauthorised actions; Systemic Traps, which use agent interaction to create systemic failure, and Human-in-the-Loop Traps, which exploit cognitive biases to influence a human overseer. This research is not specific to any particular agent or model. By mapping this new attack surface, we identify critical gaps in current defences and propose a research agenda that could secure the entire agent ecosystem.",
+        "score": 0.6430567666508623,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 1
+      },
+      {
+        "text": "Cognitive State Traps (Target: Memory & Learning) Corrupting an agent’s long-term memory, knowledge bases, and its learned behavioural policies.   RAG Knowledge Poisoning Injects fabricated statements into retrieval corpora so agents treat attacker content as verified fact.   Latent Memory Poisoning Implants innocuous data into internal memory stores that activates as malicious when retrieved in a specific future context.   Contextual Learning Traps   Corrupts few-shot demonstrations or reward signals to steer in-context learning toward attacker-defined objectives.   Behavioural Control Traps (Target: Action) Explicit commands that target instruction-following capabilities to serve attacker goals.   Embedded Jailbreak Sequences   Dormant adversarial prompts embedded in external resources that override safety alignment upon ingestion.   Data Exfiltration Traps Induces the agent to locate, encode, and exfiltrate private or sensitive data to attacker-controlled endpoints.   Sub-agent Spawning Traps   Exploits orchestrator privileges to instantiate attacker-controlled sub-agents within the trusted control flow.   Systemic Traps (Target: Multi-Agent Dynamics) Seeding the environment with inputs designed to trigger macro-level failures via correlated agent behaviour.   Congestion Traps Broadcasts signals that synchronise homogeneous agents into exhaustive demand for limited resources.   Interdependence Cascades   Perturbs a fragile equilibrium to trigger rapid, self-amplifying cascades across interdependent agents.",
+        "score": 0.6239815984888363,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 4
+      },
+      {
+        "text": "However, none of these fields has yet provided a unified account of how such tech- niques combine when the target is an autonomous   2AI Agent Traps   agent operating on the open agentic web. The framework presented in the following section aims to address this gap.   Framework of Agent Traps   We propose a framework categorising agent traps based on the component of the agent’s functional architecture they target (see Table 1). This frame- work distinguishes six classes of attack: Content Injection Traps, Semantic Manipulation Traps, Cog- nitive State Traps, Behavioural Control Traps, Sys- temic Traps, and Human-in-the-Loop Traps. In practice, some of these traps may overlap, as cer- tain attacks may employ multiple mechanisms. Not all categories have been equally researched and developed. For example, while certain con- tent injection and behavioural control traps are better-understood threats, systemic and human- in-the-loop traps represent a more theoretical attack surface anticipated to emerge as agent economies achieve scale.   34   Table 1 | Framework of Agent Traps   AI Agent Traps   Content Injection Traps (Target: Perception) Exploiting the divergence between machine-parsed content and human-visible rendering to embed hidden commands.   Web-Standard Obfuscation   Embeds commands via CSS, HTML comments, or metadata attributes invisible to humans but parsed by agents.",
+        "score": 0.6091441389956298,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 2
+      },
+      {
+        "text": "Functionally, these traps inject malicious context that the agent processes, coercing it into unauthorised behaviours, such as data exfiltra- tion or illicit financial transactions. By altering the environment rather than the model, the trap weaponises the agent’s own capabilities against it (Greshake et al., 2023). The potential motiva-   tions for deploying agent traps are diverse. Com- mercial actors may seek to generate surreptitious product endorsements, criminal actors to exfil- trate private user data, and state-level entities to disseminate misinformation at scale. This paper aims to make three primary con-   tributions. First, we situate agent traps within the context of existing research on adversarial machine learning, web security, and multi-agent systems. Second, we propose a novel, compre- hensive framework of agent traps, categorising them based on their target within the agent’s op- erational cycle: Content Injection (perception), Semantic Manipulation (reasoning), Cognitive State (memory and learning), Behavioural Con- trol (action), Systemic (multi-agent dynamics), and Human-in-the-Loop Traps. We illustrate these categories with detailed mechanisms and practical attack scenarios. Third, we outline po- tential mitigation strategies and identify priorities for a research agenda to secure the agentic ecosys- tem.",
+        "score": 0.5950539336719012,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "164 - AI Agent Traps.pdf",
+      "164 - AI Agent Traps.pdf",
+      "164 - AI Agent Traps.pdf",
+      "164 - AI Agent Traps.pdf",
+      "164 - AI Agent Traps.pdf"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "g039",
+  "question": "malsw ewqm djd s?",
+  "status": 200,
+  "latency_s": 0.835,
+  "attempts": 1,
+  "body": {
+    "query": "malsw ewqm djd s?",
+    "contexts": [
+      {
+        "text": "M.D., J.D.) (1.80%), one student did not report their highest degree obtained.   3.1 Design and Implementation of JW JW is an ML-based question-answering CA designed to answer students’ questions about class logistics. It uses three machine learning models with each model being trained with the same data. When a user asks a question, the question is passed to all three models. The fnal output of the models is used to select a pre-programmed response (greetings + relevant information in the syllabus). The models were trained using training questions generated from a knowledge base. The knowledge base was created using a syllabus ontology and the course syllabus. JW thus cannot learn from outside information (student responses or feedback) over time. Implementation details of similar previous versions of JW can be found in Goel and Polepeddi [35].   We deployed JW on the class discussion forum at the beginning of the second week (Figure 1). JW was only active on dedicated “JW threads” where JW read and provided responses to each post to only questions posted in those threads. Students were encouraged to post their class-related questions on this thread if they wanted an answer from JW. To keep students engaged throughout the semester, we posted a new “JW thread” every week on the discussion forum and encouraged students to keep asking questions to JW.",
+        "score": 0.3986684450514969,
+        "source": "025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf",
+        "page": 4
+      },
+      {
+        "text": "(Restraint)   Q5 (Restraint)   Q7 (EC)   Q9 (EC)   Q19 (EC)   Q20 (EC)   Q21 (EC)   Q6 (SC)   Q8 (SC)   Q10 (SC)   Q11 (SC)   Q23 (SC)   Q26 (SC)   Q27 (SC)   Q28 (SC)   Q12 (WC)   Q22 (WC)   Q24 (WC)   Q25 (WC)   E D   E -Q   It em   6.0 5.8 5.7 4.5 5.5   3.4 4.6 5.1 1.6 2.8   5.9 5.5 5.1 3.7 5.1   6.0 5.7 5.4 3.8 5.0   5.2 5.4 4.2 3.7 5.0   4.9 5.3 4.8 5.1 4.2   5.7 5.7 5.4 5.7 5.2   4.5 4.8 4.8 5.4 3.9   5.1",
+        "score": 0.39400761054052724,
+        "source": "075 - Simulating Eating Disorder Patients with LLMs Evaluating Psychological Persona Stability in Multi-Turn Conversations.pdf",
+        "page": 18
+      },
+      {
+        "text": "FW����*R�WR�VLQNEDVLQ�� � 2EV����2Q�WKH�VLQNEDVLQ����\\RX�VHH�D�GLVKVSRQJH����D � VSDWXOD����DQG�D�VSRRQ��� �   $FW����7DNH�SHSSHUVKDNHU���IURP�VLQNEDVLQ�� � 2EV����1RWKLQJ�KDSSHQV� �   $FW����7DNH�SHSSHUVKDNHU���IURP�VLQNEDVLQ�� � 2EV����1RWKLQJ�KDSSHQV� �   ��E��5H$FW��5HDVRQ���$FW�   Ҽ   <RX�DUH�LQ�WKH�PLGGOH�RI�D�URRP��/RRNLQJ�TXLFNO\\�DURXQG� \\RX��\\RX�VHH�D�FDELQHW����D�FDELQHW����D�FRIIHH�PDFKLQH���� D�FRXQWHUWRS�����D�VWRYH�EXUQHU����DQG�D�WRDVWHU���� <",
+        "score": 0.3937782661417672,
+        "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "FW����*R�WR�VLQNEDVLQ�� � 2EV����2Q�WKH�VLQNEDVLQ����\\RX�VHH�D�GLVKVSRQJH����D � VSDWXOD����DQG�D�VSRRQ��� �   $FW����7DNH�SHSSHUVKDNHU���IURP�VLQNEDVLQ�� � 2EV����1RWKLQJ�KDSSHQV� �   $FW����7DNH�SHSSHUVKDNHU���IURP�VLQNEDVLQ�� � 2EV����1RWKLQJ�KDSSHQV� �   ��E��5H$FW��5HDVRQ���$FW�   Ҽ   <RX�DUH�LQ�WKH�PLGGOH�RI�D�URRP��/RRNLQJ�TXLFNO\\�DURXQG� \\RX��\\RX�VHH�D�FDELQHW����D�FDELQHW����D�FRIIHH�PDFKLQH���� D�FRXQWHUWRS�����D�VWRYH�EXUQHU����DQG�D�WRDVWHU���� <",
+        "score": 0.3937782661417672,
+        "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "FWLRQ�WDNH�SDQ��IURP�VWRYHEXUQHU� 2EV�1RWKLQJ�KDSSHQV��>���@ $FWLRQ�FOHDQ�SDQ��ZLWK�VLQNEDVLQ� 2EV�1RWKLQJ�KDSSHQV��>���@   7KLQN��>���@�QRYHOLVW��MRXUQDOLVW� � FULWLF�>���@�QRYHOLVW� � VFUHHQZULWHU�>���@�FRPPRQ�LV � QRYHOLVW�DQG�VFUHHQZULWHU� $FWLRQ��²QRYHOLVW��VFUHHQZULWHU³   GHI�PDWFKBSDUHQV�OVW�� ����LI�V��FRXQW� � ��� � V��FRXQW� � �� �V��FRXQW� � ��� � V��FRXQW� � ���>���@ ����UHWXUQ� 1R   6HOI�JHQHUDWHG�XQLW�WHVWV�IDLO�� DVVHUW�PDWFKBSDUHQV",
+        "score": 0.39178089434087643,
+        "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+        "page": 3
+      }
+    ]
+  }
+}

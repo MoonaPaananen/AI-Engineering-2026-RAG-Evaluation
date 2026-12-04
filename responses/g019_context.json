@@ -1,0 +1,42 @@
+{
+  "id": "g019",
+  "question": "What is the performance impact of removing the allocation mechanism when using Llama 3-8B in the DoT model ablation study, and how does the performance of Alpaca and Vicuna compare to the original LLaMA model?",
+  "status": 200,
+  "latency_s": 0.781,
+  "attempts": 1,
+  "body": {
+    "query": "What is the performance impact of removing the allocation mechanism when using Llama 3-8B in the DoT model ablation study, and how does the performance of Alpaca and Vicuna compare to the original LLaMA model?",
+    "contexts": [
+      {
+        "text": "We find that performance has improved for Alpaca and Vicuna over the original LLaMA model for tasks with more than one task example. Because Alpaca and Vicuna are fine-tuned LLaMA models, this indicates that the performance can be improved with small sets of task examples in the training data, which can compromise zero-shot or few-shot evalua- tion.   Dataset Alpaca Vicuna RTE 0, +3.1% 33, +10.6% WNLI 0, -1.4% 33, +7.7% COPA ?, 0% ?, +10% SST-2 8, +14.6% 0, -1.0% MRPC 0, -0.7% 0, -8.0% QNLI 0, -0.4% 28, +10.0% CB 0, +9.8% 0, -23.2% WiC 0, -4.9% 0, -2.5% BoolQ ?, +1.9% ?, +4.0% StrategyQA 0, -3.3% 0, +10.3% MTSC-RW ?, +9.6% ?, +11.3% MTSC-MT ?, +6.9% ?",
+        "score": 0.5249531484486563,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 6
+      },
+      {
+        "text": "While increasing the number of search attempts (N) could potentially yield better results through random search, this unordered and purely random strategy will incur signif- icant costs. Even with the current 5-time search, the cost is already several times higher than our approach. Further scaling will bring unsustainable cost. Naturally, LLM-Eval has the lowest cost, but its construction quality is significantly inferior.   5.4 Ablation Study In this ablation study, we demonstrate the impact of the graph structure and task allocation mechanisms on the efficiency and effectiveness of our DoTmodel. Upon removing the graph structure, a sequential reasoning framework is used instead. In the absence of task allocation, a single language model or simple referral strategy is adopted. As shown in Table 3, the full DoT model, which includes both components, achieves high accuracy across various tasks while maintaining low time and API costs. When the graph component is removed, both accuracy and efficiency are reduced, indicating the impact of graph structure on enhancing reasoning performance and the effectiveness of graph-based parallel execution.   Additionally, removing the task allocation mechanism leads to higher API costs and increased time without substantial accuracy gains. For example, in the P3 task, removing allocation and solely us- ing GPT-4o incurs a cost of 4.80¢compared to DoT’s 1.58¢, despite only a modest increase in accuracy (43% vs. 41%). This demon- strates",
+        "score": 0.5111830867455897,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 7
+      },
+      {
+        "text": "64% 10.7 3.66¢ 39.5% 19.4 13.89¢ 78% 36.9 7.68¢ 64% 30.4 5.05¢ 84% 12.8 1.69¢ 85% 20.6 1.49¢ DoT w/o Allocation (Llama 3-8B) 29% 21.5 N/A 52% 4.2 N/A 3.5% 10.7 N/A 49% 19.8 N/A 47% 15.8 N/A 77% 4.3 N/A 76% 8.9 N/A   DoT w/o Allocation (Simple Referral) 33% 31.1 3.21¢ 57% 6.3 2.41¢ 12.5% 13.5 6.27¢ 51% 26.3 3.54¢ 53.5% 19.6 2.15¢ 80% 6.4 0.87¢ 79% 14.6 0.64¢ DoT (ours) 41% 23.5 1.58¢ 63% 5.5 1.20¢ 31% 17.2 4.97¢ 59% 22.6",
+        "score": 0.49483449227779674,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 8
+      },
+      {
+        "text": "We establish two baseline methods: Zero-shot LLM: This approach utilizes a LLM to assess the difficulty of sub-tasks. The evaluation model employs GPT-4o, utilizing a question-and-answer format that incorporates the task content, all sub-tasks, and the current sub-task into the   prompt. Binary-Search: This method employs a binary search strategy. Initially, all sub-tasks are processed uniformly using GPT- 4o. If the reasoning results are correct, half of the sub-tasks are randomly assigned to Llama 3-8B, with this random assignment repeated N times until successful. In the second round of binary search, half of the remaining sub-tasks assigned to the larger model are again randomly allocated to the smaller model. This process continues until all sub-tasks are either handled by the smaller model or incorrect reasoning persists. We set N to 5.   For our 𝛼-tree approach, which sequentially searches for optimal solutions according to difficulty, we tested with n=1 and n=2 (where n represents the number of models whose allocation is altered at each search step). The comparison metrics included two quality assessment indicators: SLM Ratio: the proportion of the smaller on- device model in the final allocation scheme, and SR: success rate of reasoning with the final allocation scheme applied.",
+        "score": 0.4615071617001026,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 7
+      },
+      {
+        "text": "% 14.6 0.64¢ DoT (ours) 41% 23.5 1.58¢ 63% 5.5 1.20¢ 31% 17.2 4.97¢ 59% 22.6 1.02¢ 58% 16.1 0.84¢ 85% 4.9 0.32¢ 82% 9.9 0.49¢   Table 3: Result of ablation study.   0 2 4 CApi(¢)   20   40   60   80   Ac c   (% )   DoT DataShunt   (a) MATH   0 1 2 3 4 5 CApi(¢)   20   30   40   50   60   Ac c   (% )   DoT DataShunt   (b) CHAMP   0 1 2 3 4 5 CApi(¢)   10   20   30   40   Ac c   (% )   DoT DataShunt   (c) P3   0 1 2 3 CApi(¢)   70.0   72.5   75.0   77.5   80.0   82.5",
+        "score": 0.4585793914335947,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 8
+      }
+    ]
+  }
+}

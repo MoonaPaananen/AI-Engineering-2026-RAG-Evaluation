@@ -1,0 +1,42 @@
+{
+  "id": "g027",
+  "question": "What are the specific performance gains and contexts associated with Gemini 1.5 Pro and Gemini-2.5-pro as mentioned in the research results?",
+  "status": 200,
+  "latency_s": 0.781,
+  "attempts": 1,
+  "body": {
+    "query": "What are the specific performance gains and contexts associated with Gemini 1.5 Pro and Gemini-2.5-pro as mentioned in the research results?",
+    "contexts": [
+      {
+        "text": "3.3 39.8 45.1 31.7 1.7 35.8 37.9 31.9 1.0 Synapse 47.0 59.5 41.2 3.5 40.3 46.0 32.1 1.9 36.3 38.5 32.4 1.1 AWM 46.3 56.1 41.0 3.5 39.1 42.2 31.7 2.1 33.3 36.5 30.1 0.7 ReasoningBank 52.1 60.4 44.9 4.8 44.3 52.6 33.9 2.3 40.6 41.3 36.6 1.6   Gemini-2.5-pro No Memory 49.3 60.2 44.4 3.5 41.2 49.8 34.8 3.4 37.9 37.7 35.0 1.4 Synapse 50.1 61.0 44.7 3.6 41.8 51.2 35.0 3.2 38.5 39.8 35.6 1.5 AWM 48.6",
+        "score": 0.5853123960466367,
+        "source": "056 - ReasoningBank Scaling Agent Self-Evolving with Reasoning Memory.pdf",
+        "page": 8
+      },
+      {
+        "text": "55.7 6.7 10.3 10.0 40.5 9.7 Synapse 40.6 7.0 45.1 9.1 35.6 13.0 59.4 6.5 10.3 10.5 42.1 9.2 AWM 44.4 7.0 46.7 8.8 37.2 13.2 62.3 6.1 3.4 7.7 44.1 9.0 ReasoningBank 49.7 6.1 51.1 8.2 40.6 12.3 67.0 5.6 13.8 8.8 48.8 8.3 +MaTTS 53.0 6.3 53.8 7.6 42.8 11.9 70.8 5.4 17.2 8.0 51.8 7.9   Gemini-2.5-pro No Memory 45.5 7.6 51.1 8.7 35.0 11.6 71.7 6.0 6.9 8.8 46.7 8.8 Synapse 46.5 6.6 52.2",
+        "score": 0.5682451351601258,
+        "source": "056 - ReasoningBank Scaling Agent Self-Evolving with Reasoning Memory.pdf",
+        "page": 7
+      },
+      {
+        "text": "65.15 ± 1.52 45.61 ± 7.18 31.11 ± 2.22 48.44 ± 3.64 CAIR MLE-STAR-Pro-1.5 (Nam et al., 2025)   Gemini-2.5-Pro 68.18 ± 2.62 34.21 ± 1.52 33.33 ± 0.00 44.00 ± 1.33   Famou-Agent Gemini-2.5-Pro 62.12 ± 1.52 36.84 ± 1.52 33.33 ± 0.00 43.56 ± 0.89 Operand ensemble gpt-5 (low verbosity/effort)1 63.64 ± 0.00 33.33 ± 0.882 20.00 ± 0.002 39.56 ± 0.442   CAIR MLE-STAR-Pro-1.04 Gemini-2.5-Pro 66.67 ± 1.52 25.44 ± 0.88 31.11 ± 2.22 38.67 ± 0.77 InternAgent (InternAgent Team, 2025)4   DeepSeek-R1 62.12 ± 3.03 26.32 ± 2.63 24.44 ± 2.22 36.44",
+        "score": 0.5207775686044297,
+        "source": "094 - ScienceFlow A long-horizon agent for ML research, scientific discovery and beyond.pdf",
+        "page": 36
+      },
+      {
+        "text": "This may reflect model-family-specific agentic capabilities. ? GPT-5.2 shows convergence (both 0.48); main results predicted Decentralized advantage. § Gemini-3.0 Flash shows reversed pattern: Centralized (0.48) > Decentralized (0.40).   and the BrowseComp pattern (Decentralized > Centralized) varies across model families.   Model Family Differences. An informative comparison arises frommodels with identical Intelligence Index (Table 10). Despite Index = 75, single-agent performance varies substantially: GPT-5.2 achieves ?SA = 0.45, while Gemini-3.0 Pro and Gemini-3.0 Flash achieve 0.36 and 0.34, respectively. However, best MAS performance converges (0.48?0.50), suggesting that multi-agent architectures may compensate for single-agent limitations. Consequently, MAS gains are substantially higher for Gemini models (+38.9% and +41.2%) compared to GPT-5.2 (+6.7%). This implies that Intelligence Index, while predictive within model families, may not be directly comparable across vendors, a limitation for cross-family extrapolation that future scaling laws should address.   Architecture Selection Accuracy. The scaling equation predicts Hybrid as optimal for all three models (?Hybrid = 0.560), yet empirically Centralized and Decentralized architectures achieve superior performance.",
+        "score": 0.49714682820436445,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 37
+      },
+      {
+        "text": "(Gemini 2.0 Flash (February 2025))   Figure A33: Pareto frontier of accuracy vs. cost. (Only Pareto-optimal agents are labeled)   7.27 M   6.34 M   3.96 M   3.87 M   3.28 M   2.40 M   2.32 M   1.63 M   1.27 M   1.12 M   0.86 M   0.74 M   0.73 M   0.68 M   0.66 M   0.65 M   0.65 M   0.61 M   0.58 M   0.57 M   0 2 4 6   SWE-Agent (o4-mini Low (April 2025))   SWE-Agent (o4-mini High (April 2025))   SWE-Agent (o3 Medium (April 2025))   HAL Generalist Agent (o4-mini High (April 2025))   HAL Generalist Agent (o3 Medium (April 2025))   HAL Generalist Agent (GPT-5 Medium (August 2025))",
+        "score": 0.4923792980429165,
+        "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+        "page": 59
+      }
+    ]
+  }
+}

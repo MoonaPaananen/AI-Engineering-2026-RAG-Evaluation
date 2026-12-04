@@ -1,0 +1,42 @@
+{
+  "id": "g021",
+  "question": "Wate is the base accuraacy for the GPQA benchark on the LLaMA-3-8B-it modle, and how much did the Dynaic Persona Routin (DPR) strategy improve the accuracy on GPQA compared to the Best Baseline (%)?",
+  "status": 200,
+  "latency_s": 0.769,
+  "attempts": 1,
+  "body": {
+    "query": "Wate is the base accuraacy for the GPQA benchark on the LLaMA-3-8B-it modle, and how much did the Dynaic Persona Routin (DPR) strategy improve the accuracy on GPQA compared to the Best Baseline (%)?",
+    "contexts": [
+      {
+        "text": "Evaluation We define a “hit” if the recommended set con- tains at least one persona capable of solving 𝑥, comparing against Accbest (best single fixed persona applied globally).   Results As shown in Table 3, dynamic persona selection outperforms the optimal static baseline on most benchmarks. The retrieval-based approach yields the most significant gains on MuSR (+24.57%) and GPQA (+10.31%), demonstrating that semantically similar questions do share persona sen- sitivities. Moderate improvements appear on MMLU-Pro   Table 3: Dynamic Persona Routing vs. Best Static Baseline   Dataset Total Sampled Correct Accuracy (%) Best Baseline (%)   GPQA 448 44 23 52.27 41.96 BBH 6511 651 404 62.06 63.40 MuSR 756 75 59 78.67 54.10 MMLU-Pro 12032 1203 519 43.14 36.67 IFEVal 541 54 34 62.96 62.48 GSM8K 1319 131 88 67.17 72.18   (+6.47%) and IFEVal (+0.48%).",
+        "score": 0.49716291561478615,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 6
+      },
+      {
+        "text": "Best Static Baseline   Dataset Total Sampled Correct Accuracy (%) Best Baseline (%)   GPQA 448 44 23 52.27 41.96 BBH 6511 651 404 62.06 63.40 MuSR 756 75 59 78.67 54.10 MMLU-Pro 12032 1203 519 43.14 36.67 IFEVal 541 54 34 62.96 62.48 GSM8K 1319 131 88 67.17 72.18   (+6.47%) and IFEVal (+0.48%). However, on reasoning- intensive tasks (GSM8K, BBH), the dynamic strategy slightly underperforms the best static configuration, suggesting that retrieved personas may occasionally introduce interference in pure logical reasoning where consistency is paramount.   Analysis The differential effectiveness across domains aligns with our earlier findings: tasks requiring flexible knowl- edge retrieval and multi-step reasoning (MuSR, GPQA) ben- efit most from adaptive persona selection, while tasks with more rigid solution structures (GSM8K mathematical reason- ing) favor stable configurations. This pattern reinforces the domain-specificity principle established in RQ2.",
+        "score": 0.49689772414472466,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 6
+      },
+      {
+        "text": "This substantial alignment suggests that personality con- structs in LLMs capture functional regularities parallel to human trait-cognition relationships. The convergence is par- ticularly striking given that NPTI-induced traits emerge from activation manipulation rather than the developmental and bi- ological processes underlying human personality.   Leveraging Persona-Task Regularities The preceding analyses reveal that persona effects are strongly task-dependent rather than uniformly beneficial or detrimen- tal. To exploit these structural regularities without additional training, we propose Dynamic Persona Routing (DPR), a lightweight retrieval-based strategy that adapts persona con- figurations to specific input queries.   Reference Construction For each benchmark dataset D, we partition the data into a reference set R and a test set T with a 9:1 ratio using LLaMA-3-8B-Instruct. The refer- ence set serves as a “routing memory,” storing the historical performance of all persona conditions on known instances.   Similarity-Based Retrieval For a given test instance 𝑥 ∈ T , we identify the most semantically similar historical instance (anchor) 𝑥∗ from R.",
+        "score": 0.4622334484424997,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 6
+      },
+      {
+        "text": "baselines on 7 benchmarks. CTime and CAPI are averaged expense for each task, where time consumption is measured in seconds, and API cost is measured in US dollar cents (¢). N/A appears in experiments where reasoning is conducted solely using LlaMA without invoking the OpenAI’s API key. In each benchmark, the highest reasoning accuracy is highlighted in bold. The results of the baseline with the highest Acc are underlined which will be used to compute the \"Improvement\" in the last row.   randomly extract 200 questions from each benchmark to constitute our test set. The benchmarks are categorized into four groups:   • Logical Reasoning. We select P3 [30] and SCAN [20] for evaluation. These benchmarks place a stronger emphasis on logic, involving challenges such as traversal, backward reasoning, and anomaly detection, which require a higher level of logical coherence and rigor.   • Math Problems Solving. This category of benchmarks pri- marily addresses mathematical problems, involving compu- tation, mathematical knowledge, and problem-solving tech- niques. It is widely regarded as a crucial test of LLMs’ reason- ing abilities. We select three benchmarks for this category: MATH [14], CHAMP [25], and DROP [9].   • Commonsense Reasoning. CSQA [36] is a widely used commonsense reasoning dataset that places less emphasis on reasoning capabilities but requires a broader knowledge base.",
+        "score": 0.4529071937430342,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 6
+      },
+      {
+        "text": "% 9.9 0.49¢   Improvement ↓2.38% ↓34.36% ↓64.49% ↓7.35% ↓40.28% ↓56.36% ↓13.89% ↓72.43% ↓89.95 ↓6.35% ↓62.72% ↓89.50% ↑1.75% ↓74.92% ↓92.79% ↑5.59% ↓87.81% ↓94.09% 0% ↓89.98% ↓97.60%   Table 1: Performance of DoT and baselines on 7 benchmarks. CTime and CAPI are averaged expense for each task, where time consumption is measured in seconds, and API cost is measured in US dollar cents (¢). N/A appears in experiments where reasoning is conducted solely using LlaMA without invoking the OpenAI’s API key. In each benchmark, the highest reasoning accuracy is highlighted in bold. The results of the baseline with the highest Acc are underlined which will be used to compute the \"Improvement\" in the last row.   randomly extract 200 questions from each benchmark to constitute our test set. The benchmarks are categorized into four groups:   • Logical Reasoning. We select P3 [30] and SCAN [20] for evaluation.",
+        "score": 0.45101745237911667,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 6
+      }
+    ]
+  }
+}

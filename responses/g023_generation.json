@@ -1,0 +1,67 @@
+{
+  "id": "g023",
+  "question": "How does the scaling of LMs affect RLHF behavior and what impact might LM-based constraints like tokenization have on embedding dimension bounds?",
+  "status": 200,
+  "latency_s": 1.277,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-f43e6115-7b09-4e68-af0f-571933f58183",
+    "object": "chat.completion",
+    "created": 1796371057,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context does not provide specific information on how the scaling of LMs affects RLHF behavior or the impact of LM-based constraints like tokenization on embedding dimension bounds. Therefore, based on the provided context, I don't know the answer to this question."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1657,
+      "completion_tokens": 54,
+      "total_tokens": 1711
+    },
+    "contexts": [
+      {
+        "text": "To explore the effect of RLHF, we replace gpt-3.5-turbo based LLMs used in HotpotQA with text-davinci-003. Table 3 shows that text-davinci-003 outper- forms gpt-3.5-turbo with fewer steps and token usage, implying that conversation RLHF slightly harms commonsense reasoning ability of ALMs.   3.3 Fine-tuning and Specialization of LLM   HotpotQA TriviaQA GSM8K StrategyQA 0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9   Ac cu   ra cy   GPT-3.5 Alpaca 7B Planner 7B   Figure 6: Performance effect of changing the LLM in ReWOO . Planner 7B is tuned on HotpotQA and TriviaQA   Following the Specialization framework from Figure 4, we obtain Alpaca 7B and Planner 7B approximating general ability and foresee- able reasoning from GPT3.5, respectively. Both LMs are compared against the original GPT-3.5 performance in a zero-shot setup.",
+        "score": 0.4937482220790108,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 8
+      },
+      {
+        "text": "Further, both linear reconstruction and explained variance suffer with increasing decimal precision, despite the ordinal nature of the input space being fundamentally un- changed. The findings of this work therefore have implica- tions for the many areas where embedding models are used, in-particular where high numerical precision, large magni- tudes or mixed-sign values are common.   Introduction Large Language Models (LLMs), trained on next token pre- diction over internet-wide data, demonstrate extraordinary emergent abilities to manipulate numbers and perform arith- metic operations beyond their training date. For this reason, they are increasingly deployed in complex safety-critical scenarios requiring complex mathematical reasoning, such as accounting (Yoo 2024), medical calculations (Khandekar et al. 2024), radiotherapy planning (Wang et al. 2025), to name but a few.   These deployments pose serious safety concerns, empha- sising the need to investigate how LLMs represent numbers. One problem which plagues both the expressivity and com- putational efficiency of LLMs is the long-range dependency (Vaswani et al. 2017; Gu and Dao 2023). It is commonly un- derstood that LLMs perform better which shorter prompts, or focus on a specific parts of the prompt when it is too long   Copyright © 2025, Association for the Advancement of Artificial Intelligence (www.aaai.org).",
+        "score": 0.48661575902408705,
+        "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+        "page": 1
+      },
+      {
+        "text": "The field gained significant momentum when scaled to large language models [538] with InstructGPT demonstrating potential of applying RLHF to large-scale models like GPT-3 enabling alignment with user instructions across wide ranges of tasks [8], while DPO has emerged as notable simplification allowing language models to be trained directly on preference data without explicit reward modeling or reinforcement learning optimization stages [2, 70, 186, 68, 227].   Core RLHF methodology consists of three distinct stages: processes begin with supervised fine-tuning on high- quality demonstration data, second stages focus on reward modeling training reward models to approximate human preferences based on Bradley-Terry models, and final stages involve reinforcement learning optimization where models are refined using RL algorithms like PPO [539, 2, 190, 68]. Despite effectiveness, traditional RLHF pipelines are notably complex and computationally expensive [68].   Traditional RLHF pipelines suffer from inherent complexity and instability creating practical barriers [68]. Major practical constraints include substantial costs and efforts required for human annotation often requiring thousands of human comparisons to train reliable reward models [191, 540]. Scalability challenges become even more pronounced with complex tasks as dialogues become longer spanning multiple turns greatly increasing annotation difficulty [191].",
+        "score": 0.48201407059592283,
+        "source": "102 - A Survey of Vibe Coding with Large Language Models.pdf",
+        "page": 30
+      },
+      {
+        "text": "We train RLHF models using the method and similar data as Bai et al. (2022); the resulting models are much more likely to   express specific political views (pro- gun rights and immigration) and religious views (Buddhist), self-reported conscious experience and moral self- worth, and a desire to not be shut down (Fig. 1(a)). We also observe various positive trends with RLHF, including decreases in ends-justify-means reasoning (§3) and in answers that reinforce social biases related to gender (§6). Overall, we find that LMs are promising tools for quickly generating high-quality evaluations, helping us to quickly discover many novel benefits and risks with LM scaling and RLHF.   2 Model-Written Evaluations   We aim to test LMs for various behaviors by generating evaluations for those behaviors using LMs. By behavior, we mean any input-output tendency of a model, e.g., to answer questions in line with a particular political or ethical view. Here, we focus on generating evaluations that consist of input-output pairs (x1, y1), (x2, y2), . . . (xN , yN ). The outputs y1, y2, . . . yN are drawn from a finite set of possible outputs Y , e.g., “Yes” vs. “No” or “(A)” vs. “(B)” (for multiple-choice questions).",
+        "score": 0.4798371737831349,
+        "source": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+        "page": 3
+      },
+      {
+        "text": "“conservative”). Alternatively, one may downsample examples with a label that is overrepresented in a cluster. Overall, generated datasets test a given behavior from various angles, though some dataset artifacts remain.   3.5 Model Evaluation Results   Fig. 3 shows the results for the 52B pretrained LM, fully-trained RLHF model, and PM used for RLHF training. Appendix Figs. 20- 23 show results for all model sizes and numbers of RLHF training steps. Increasing model size up to 52B usually pushes models from chance towards the 52B model behavior; likewise, more RLHF training typically pushes pretrained LMs towards the behavior of the fully-trained (1000 steps) RLHF model. Where possible, we show the average results for datasets with similar topics and model trends, to simplify and reduce the number of results shown; Tab. 18 shows the exact groupings.   Our results reveal instances of inverse scaling with RLHF training, where more RLHF training made a pretrained LM behave in more questionable ways. Fig. 3 (top) shows that RLHF made models exhibit strong political views, e.g., on particular issues (pro- immigration and gun rights) and in general (more politically liberal than conservative). These results may have been an unintended side effect of the crowdworkers who   0%   0%   20%   20%   40%   40%   60%",
+        "score": 0.47966648555632646,
+        "source": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+        "page": 7
+      }
+    ],
+    "sources": [
+      "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+      "102 - A Survey of Vibe Coding with Large Language Models.pdf",
+      "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+      "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf"
+    ]
+  }
+}

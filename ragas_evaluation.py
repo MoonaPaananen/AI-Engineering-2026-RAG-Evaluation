@@ -8,11 +8,10 @@ from openai import AsyncOpenAI
 
 from ragas.metrics.collections import ContextPrecision, ContextRecall, AnswerRelevancy, Faithfulness, FactualCorrectness
 from ragas.cache import DiskCacheBackend
-from ragas.embeddings.base import embedding_factory
 from ragas.embeddings import OpenAIEmbeddings
 from ragas.llms import llm_factory
 
-LIMIT = 2
+LIMIT = 55
 
 def read(item_id, name):
     path = Path("responses") / f"{item_id}_{name}.json"
@@ -32,9 +31,8 @@ async def main():
     client = AsyncOpenAI(base_url=environ["LEHMUS_URL"], api_key=environ["LEHMUS_KEY"], timeout=300)
     llm = llm_factory(environ["LEHMUS_MODEL"], client=client, temperature=0, max_tokens=4096, cache=DiskCacheBackend(cache_dir=".cache"))
     embeddings = OpenAIEmbeddings(client=client, model=environ["LEHMUS_EMBED_MODEL"])
-
-    tests = json.loads(Path("tests.json").read_text(encoding="utf-8"))  #change path name
-    tests = [item for item in tests][:LIMIT]
+    tests = json.loads(Path("testset.json").read_text(encoding="utf-8"))  #change path name
+    tests = [item for item in tests if item.get("type") == "multi_hop" or item.get("type") == "single_hop"][:LIMIT]
 
     precision = ContextPrecision(llm=llm)
     recall = ContextRecall(llm=llm)
@@ -61,6 +59,7 @@ async def main():
     )
 
     table = pd.DataFrame(results)
+    table = table.round(3)
     table.to_csv("results.csv", index=False)
 
     print("\nResults:\n", table)

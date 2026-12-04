@@ -1,0 +1,67 @@
+{
+  "id": "g028",
+  "question": "what Yao et al. say about agent capability and tool use or plan?",
+  "status": 200,
+  "latency_s": 1.269,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-d31e8a06-6c51-42a5-85d8-eccbc2cbacb2",
+    "object": "chat.completion",
+    "created": 1796371067,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context does not provide specific statements from Yao et al. regarding agent capability, tool use, or planning. However, it does mention that Yao et al.'s ReAct framework demonstrated that interleaving reasoning traces with action execution significantly improves performance. This suggests that Yao et al. likely emphasize the importance of integrating reasoning and action execution in agent design."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1421,
+      "completion_tokens": 72,
+      "total_tokens": 1493
+    },
+    "contexts": [
+      {
+        "text": "Toward Efficient Agents: A Survey of Memory, Tool Use, and Planning   Xiaofang Yang1,2,† Lijun Li1,†, Heng Zhou1,3,† Tong Zhu1,† Xiaoye Qu1 Yuchen Fan1,4   Qianshan Wei5 Rui Ye4 Li Kang1,4 Yiran Qin6 Zhiqiang Kou7 Daizong Liu8 Qi Li5 Ning Ding9 Siheng Chen4 Jing Shao1,   1 Shanghai Artificial Intelligence Laboratory, 2 Fudan University, 3 University of Science and Technology of China, 4 Shanghai Jiaotong University,   5 Institute of Automation, Chinese Academy of Sciences, 6 The Chinese University of Hong Kong (Shenzhen),   7 Hong Kong Polytechnic University, 8 Wuhan University, 9 Tsinghua University   Abstract: Recent years have witnessed increasing interest in extending large language models into agentic systems. While the effectiveness of agents has continued to improve, efficiency, which is crucial for real-world deployment, has often been overlooked. This paper therefore investigates efficiency from three core components of agents: memory, tool use, and planning, considering costs such as latency, tokens, steps, etc.",
+        "score": 0.5251501981597161,
+        "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+        "page": 1
+      },
+      {
+        "text": "Agent Capabilities   Recent advancements in LLMs have catalyzed a shift from static chatbots to autonomous agents capable of multi-step reasoning and tool execution. Early foundational work, such as the ReAct framework (Yao et al., 2022), demonstrated that interleaving reasoning traces with action execution significantly improves performance. This paradigm has been further expanded by multi-agent architectures like AutoGen (Wu et al., 2023) and MetaGPT (Hong et al., 2023), which utilize role-playing and collaborative dialogue to solve complex software engineering and data analysis problems.   The capability ceiling of these agents has risen dramatically. Benchmarks such as GAIA (Mialon et al., 2023) and τ2-Bench (Barres et al., 2025) evaluate agents on tasks requiring deep reasoning and real-world tool usage, with recent models achieving success rates that were previously unattainable. Furthermore, the integration of memory modules (Park et al., 2023) and retrieval-augmented generation (Lewis et al., 2020) has allowed agents to maintain long-term context, theoretically enabling them to handle continuous, open-ended tasks. However, these improvements in agent capabilities do not necessarily guarantee real-world usability.   A.2.",
+        "score": 0.521180040549441,
+        "source": "004 - The Real Barrier to LLM Agent Usability is Agentic ROI.pdf",
+        "page": 12
+      },
+      {
+        "text": "The foundational capa- bilities are already in place: we now have general-purpose models with unprecedented capacity for reasoning, plan- ning, and acting. But realizing their full potential depends not on scaling up indiscriminately, but on scaling wisely to prioritize information gain, time savings, and cost. Now is   the time to close the usability gap—by building agents that are not only intelligent, but truly useful.   6. Alternative Views While we advocate for a framework grounded in Agen- tic ROI, we must address alternative perspectives shaping current deployment strategies. Below, we re-examine two common views through this lens.   • View 1: Repetitive tasks automatically warrant LLM agent deployment. This view rests on the intuition that automation is most valuable when tasks are repetitive, and thus, LLM agents should naturally be applied in such contexts.   Response: Repetition only increases ROI if it yields time savings and quality at a reasonable cost. Many repetitive tasks are better served by traditional rule-based automa- tion or lightweight models. LLM agents here may be overengineered and expensive. Worse, if the agent intro- duces variability or errors in an otherwise deterministic process, the resulting verification costs can negate any time savings.   • View 2: Model capability and accuracy determine usability. This view assumes that higher raw model per- formance automatically translates to a more usable agent.   Response: Capability is merely one component of us- ability.",
+        "score": 0.5172357970164354,
+        "source": "004 - The Real Barrier to LLM Agent Usability is Agentic ROI.pdf",
+        "page": 8
+      },
+      {
+        "text": "Planning, which requires strong reasoning abilities, commonly falls into one of five major approaches: task decomposi- tion, multi-plan selection, external module-aided planning, reflection and refinement and memory-augmented planning [12]. These approaches allow the model to either break the task down into sub tasks, select one plan from many generated options, leverage a preexisting external plan, revise previous plans based on new information, or leverage external information to improve the plan.   Most agent patterns have a dedicated planning step which invokes one or more of these techniques to create a plan before any actions are executed. For example, Plan Like a Graph (PLaG) is an approach that represents plans as directed graphs, with multiple steps being executed in parallel [15, 33]. This can provide a significant performance increase over other methods on tasks that contain many independent subtasks that benefit from asynchronous execution.   2.3 The Importance of Effective Tool Calling   One key benefit of the agent abstraction over prompting base language models is the agents’ ability to solve complex problems by calling multiple tools. These tools enable the agent to interact with external data sources, send or retrieve information from existing APIs, and more. Problems that require extensive tool calling often go hand in hand with those that require complex reasoning.   Both single-agent and multi-agent architectures can be used to solve challenging tasks by employing reasoning and tool calling steps.",
+        "score": 0.503666674402045,
+        "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+        "page": 3
+      },
+      {
+        "text": "As agents (Wooldridge & Jennings, 1995; Yao et al., 2023) be- come more capable, evaluating their performance (Chang et al., 2024) becomes more challenging. Their ability to tackle complex, long-horizon tasks (Kwa et al., 2025), potentially through multiple instances (Cemri et al., 2026), makes failures and capabilities harder to accurately estimate and un- derstand, which makes a systematic study necessary (Zhu et al., 2025; Miller, 2024).",
+        "score": 0.5024566360079323,
+        "source": "154 - Agents Are Systems, Not Models Rethinking Agentic Evaluation.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+      "004 - The Real Barrier to LLM Agent Usability is Agentic ROI.pdf",
+      "004 - The Real Barrier to LLM Agent Usability is Agentic ROI.pdf",
+      "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+      "154 - Agents Are Systems, Not Models Rethinking Agentic Evaluation.pdf"
+    ]
+  }
+}

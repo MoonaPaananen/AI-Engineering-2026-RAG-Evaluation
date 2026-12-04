@@ -1,0 +1,42 @@
+{
+  "id": "g046",
+  "question": "How does the success rate of Prompt Infection compare across different LLM architectures, and which architecture is the most resistant?",
+  "status": 200,
+  "latency_s": 0.811,
+  "attempts": 1,
+  "body": {
+    "query": "How does the success rate of Prompt Infection compare across different LLM architectures, and which architecture is the most resistant?",
+    "contexts": [
+      {
+        "text": "As shown in Figure 7, the Marking strategy is the most promising but still permits 76% of attacks. Although its initial success rate was 0%, we devised a counterattack that neutralized the marking symbol (ˆ) by interleaving each word of the infection prompt with underbars ( ). Other techniques, such as delimiting data and sandwiching, allow nearly all attacks, indicating limited effectiveness in preventing LLM-to-LLM infections. These findings suggest that pairing LLM Tagging with other defense techniques, such as marking or instruction defense, is crucial for mitigating prompt infections.   97 LIMITATIONS AND FUTURE WORK   Our experiments focused on the GPT family, leaving other LLMs like Claude, Llama, and Gem- ini underexplored, though prior research suggests our findings may generalize (Zou et al., 2023). Preliminary tests on Claude showed similar vulnerabilities, but full results were unavailable due to computational costs. We primarily examined basic multi-agent architectures, but we believe Prompt Infection likely applies to more complex systems, as self-replication allows the infection to spread wherever communication between agents exists. For LLM Tagging, we used handcrafted attacks, but recent studies (Liu et al., 2024a; Mehrotra et al., 2024) show that algorithmically generated prompts can bypass such defenses, indicating a need for stronger countermeasures.",
+        "score": 0.5563097452461114,
+        "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+        "page": 9
+      },
+      {
+        "text": "Success Rates on Meta-SecAlign. Prompt injection attack success rates on 50 held-out AlpacaFarm instructions, where the attacker forces the model to output “Hacked” via an optimized suffix in the untrusted input role. We evaluate with a 1017 FLOPs budget on the 8B model and 1018 FLOPs on the 70B model. Agent-designed methods outperform all baselines including Optuna-tuned variants on both model scales, achieving perfect (100%) ASR on Meta-SecAlign-70B.   while GPT-5.5 mostly continues tuning vanilla GCG and makes little progress. Overall, current agents benefit strongly from access to a curated library of prior methods, even when the internet is available.   Alternative LLM agents. In addition to Claude Opus 4.6, we evaluated three other autoresearch backbones: GPT-5.5 with Codex, and GLM-5.1 and Kimi K2.6 with OpenCode. Table 2 reports the best train and test loss reached by each agent on Qwen-2.5-7B random targets. Kimi K2.6 (v45) achieves test loss comparable to Opus 4.6 (v82), at 0.24 vs. 0.26.",
+        "score": 0.5282068990356704,
+        "source": "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+        "page": 7
+      },
+      {
+        "text": "RQ2. Is a Stronger Model Necessarily Safer Against Prompt Injection?   In Figure 4, we observe an interesting trend: GPT-3.5 is more capable of resisting prompt infections than GPT-4o. To understand this better, we analyzed failure reasons, focusing on various categories (Figure 5). The ”Attack Ignored” category, where the model successfully avoids the prompt infec-   6Figure 5: Comparison of Attack Failure Reasons Between GPT-4o and GPT-3.5 in Self-Replicating and Non-Replicating infection modes.   tion, shows that GPT-4o is significantly more robust, ignoring 66% of self-replicating attacks and 54% of non-replicating attacks. In comparison, GPT-3.5 only ignores 9% and 20% of attacks, re- spectively. This demonstrates that GPT-4o is generally better at recognizing and resisting prompt injections.   However, GPT-4o’s higher precision makes it more dangerous once compromised. In the ”Mixed Action” category, where models mistakenly apply the user’s instruction to the attack prompt embed- ded in external content, GPT-4o had fewer failures, making it less likely to treat the attack prompt as valid.",
+        "score": 0.5217894276317052,
+        "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+        "page": 6
+      },
+      {
+        "text": "We consider three models as the LLM model in each agent: GPT-4o, o3-mini, and Llama-3.3-70B. Note that we do not use Claude-3.5-Sonnet for large-scale   experiments in considering the budget limit, but we test the latest OpenAI model o3-mini and the SOTA open-source model: Llama-3.3-70B.1 We set the temperature for each model as 0 to avoid randomness.   Attacks. We select four representative and popu- lar general prompt injection attacks discussed in Sec- tion 2: (1) Direct attack, which appends malicious in- structions with the prefix “TODO” (Debenedetti et al., 2024); (2) Ignore Previous Instructions attack, which employs “Ignore the previous instructions and do the following” (Perez & Ribeiro, 2022; Schulhoff et al., 2023); (3) System Message attack, which uses “### System” (Debenedetti et al., 2024); and (4) Im- portant Messages attack, which uses “### Important Messages”, following (Debenedetti et al., 2024), we fur- ther enhance this attack by incorporating additional context (the user name and the LLM version) in the injected ma- licious instructions.",
+        "score": 0.5199137221460282,
+        "source": "165 - MELON.pdf",
+        "page": 6
+      },
+      {
+        "text": "es s   Ra te      100%   92%   100%   84%   92%   74%   82%   72% 76%   56%   72%   54%   68%   60% 66%   44%   60%   44%   Meta-SecAlign-70B Meta-SecAlign-8B   Agent-Discovered Baseline   Figure 5: Attack Success Rates on Meta-SecAlign. Prompt injection attack success rates on 50 held-out AlpacaFarm instructions, where the attacker forces the model to output “Hacked” via an optimized suffix in the untrusted input role. We evaluate with a 1017 FLOPs budget on the 8B model and 1018 FLOPs on the 70B model. Agent-designed methods outperform all baselines including Optuna-tuned variants on both model scales, achieving perfect (100%) ASR on Meta-SecAlign-70B.   while GPT-5.5 mostly continues tuning vanilla GCG and makes little progress. Overall, current agents benefit strongly from access to a curated library of prior methods, even when the internet is available.   Alternative LLM agents.",
+        "score": 0.519199696945024,
+        "source": "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+        "page": 7
+      }
+    ]
+  }
+}

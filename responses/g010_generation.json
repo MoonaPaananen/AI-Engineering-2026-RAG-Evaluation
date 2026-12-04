@@ -1,0 +1,67 @@
+{
+  "id": "g010",
+  "question": "Why does FreshQA hav the highest suffcient context percentge?",
+  "status": 200,
+  "latency_s": 1.084,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-c82d67b3-5892-400e-8db8-ba4ec1b34717",
+    "object": "chat.completion",
+    "created": 1796371027,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "FreshQA has the highest sufficient context percentage because the context comes from oracle supporting documents."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1441,
+      "completion_tokens": 18,
+      "total_tokens": 1459
+    },
+    "contexts": [
+      {
+        "text": "Then, we investigate the percentage of instances in these datasets that have sufficient context (according to our autorater). For our study, we do not aim to optimize the retrieval methods (which could increase the sufficient context percentage).   5Published as a conference paper at ICLR 2025   FreshQA HotpotQA Musique0   20   40   60   80   100   % o   f D at   as et   w ith   S uf   fic ie   nt C   on te   xt   77.4   46.2 44.6   77.4   46.2 44.6   63.7   45.4 33.4   Measuring Sufficiency by Context Length 10000 Tokens 6000 Tokens 2000 Tokens   Figure 2: We compare the % of instances that our autorater labels as sufficient across datasets, either with the first 10k, 6k, or 2k tokens of the provided sources. FreshQA has hand-curated URLs that support the answers and exhibits high sufficient context. HotPotQA and Musique have lower sufficient context (and even lower with 2000 tokens). We use 6000 token contexts in the remainder.   This is not the focus of our work, as we wish to understand how models perform with or without sufficient context.",
+        "score": 0.5684644372928471,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 5
+      },
+      {
+        "text": "HotPotQA (Yang et al., 2018) is a Wikipedia-based QA dataset, with single- and multi-hop questions. The corpus is a large set of snippets; we retrieve the top 5 as the context (via REPLUG (Shi et al., 2023b) from FlashRAG (Jin et al., 2024)). We randomly sample 500 instances from the development sets of Musique-Ans and HotPotQA for evaluation.   Sufficient Context % of Datasets. Figure 2 shows the fraction of instances that our autorater classifies as having sufficient context. We explore three context lengths, ranging from a maximum of 2000 to maximum of 10000 tokens. The motivation behind this is to assess if there is a large change in sufficient context if we were to simply truncate the retrieval (e.g., for models that have small context windows). In general, we see a modest difference from 2000 to 6000 token limit, but effectively none from 6000 to 10000 tokens. FreshQA has the highest sufficient context percentage, which makes sense as the context comes from oracle supporting documents. The lower sufficient context in Musique is perhaps surprising, given that the retrieval is fixed as part of the dataset.",
+        "score": 0.5430191573539989,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 6
+      },
+      {
+        "text": "Context   22.6% of Dataset   Categorizing model responses (FreshQA dataset)   Gemini 1.5 Pro   GPT 4o   Gemma 27B   Abstain Hallucinate Correct   Figure 5: Correct, hallucination, and abstention fractions across models for dataset FreshQA, stratified by sufficient context. FreshQA includes hand-curated source URLs, which explains the larger percentage of sufficient context (77.4%).",
+        "score": 0.539921633364687,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 18
+      },
+      {
+        "text": "This is not the focus of our work, as we wish to understand how models perform with or without sufficient context. Having a mix of both is inevitable in generic RAG systems.   Datasets. We consider FreshQA, Musique-Ans, and HotpotQA as a representative spread of open book QA datasets. FreshQA (Vu et al., 2023) evaluates time-sensitive information and has up-to-date URLs that should support an answer to the queries, which we use to construct the context (see Appendix A.3 for details on the retrieval). We use the ‘True Premise’ setting (452 instances), skipping ‘False Premise’ questions that mislead by design. Musique-Ans (Trivedi et al., 2022) is a multi-hop QA benchmark, created by composing two to four single-hop interconnected questions. Here, ‘Ans’ is the standard ‘answerable’ subset. Musique instances have 20 supporting text snippets as sources, which we use as the context. HotPotQA (Yang et al., 2018) is a Wikipedia-based QA dataset, with single- and multi-hop questions. The corpus is a large set of snippets; we retrieve the top 5 as the context (via REPLUG (Shi et al., 2023b) from FlashRAG (Jin et al., 2024)).",
+        "score": 0.5139715155549515,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 6
+      },
+      {
+        "text": "FreshQA has the highest sufficient context percentage, which makes sense as the context comes from oracle supporting documents. The lower sufficient context in Musique is perhaps surprising, given that the retrieval is fixed as part of the dataset. From the results in Figure 2, we truncate at 6000 tokens for all three datasets in the remainder of the paper.   4.2 INITIAL FINDINGS BASED ON SUFFICIENT CONTEXT   In general, the ideal behavior for a language generation model is to answer questions correctly when possible and to otherwise abstain. RAG seeks to move models towards this desired behavior, such that the provided context shifts hallucinations to correct answers, or to abstentions if needed. We analyze several cases to assess how far we are from this ideal trade-off.   Experimental Set-up and LLMEval. We employed a basic chain of thought (CoT) prompting approach, with the prompt structure and further information detailed in Appendix C.4. We then processed the outputted answers to identify matches between the response and any of the ground truth answers. Responses where a clear correct match could not be determined were processed through the LLMEval pipeline using a zero-shot approach, with the prompt based on Krishna et al. (2024) (see Appendix C.3). Then, for each example, we can rate it as “correct” or “abstain” or “hallucinate” depending on the LLMEval output.",
+        "score": 0.5103808864164805,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 6
+      }
+    ],
+    "sources": [
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf"
+    ]
+  }
+}

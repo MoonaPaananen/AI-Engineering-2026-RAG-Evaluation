@@ -1,0 +1,42 @@
+{
+  "id": "g018",
+  "question": "What are the context window specifications for Gemini-2.x Pro, and how is Gemini-2.5-Pro utilized in the evaluation of long context rerankers?",
+  "status": 200,
+  "latency_s": 0.808,
+  "attempts": 1,
+  "body": {
+    "query": "What are the context window specifications for Gemini-2.x Pro, and how is Gemini-2.5-Pro utilized in the evaluation of long context rerankers?",
+    "contexts": [
+      {
+        "text": "Is LIMIT challenging for rerankers also? We evaluate a long context reranker, Gemini-2.5-Pro (Comanici et al., 2025) on the small setting as a comparison. We give Gemini all 46 documents and all 1000 queries at once, asking it to output the relevant documents for each query with one generation. We find that it can successfully solve (100%) all 1000 queries in one forward pass. This is in contrast to even the best embedding models with a recall@2 of less than   9We note that it doesn’t remove all lexical overlap due to items like “Scuba Diving” -> “Underwater Diving”   9Published as a conference paper at ICLR 2026   60% (Figure 4). Thus we can see that LIMIT is easy for state-of-the-art reranker models, which do not have the same limitations based on embedding dimension.   Multi-vector models Multi-vector models are more expressive through the use of multiple vectors per sequence combined with the MaxSim operator (Khattab & Zaharia, 2020). These models show promise on the LIMIT dataset, with scores greatly above the single-vector models despite using a smaller backbone (ModernBERT, Warner et al. (2024)).",
+        "score": 0.5671017353961775,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 9
+      },
+      {
+        "text": "3.3 39.8 45.1 31.7 1.7 35.8 37.9 31.9 1.0 Synapse 47.0 59.5 41.2 3.5 40.3 46.0 32.1 1.9 36.3 38.5 32.4 1.1 AWM 46.3 56.1 41.0 3.5 39.1 42.2 31.7 2.1 33.3 36.5 30.1 0.7 ReasoningBank 52.1 60.4 44.9 4.8 44.3 52.6 33.9 2.3 40.6 41.3 36.6 1.6   Gemini-2.5-pro No Memory 49.3 60.2 44.4 3.5 41.2 49.8 34.8 3.4 37.9 37.7 35.0 1.4 Synapse 50.1 61.0 44.7 3.6 41.8 51.2 35.0 3.2 38.5 39.8 35.6 1.5 AWM 48.6",
+        "score": 0.5011508967220667,
+        "source": "056 - ReasoningBank Scaling Agent Self-Evolving with Reasoning Memory.pdf",
+        "page": 8
+      },
+      {
+        "text": "55.7 6.7 10.3 10.0 40.5 9.7 Synapse 40.6 7.0 45.1 9.1 35.6 13.0 59.4 6.5 10.3 10.5 42.1 9.2 AWM 44.4 7.0 46.7 8.8 37.2 13.2 62.3 6.1 3.4 7.7 44.1 9.0 ReasoningBank 49.7 6.1 51.1 8.2 40.6 12.3 67.0 5.6 13.8 8.8 48.8 8.3 +MaTTS 53.0 6.3 53.8 7.6 42.8 11.9 70.8 5.4 17.2 8.0 51.8 7.9   Gemini-2.5-pro No Memory 45.5 7.6 51.1 8.7 35.0 11.6 71.7 6.0 6.9 8.8 46.7 8.8 Synapse 46.5 6.6 52.2",
+        "score": 0.49097633001893703,
+        "source": "056 - ReasoningBank Scaling Agent Self-Evolving with Reasoning Memory.pdf",
+        "page": 7
+      },
+      {
+        "text": "Harnesses integrating Self-RAG-style models must therefore adapt their context management strategies—the optimal harness policy changes when the model can actively request or reject retrieved content.   6.1.4. Long-Context Models and the Evolving C-Component Design Space   A development that substantially changes the context management problem—but has received almost no harness-level analysis—is the emergence of ultra-long-context models. Gemini 1.5 and 1.0 Pro offer one million token context windows; more recent iterations extend this further. The naive interpretation is that long-context models dissolve the C-component problem: if the context window is large enough to hold an entire task’s interaction history, perhaps compaction, retrieval, and prioriti- zation strategies are no longer necessary. This interpretation is empirically false and architecturally dangerous. The empirical evidence against it is strong: the attention dilution phenomenon—whereby models operating on very long contexts exhibit degraded effective attention to early context as se- quence length increases—was established by Liu et al. (2023, “Lost in the Middle,” arXiv:2307.03172), who demonstrated that language models consistently underutilize information placed in the middle or early portions of long contexts.",
+        "score": 0.4758453655493072,
+        "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 63
+      },
+      {
+        "text": "Harnesses integrating Self-RAG-style models must therefore adapt their context management strategies—the optimal harness policy changes when the model can actively request or reject retrieved content.   6.1.4. Long-Context Models and the Evolving C-Component Design Space   A development that substantially changes the context management problem—but has received almost no harness-level analysis—is the emergence of ultra-long-context models. Gemini 1.5 and 1.0 Pro offer one million token context windows; more recent iterations extend this further. The naive interpretation is that long-context models dissolve the C-component problem: if the context window is large enough to hold an entire task’s interaction history, perhaps compaction, retrieval, and prioriti- zation strategies are no longer necessary. This interpretation is empirically false and architecturally dangerous. The empirical evidence against it is strong: the attention dilution phenomenon—whereby models operating on very long contexts exhibit degraded effective attention to early context as se- quence length increases—was established by Liu et al. (2023, “Lost in the Middle,” arXiv:2307.03172), who demonstrated that language models consistently underutilize information placed in the middle or early portions of long contexts.",
+        "score": 0.4758453655493072,
+        "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 63
+      }
+    ]
+  }
+}

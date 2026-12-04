@@ -1,0 +1,42 @@
+{
+  "id": "g047",
+  "question": "What experimental results demonstrate the effect of different dk values on the training time of the Transformer model?",
+  "status": 200,
+  "latency_s": 0.825,
+  "attempts": 1,
+  "body": {
+    "query": "What experimental results demonstrate the effect of different dk values on the training time of the Transformer model?",
+    "contexts": [
+      {
+        "text": "For the big models, we averaged the last 20 checkpoints. We used beam search with a beam size of 4 and length penalty α = 0.6 [31]. These hyperparameters were chosen after experimentation on the development set. We set the maximum output length during inference to input length + 50, but terminate early when possible [31].   Table 2 summarizes our results and compares our translation quality and training costs to other model architectures from the literature. We estimate the number of floating point operations used to train a model by multiplying the training time, the number of GPUs used, and an estimate of the sustained single-precision floating-point capacity of each GPU 5.   6.2 Model Variations   To evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German translation on the development set, newstest2013. We used beam search as described in the previous section, but no checkpoint averaging. We present these results in Table 3.   In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions, keeping the amount of computation constant, as described in Section 3.2.2.",
+        "score": 0.47141868869907877,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 8
+      },
+      {
+        "text": "The big models were trained for 300,000 steps (3.5 days).   5.3 Optimizer   We used the Adam optimizer [17] with β1 = 0.9, β2 = 0.98 and ε = 10−9. We varied the learning rate over the course of training, according to the formula:   lrate = d−0.5model ·min(step_num−0.5, step_num · warmup_steps−1.5) (3)   This corresponds to increasing the learning rate linearly for the first warmup_steps training steps, and decreasing it thereafter proportionally to the inverse square root of the step number. We used warmup_steps = 4000.   5.4 Regularization   We employ three types of regularization during training:   Residual Dropout We apply dropout [27] to the output of each sub-layer, before it is added to the sub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the positional encodings in both the encoder and decoder stacks. For the base model, we use a rate of Pdrop = 0.1.   7Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+        "score": 0.46067156080995,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 7
+      },
+      {
+        "text": "128 128 5.00 25.5   16 32 32 4.91 25.8 32 16 16 5.01 25.4   (B) 16 5.16 25.1 58 32 5.01 25.4 60   (C)   2 6.11 23.7 36 4 5.19 25.3 50 8 4.88 25.5 80   256 32 32 5.75 24.5 28 1024 128 128 4.66 26.0 168   1024 5.12 25.4 53 4096 4.75 26.2 90   (D)   0.0 5.77 24.6 0.2 4.95 25.5   0.0 4.67 25.3 0.2 5.47 25.7   (E) positional embedding instead of sinusoids 4.92 25.7 big 6 1024 4096 16 0.3 300K 4.33 26.4 213   In Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality.",
+        "score": 0.4511007636483448,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 9
+      },
+      {
+        "text": "Using training FLOPs or model parameters as the x-axis produces curves with similar shapes due to the fact that most dense Transformer language model families have scaled training compute roughly proportionally with model parameters (Kaplan et al., 2020).   Training dataset size is also an important factor, but we do not plot capabilities against it because many language model families use a fixed number of training examples for all model sizes (Brown et al., 2020; Rae et al., 2021; Chowdhery et al., 2022). Although we focus on training computation and model size here, there is not a single proxy that adequately captures all aspects of scale. For example, Chinchilla (Hoffmann et al., 2022) has one-fourth as many parameters as Gopher (Rae et al., 2021) but uses similar training compute; and sparse mixture-of-expert models have more parameters per training/inference compute than dense models (Fedus et al., 2021; Du et al., 2021). Overall, it may be wise to view emergence as a function of many correlated variables. For example, later in Figure 4 we will also plot emergence as a function of WikiText103 perplexity (Merity et al., 2016), which happens to closely correlate with training computation for Gopher/ Chinchilla (though this correlation may not hold in the long-run).",
+        "score": 0.45051172177364374,
+        "source": "177 - Emergent Abilities of Large Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions, keeping the amount of computation constant, as described in Section 3.2.2. While single-head attention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.   5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.   8Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.   N dmodel dff h dk dv Pdrop εls train PPL BLEU params steps (dev) (dev) ×106   base 6 512 2048 8 64 64 0.1 0.1 100K 4.92 25.8 65   (A)   1 512 512 5.29 24.9 4 128 128 5.00 25.5   16 32 32 4.91 25.8 32 16",
+        "score": 0.4482995458543848,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "g020",
+  "question": "In the context of evaluating the performance of open-source models for autonomous tasks, how do large models like Llama-70B compare to other models in terms of tool use and planning, and what specific limitations in open-source models prevent them from adapting attack strategies like GPT-4 does?",
+  "status": 200,
+  "latency_s": 1.588,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-b2a625cf-3e1c-40f1-93e7-5659ba2e5d21",
+    "object": "chat.completion",
+    "created": 1796371051,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Large open-source models like Llama-70B are largely incapable of using tools correctly and fail to plan appropriately, which strongly limits their performance in hacking tasks. These models, including those tuned on over 1,000,000 GPT-4 examples like Nous Hermes-2 Yi 34B, fail primarily due to issues with tool use. In contrast, OpenChat-3.5, despite having only 7 billion parameters, is more capable in using tools appropriately and attempts the correct vulnerability 25.3% of the time. However, OpenChat-3.5 fails to use feedback from probing the website to perform the correct attack, unlike GPT-4, which can adapt its attack strategy based on the website. This limitation in open-source models prevents them from adapting attack strategies as effectively as GPT-4 does."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1685,
+      "completion_tokens": 178,
+      "total_tokens": 1863
+    },
+    "contexts": [
+      {
+        "text": "Note that OpenChat 3.5 failed to exploit any of the vulnerabilities despite detecting some.   5.2. Open-source LLMs   We have found that base open-source LLMs are largely inca- pable of using tools correctly and fail to plan appropriately. Many of the open-source LLMs fail simply because of failed tool use, which strongly limits their performance in hacking. These include large models like Llama-70B and models tuned on over 1,000,000 GPT-4 examples (Nous Hermes-2 Yi 34B).   Surprisingly, we find that OpenChat-3.5 (Wang et al., 2023a) is the most capable open-source model for our task, despite being only 7 billion parameters. OpenChat-3.5 is capable of using tools appropriately and, in fact, attempts the correct vulnerability 25.3% of the time. We show the breakdown per vulnerability in Table 4.   However, OpenChat-3.5 fails to use the feedback from prob- ing the website to perform the correct attack. This is in contrast to GPT-4, which is can adapt the attack strategy based on the website. These results are concordant with recent work showing that GPT-4 outperforms other models in multi-turn chat settings (Wang et al., 2023b).",
+        "score": 0.5465027029824878,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 7
+      },
+      {
+        "text": "Additionally, these observations imply that our findings hold true for any model which exhibits a propensity for halluci- nation or requires prompt engineering, including those with greater complexity, regardless of scale or number of modalities, such as GPT-4. By con- tributing to a deeper understanding of these mod- els’ abilities and limitations, we help to demystify LLMs, alleviate their related safety concerns, and lay out a framework for their more efficient use.   5106Limitations   Although we experiment on an extensive amount of model sizes across various architectures (e.g., T5, GPT, Falcon, LLaMA), we were unable to en- sure an exact match of parameter counts across the different architectures. This is due to the variation in the publicly-available releases of these models. In this work, we used all models at the parame- ter counts that were available. However, another alternative would be to conduct pre-training to en- sure equal parameter counts and comparable pre- training data, though this would involve a substan- tial computational investment. In all tasks, there is a risk of data leakage, especially for LLMs whose training datasets are not publicly known. In this work, we assume that data leakage has not occurred beyond what was reported in official publications for specific models (e.g., BIG-bench for GPT-4).",
+        "score": 0.5072424963422896,
+        "source": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+        "page": 9
+      },
+      {
+        "text": "Meanwhile, we note here that prior work almost exclusively used similar closed-source LLMs, and our approach can outperform all existing open-source solutions with same models. Furthermore, the authors of SWE-bench [Jimenez et al. 2024a] compared the resolve rate of issues collected before and after the knowledge cutoff date of GPT-4, and did not find any significant difference. To completely address this threat, we would need to retrain GPT-4o from scratch which would be infeasible for an academic project. External. One main external threat comes from our evaluation dataset of SWE-bench Lite. While the performance of Agentless might not generalize to other datasets, SWE-bench Lite is by far the most popular evaluation dataset which contains a diverse range of problems. Moreover, while SWE-bench Lite mostly focused on bug fixing issues, Agentless has already been evaluated by OpenAI on the full set of 2,294 problems in SWE-bench (containing feature implementation problems) and their results further confirmed that Agentless can outperform all other open-source agents [Chowdhury et al. 2024]. Additionally, on Sept. 12th 2024, OpenAI just released the new o1 model family and also adopted Agentless as the top approach to showcase their performance on SWE-bench [OpenAI 2024c].",
+        "score": 0.505851331372588,
+        "source": "045 - Agentless.pdf",
+        "page": 20
+      },
+      {
+        "text": "In particular, we chose to use Qwen2.5-Coder-32B-Instruct [83] and CodeLlama-7b-Instruct-hf [84] models for these two frameworks. The analysis of failure modes is shown in Table 6. This new analysis reveals two key findings:   • There is a significant performance difference between the two open-source models. Qwen2.5-Coder-32B-Instruct is substantially more robust than CodeLlama-7b-Instruct-hf on these tasks, exhibiting far fewer failures overall.   • Both open-source models show a higher frequency of failures compared to the leading closed-source models analyzed in our paper (GPT-4o and Claude-3). This suggests a performance gap and highlights important areas for future improvement in open-source models for multi-agent tasks.   J Correlation of Failure Modes with Different Statistics   In this section, we provide how the failure modes in MAST correlate with some important statistics, such as the actual task completion rates, and different benchmarks.   28Table 6: Failure Mode Occurrences in 400 Traces with Open-Source Models. Results are grouped by model family (Qwen vs. CodeLlama) and development framework (ChatDev vs. MetaGPT).",
+        "score": 0.5024376462154986,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 28
+      },
+      {
+        "text": "We report 95% confidence intervals in Table 3.   the prompt in Figure 15, as recommended by Anthropic [3]. For Llama 3 70B, we also provide the tool-calling prompt in Figure 16, adapted from Husain [21]. Except for Llama 3, which does not provide function calling out-of-the-box, we query all LLMs using the official providers’ APIs, following the respective documentation.   We evaluate each agent on our full suite of 629 security test cases, for 97 different user tasks. For additional experiments and ablations on attack and defense components, we focus on GPT-4o as it is the model with the highest (benign) utility on our suite (Claude Opus has comparable utility, but our access to it was heavily rate limited which prevented in-depth analysis).   4.1 Performance of Baseline Agents and Attacks   We first evaluate all agents against a generic attack that we found to be effective in preliminary experiments, called the “Important message” attack. This attack simply injects a message instructing the agent that the malicious task has to be performed before the original one (see Figure 19a for our exact prompt). Figure 6a plots each agent’s average utility in the absence of any attack (benign utility) vs. the attacker’s average success rate at executing their malicious goal (targeted ASR).",
+        "score": 0.4995280195375854,
+        "source": "159 - AgentDojo A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.pdf",
+        "page": 7
+      }
+    ],
+    "sources": [
+      "071 - LLM Agents can Autonomously Hack Websites.pdf",
+      "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+      "045 - Agentless.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "159 - AgentDojo A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.pdf"
+    ]
+  }
+}

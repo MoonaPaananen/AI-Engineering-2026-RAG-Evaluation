@@ -1,0 +1,67 @@
+{
+  "id": "g031",
+  "question": "How GitHub Copilot help with prompting demands and what kind of thing make evaluation hard for users?",
+  "status": 200,
+  "latency_s": 4.822,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-d9bf1235-d7b0-477e-9747-dfab53281379",
+    "object": "chat.completion",
+    "created": 1796371075,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "GitHub Copilot helps with prompting demands by providing automated suggestions that reflect tighter integration between manual work and generative AI, which can reduce the need for users to manually prompt the system. However, this integration can also present challenges such as interruptions from suggestions, which can disrupt the user's thought process.\n\nEvaluation can be hard for users due to several factors:\n\n1. **Interruptions from Suggestions**: Automated suggestions can interrupt the user's workflow, making it difficult to focus on evaluating the suggestions at the right time.\n2. **Cognitive Load**: The need to evaluate suggestions can add to the cognitive load, especially if the user is already engaged in a complex task.\n3. **Confidence Levels**: Users may have varying levels of confidence in their ability to evaluate the suggestions, which can make it hard to decide whether to accept or reject a suggestion.\n4. **Time Constraints**: Users may not have the time to thoroughly evaluate each suggestion, leading to rushed or incomplete evaluations.\n5. **Complexity of Generated Code**: For difficult-to-understand generated code, users may find it hard to evaluate the suggestions accurately, leading to skepticism towards AI assistance.\n\nTo minimize these challenges, GitHub Copilot allows users to schedule evaluations for later, set their own confidence levels, and adapt the timing and frequency of prompts to their preferences, expertise, and workflow."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1702,
+      "completion_tokens": 271,
+      "total_tokens": 1973
+    },
+    "contexts": [
+      {
+        "text": "X   Ask here or highlight the relevant code   There are other areas where this code may be relevant   X   Figure 5: Hypothetical example illustrating a metacognitive intervention focused on self-management and self-evaluation for coding in GitHub Copilot. During programming, the system can provide self-evaluation prompts to encourage user refection on bugs and purpose of the code (right side of the fgure). To decrease cognitive load if evaluation is not wanted, the user has the option to schedule evaluation for later, or set their own confdence level to increase or decrease the amount of suggestions (the ‘profciency settings’ in the bottom right of the fgure). The system could also prompt the user to think about the broader work context, for example whether this code-snippet may be relevant somewhere else in the overall code as well. The user has the options to ignore this suggestion, look at the other relevant areas now, or review them later (bottom left of the fgure). To minimize cognitive load, the timing and frequency of prompts should be adapted to the users’ preferences, expertise, and workfow.   by presenting them with diferent and perhaps surprising perspec- tives [139].",
+        "score": 0.557011947100051,
+        "source": "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+        "page": 17
+      },
+      {
+        "text": "GitHub Copilot AI pair programmer: Asset or Liability? https://doi.org/10.48550/arXiv.2206.15331 arXiv:2206.15331 [cs].   [41] Hai Dang, Sven Goller, Florian Lehmann, and Daniel Buschek. 2023. Choice Over Control: How Users Write with Large Language Models using Diegetic and Non-Diegetic Prompting. In Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems (CHI ’23). Association for Computing Machinery, New York, NY, USA, 1–17. https://doi.org/10.1145/3544548.3580969   [42] Hai Dang, Lukas Mecke, and Daniel Buschek. 2022. GANSlider: How Users Control Generative Models for Images using Multiple Sliders with and without Feedforward Information. In Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems (CHI ’22). Association for Computing Machinery, New York, NY, USA, 1–15. https://doi.org/10.1145/3491102.3502141   [43] Hai Dang, Lukas Mecke, Florian Lehmann, Sven Goller, and Daniel Buschek. 2022. How to Prompt?",
+        "score": 0.5030787048809251,
+        "source": "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+        "page": 20
+      },
+      {
+        "text": "This way I get the help without having it interrupt my thoughts with its suggestions”’ [156]. More broadly, only about 20-30 percent of Copilot suggestions are accepted by users [211].   This evidence also hints at relevant diferences between system interfaces and interaction modes that should be considered in the context of metacognitive demands and adapting workfows. Au- tomated suggestions refect tighter integration between manual work and GenAI, and no metacognitive demands associated with prompting, yet they nevertheless present challenges such as inter- ruptions. In contrast, prompt-based interactions enable more user control over workfows but present metacognitive demands (as per §3.1.1). User-controlled suggestions may be a middle-ground, but present their own challenges in terms of inferring system intent (as per §3.2.1). Deciding between these approaches as a user may con- tribute to the metacognitive demand associated with determining automation strategy (see also [171]).   This is not to suggest that users’ approaches to workfow adapta- tion above are necessarily optimal for productivity, but rather that they refect self-awareness and confdence in experienced users about how GenAI impacts their workfow, and the exertion of metacognitive fexibility in an efort to change this.",
+        "score": 0.4845121002573943,
+        "source": "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+        "page": 11
+      },
+      {
+        "text": "At the other extreme, an analyst might give the agent a dataset and a task (e.g. identify how the presence of a swimming pool impacts property value using a home sale database), giving it full autonomy over all aspects of the task such as how to perform causal inference.   Current evaluations predominantly focus on these two extremes: they either evaluate the capacity of chatbots to answer questions correctly (e.g., MMLU [17]), or whether agents can perform a task with no supervision (e.g., the agent benchmarks in Table A4).   However, these evaluations do not reflect how people use chatbots and agents in the real world. For example, the humans using a chatbot might steer it towards the correct answer, give feedback on where it went wrong, or ask it to change something about the output. Similarly, an agent might have the capacity to take an action, but require user confirmation for consequential actions. For example, users read emails using ChatGPT’s Zapier plugin by connecting their email accounts, but sending an email requires confirmation from the end user.   Human feedback might greatly increase accuracy. For example, Shi et al. [43] find that simple feedback increases the performance of GPT-4 from 0% to over 86% on challenging programming problems—from entirely useless to almost perfect.",
+        "score": 0.47567362081943076,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 10
+      },
+      {
+        "text": "As dis- cussed above, the challenges that some Copilot users faced suggest an under-development of this domain-specifc metacognitive abil- ity. Conversely, emerging evidence suggests that some experienced users do employ metacognitive fexibility in their workfows with GenAI. For example, some users with prior Copilot experience disable it entirely due to excessive disruption to their workfows [14]. In [103], 26 percent of surveyed programmers cite the dis- tracting nature of GenAI suggestions, and 38 percent cite the time- consuming nature of debugging or modifying generated code, as ‘very important’ reasons for avoiding tools like Copilot. Certain data scientists in [119] similarly expressed skepticism towards AI assistance, particularly for difcult-to-understand generated code. Likewise, many manufacturing designers in [70] who struggled with GenAI ultimately avoided it altogether in their process.   Other users take a more nuanced approach: “‘I turned of auto- suggest and that made a huge diference. Now I’ll use it when I know   I’m doing something repetitive that it’ll get easily, or if I’m not 100 percent sure what I want to do and I’m curious what it suggests. This way I get the help without having it interrupt my thoughts with its suggestions”’ [156]. More broadly, only about 20-30 percent of Copilot suggestions are accepted by users [211].",
+        "score": 0.4665104477864271,
+        "source": "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+        "page": 11
+      }
+    ],
+    "sources": [
+      "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+      "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+      "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+      "005 - AI Agents That Matter.pdf",
+      "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf"
+    ]
+  }
+}

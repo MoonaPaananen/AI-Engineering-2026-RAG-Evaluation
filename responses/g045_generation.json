@@ -1,0 +1,67 @@
+{
+  "id": "g045",
+  "question": "What quantitative performance differences were observed between the manager pattern and the decentralized pattern in multi-agent orchestration?",
+  "status": 200,
+  "latency_s": 1.402,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-9f3d29cc-11ed-4b28-8646-e7ccdce2f96e",
+    "object": "chat.completion",
+    "created": 1796393009,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context does not provide specific quantitative performance differences between the manager pattern and the decentralized pattern in multi-agent orchestration. However, it does mention that multi-agent systems show variable performance across different task domains and architectural choices. For example, on the Finance Agent, centralized architectures achieved substantial improvements, while on the PlanCraft domain, all multi-agent architectures exhibited performance degradation. To get specific quantitative differences between the manager pattern and the decentralized pattern, additional context or data would be needed."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1556,
+      "completion_tokens": 97,
+      "total_tokens": 1653
+    },
+    "contexts": [
+      {
+        "text": "In the manager pattern, edges represent tool calls whereas in the decentralized pattern, edges represent handoffs that transfer execution between agents.   Regardless of the orchestration pattern, the same principles apply: keep components flexible, composable, and driven by clear, well-structured prompts.   17 A practical guide to building agentsManager pattern   The manager pattern empowers a central LLM—the “manager”—to orchestrate a network of specialized agents seamlessly through tool calls. Instead of losing context or control, the manager intelligently delegates tasks to the right agent at the right time, effortlessly synthesizing the results into a cohesive interaction. This ensures a smooth, unified user experience, with specialized capabilities always available on-demand.   This pattern is ideal for workflows where you only want one agent to control workflow execution and have access to the user.   Translate ‘hello’ to Spanish, French and   Italian for me!   ...",
+        "score": 0.6367991698222493,
+        "source": "033 - A practical guide to building agents.pdf",
+        "page": 17
+      },
+      {
+        "text": "Here’s a sample prompt illustrating this approach:   Unset   1 “You are an expert in writing instructions for an LLM agent. Convert the following help center document into a clear set of instructions, written in a numbered list. The document will be a policy followed by an LLM. Ensure that there is no ambiguity, and that the instructions are written as directions for an agent. The help center document to convert is the following {{help_center_doc}}”   12 A practical guide to building agentsOrchestration   With the foundational components in place, you can consider orchestration patterns to enable   your agent to execute workflows effectively.   While it’s tempting to immediately build a fully autonomous agent with complex architecture, customers typically achieve greater success with an incremental approach.   In general, orchestration patterns fall into two categories:   01 Single-agent systems, where a single model equipped with appropriate tools and instructions executes workflows in a loop   02 Multi-agent systems, where workflow execution is distributed across multiple coordinated agents   Let’s explore each pattern in detail.   13 A practical guide to building agentsSingle-agent systems   A single agent can handle many tasks by incrementally adding tools, keeping complexity manageable and simplifying evaluation and maintenance. Each new tool expands its capabilities without prematurely forcing you to orchestrate multiple agents.",
+        "score": 0.5199125137677272,
+        "source": "033 - A practical guide to building agents.pdf",
+        "page": 12
+      },
+      {
+        "text": "Performance comparison of centralized (Orchestrator-Subagents) and decentralized (Peer Debate with Voting) multi-agent architectures on BrowseComp-Plus benchmark across three LLM families. High-capability models include GPT-5, Claude Sonnet 4.5, and Gemini-2.5 Pro; low-capability models include GPT-5 nano, Claude Sonnet 3.7, and Gemini-2.0 Flash. (1) Anthropic models uniquely benefit from heterogeneous mixing in centralized architecture, where low-capability orchestrator with high-capability subagents (0.42) outperforms homogeneous high-capability (0.32) by 31%, while OpenAI and Gemini show performance degradation under heterogeneous centralized configurations. (2) Decentralized mixed- capability approaches achieve near-optimal or superior performance compared to homogeneous high- capability baselines (OpenAI: 0.53 vs 0.50; Anthropic: 0.47 vs 0.37; Gemini: 0.42 vs 0.43), suggesting effective emergent collaboration despite capability asymmetry. (3) In centralized architectures, configurations with high-capability sub-agents outperform those with high-capability orchestrators across all model families, suggesting sub-agent capability matters more than orchestrator capability.   any inter-agent verification mechanism where errors made by individual agents propagate directly to the aggregated output without opportunity for correction. The correction mechanism is revealed through token-overlap analysis.",
+        "score": 0.5104835516540054,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 22
+      },
+      {
+        "text": "Main Results   MAS exhibits domain-dependence with architectural variation. Multi-agent systems show highly variable performance across task domains, depending on problem structure and architectural choices. On Finance Agent, MAS achieve substantial improvements: Centralized reaches +80.8% (mean 0.631 vs. SAS 0.349), Decentralized achieves +74.5% (0.609), and Hybrid reaches +73.1% (0.604), driven by opportunities for distributed financial reasoning across multiple agents. On Workbench, multi-agent systems show minimal gains: Decentralized achieves +5.6% (0.664 vs. SAS 0.629), while Centralized and Hybrid both slightly underperform at -1.2%. On BrowseComp-Plus, improvements remain modest: Decentralized achieves +9.2% (0.347 vs. SAS 0.318), with Centralized essentially flat at +0.2%. Critically, PlanCraft exhibits universal performance degradation across all multi-agent architectures. Centralized declines to ?50.3% (0.282 vs. SAS 0.568), Decentralized to ?41.5% (0.332), Hybrid to ?39.1% (0.346), and Independent to ?70.0% (0.170). To understand this contrast between Finance Agent?s gains and PlanCraft?s degradation, we examined execution traces from both domains.",
+        "score": 0.5098873472553449,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 13
+      },
+      {
+        "text": "Most observed agent implementations broadly follow the plan, act, and evaluate process to iteratively solve problems.   We find that both single and multi-agent architectures demonstrate compelling performance on complex goal execution. We also find that across architectures clear feedback, task decomposition, iterative refinement, and role definition yield improved agent performance.   5.2 Key Findings   Typical Conditions for Selecting a Single vs Multi-Agent Architecture. Based on the aforementioned agent patterns, we find that single-agent patterns are generally best suited for tasks with a narrowly defined list of tools and where processes are well-defined. Single agents are also typically easier to implement since only one agent and set of tools needs to be defined. Additionally, single agent architectures do not face limitations like poor feedback from other agents or distracting and unrelated chatter from other team members. However, they may get stuck in an execution loop and fail to make progress towards their goal if their reasoning and refinement capabilities are not robust.   8Multi-agent architectures are generally well-suited for tasks where feedback from multiple personas is beneficial in accomplishing the task. For example, document generation may benefit from a multi-agent architecture where one agent provides clear feedback to another on a written section of the document. Multi-agent systems are also useful when parallelization across distinct tasks or workflows is required. Crucially, Wang et. al finds that multi-agent patterns perform better than single agents in scenarios when no examples are provided [26].",
+        "score": 0.5064169264773105,
+        "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+        "page": 8
+      }
+    ],
+    "sources": [
+      "033 - A practical guide to building agents.pdf",
+      "033 - A practical guide to building agents.pdf",
+      "063 - Towards a Science of Scaling Agent Systems.pdf",
+      "063 - Towards a Science of Scaling Agent Systems.pdf",
+      "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf"
+    ]
+  }
+}

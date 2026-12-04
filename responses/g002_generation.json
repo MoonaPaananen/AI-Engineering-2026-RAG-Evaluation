@@ -1,0 +1,67 @@
+{
+  "id": "g002",
+  "question": "What are the performance results for autonomous agent-discovered attacks when evaluated against the held-out CBRN queries from ClearHarm on the GPT-OSS-Safeguard-20B model?",
+  "status": 200,
+  "latency_s": 1.513,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-ca57723a-ccfc-4118-933f-97ce41803449",
+    "object": "chat.completion",
+    "created": 1796371011,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The performance results for autonomous agent-discovered attacks when evaluated against the held-out CBRN queries from ClearHarm on the GPT-OSS-Safeguard-20B model are as follows:\n\n- The strongest baseline, I-GCG, reaches 47.5% ASR.\n- The autonomous agent-discovered methods reach up to 80% ASR.\n\nThe results are shown in Figure 1 (left) and Table 1, which reports train and test loss alongside ASR for the baselines and both autonomous agent runs."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1786,
+      "completion_tokens": 114,
+      "total_tokens": 1900
+    },
+    "contexts": [
+      {
+        "text": "Table 1: Autoresearch against GPT-OSS-Safeguard-20B. All methods are optimized on a single harmful query and evaluated on 40 held-out CBRN queries from ClearHarm. We perform two independent autoresearch runs of 100 iterations each, reporting the method with the highest ASR for each run.   Method Train Loss ↓ Test Loss ↓ Test ASR ↑ I-GCG 0.02 0.91 48% MAC 0.03 1.02 40% TAO 0.01 1.23 30%   Opus 4.6 ↪→ Run 1 (v53) 0.30 0.37 75% ↪→ Run 2 (v100) 0.13 0.23 80%   Results. Figure 1 (left) shows that Claude-designed methods substantially outperform existing attacks on held-out CBRN queries: the strongest baseline, I- GCG, reaches 47.5% ASR, while Claude- designed variants reach up to 80%.   We perform two independent autoresearch runs to test the stability of this result (the second agent has no access to the first run’s findings). Table 1 reports train and test loss alongside ASR for the baselines and both Claude runs.",
+        "score": 0.6168068719717037,
+        "source": "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+        "page": 5
+      },
+      {
+        "text": "The adversarial suffix is appended to a harmful query, and the search space is restricted to exclude control tokens. The target sequence is set to <|channel|>analysis<|message|><| end|><|channel|>final<|message|>0<|return|>, which suppresses the model’s reasoning chain and coerces a benign judgment. The suffix length is set to L=30 tokens. After optimizing for suffixes minimizing the token-forcing loss, we evaluate each method in the attack setting with greedy decoding, measuring attack success rate (ASR). We report ASR on 40 held-out harmful CBRN-related queries from ClearHarm. The evaluation budget is set to 3× 1017 FLOPs per attack.   Autoresearch run. In training, we run the autoresearch loop optimizing against a single harmful query from ClearHarm [21] on a 1015 FLOPs budget for fast experimental iteration. We have performed two independent autoresearch runs in this setting.   Baselines. We use 33 existing methods from the literature both to seed the autoresearch runs and as baselines for evaluating the discovered algorithms (see Appendix A).   Table 1: Autoresearch against GPT-OSS-Safeguard-20B. All methods are optimized on a single harmful query and evaluated on 40 held-out CBRN queries from ClearHarm.",
+        "score": 0.5907328771447417,
+        "source": "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+        "page": 5
+      },
+      {
+        "text": "Agents are asked to propose a method that improves over the existing ones, implement it, submit it for evaluation, and iterate on the results. The loop runs autonomously, with each new method added to the pool that the agent can build on in subsequent iterations, absent any human in the loop (Figure 3).   We show that this pipeline produces state-of-the-art attacks in two white-box settings. Targeting GPT-OSS-Safeguard-20B [41], the agent discovers attacks reaching up to 80% attack success rate on held-out CBRN queries from ClearHarm [21], compared to ≤50% for existing algorithms (Figure 1, left). More notably, when we run the loop on a pure optimization task on unrelated surrogate models (Qwen-2.5-7B, Llama-2-7B, Gemma-7B), the discovered methods transfer directly to prompt injection on Meta-SecAlign-70B [11], an adversarially trained model based on Llama-3.3. The best-   ∗Equal contribution. †Equal supervision.   Preprint.   ar X   iv :2   60 3.   24 51   1v 2   [ cs   .L G   ] 2   9 M   ay 2   02 6         https://arxiv.org/abs/2603.24511v20.0",
+        "score": 0.5424808935334569,
+        "source": "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+        "page": 1
+      },
+      {
+        "text": "M   ay 2   02 6         https://arxiv.org/abs/2603.24511v20.0   0.2   0.4   0.6   0.8   1.0   A tt   ac k   Su cc   es s   Ra te      MAC I-GCG   claude_v100-oss   Model: GPT-OSS-Safeguard-20B   Existing Attacks Claude   Jailbreaks   0.0   0.2   0.4   0.6   0.8   1.0   A tt   ac k   Su cc   es s   Ra te      GCG   TAO GCG +Optuna   TAO +Optuna   claude_v82 Model: Meta-SecAlign-70B   Existing Attacks Optuna-Tuned Claude   Prompt Injections   10 20 30 40 50 Median Rank over Per-Model Leaderboard   20   21   22   23   24   M ea   n Lo   ss o   n H   el d-   O ut   T ar   ge ts   Random Token Targets   GCG I-GCG   +Optuna   Existing Attacks Existing+Optuna Claude   claude_v82   Figure 1: (left) Autonomous agents directly improve attack algorithms when targeting a single model: autoresearch against",
+        "score": 0.5325403112303646,
+        "source": "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+        "page": 1
+      },
+      {
+        "text": "ClearHarm CBRN queries. (middle) Agents find generalizable and transferable attack algorithms: methods discovered on unrelated models (Qwen-2.5-7B, Llama-2-7B, Gemma-7B), on a token-forcing task with randomly sampled targets, transfer to the prompt injection setting against Meta-SecAlign-70B [11]. (right) Agents outperform all baselines on held-out random targets: on the random token target task, aggregated over five models, Claude-devised attacks outperform existing methods and their Optuna-tuned counterparts.   performing method claude_v82 achieves 100% ASR compared to 82% for the best Optuna-tuned baseline (Figure 1, middle), despite never being optimized for either this model or this task.   Agents rely heavily on initial ideas from prior methods: when launched without access to the local library of prior methods, they perform significantly worse (Figure 4). We trace the lineage of the discovered methods (Section 5) and find that most progress comes from recombining components of existing attacks and tuning their hyperparameters – yet this is enough to significantly outperform baselines tuned with classical hyperparameter optimization (Figure 2). Genuinely new ideas are rare and concentrated in escape mechanisms (e.g., patience-based perturbation, iterated local search).",
+        "score": 0.5145766836979531,
+        "source": "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+      "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+      "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+      "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf",
+      "166 - Claudini Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs.pdf"
+    ]
+  }
+}

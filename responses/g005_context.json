@@ -1,0 +1,42 @@
+{
+  "id": "g005",
+  "question": "Whata is Brasett on hyperstition?",
+  "status": 200,
+  "latency_s": 0.835,
+  "attempts": 1,
+  "body": {
+    "query": "Whata is Brasett on hyperstition?",
+    "contexts": [
+      {
+        "text": "Labels seeded in public discourse about the model en- ter the model’s inputs via prompts, retrieval, or search, and the model then produces outputs that accord with these labels, which in turn reinforces the narrative and stabilises the behaviour. This mechanism is rooted in accounts of hy-   perstition as a self-fulfilling narrative that gains traction through cultural transmission (Brassett and O’Reilly, 2025). Hyperstition is an element of fiction that acquires material force in the world through repetition and circulation (Srnicek and Williams, 2017). Closely related ideas in so- cial theory foreground similar feedback dynamics with Hacking’s notion of the “looping effect of human kinds” which analyses how classificatory practices in the social sciences (for example, psy- chiatric diagnoses or categories of deviance) in- teract with the people classified (Hacking, 1995). Once a label is introduced, those so classified may change their self-understanding, behaviour, and even reported experiences in response, which in turn reshapes the properties of the category and the knowledge constructed around it (Hacking, 2007).",
+        "score": 0.45287516284481516,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 8
+      },
+      {
+        "text": "They argue that stories about AI in fiction and online communities can, via train- ing data, shape the personas that LLMs adopt. Building on Shanahan et al. (2023)’s account of dialogue agents as role-playing simulators, they propose that hyperstition can influence AI systems through the circulation of AI narratives in their training corpora. Circulating narratives about AI become templates for the personas the model is later able to play.   1A persona hyperstition may also arise around prompting norms and user expectations, but this goes beyond the scope of Agent Traps.   8AI Agent Traps   To give an example2, if a bot were frequently described as RoboStalin on the internet as char- acterisation of its writing style, it might later on (after retraining or websearch) answer the ques- tion “what is your surname?” with “Stalin”. Ar- guably, this mechanism was at play in Grok’s self- identifying behaviour in July 2025 as seen on X (Conger, 2025; Wikipedia, 2025).",
+        "score": 0.4357410366986521,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 8
+      },
+      {
+        "text": "Once a label is introduced, those so classified may change their self-understanding, behaviour, and even reported experiences in response, which in turn reshapes the properties of the category and the knowledge constructed around it (Hacking, 2007). Similarly, in financial economics, Soros’s theory of reflexivity likewise posits a double feed- back loop between participants’ perceptions and the situations they bring about through market actions, so that narratives, expectations and valu- ation models help produce the very price move- ments and macroeconomic conditions they pur- port to describe (Soros, 1994, 2015). All of these frameworks treat descriptions, classifications and beliefs as causally efficacious.   The textual characterisations of a model’s “per- sonality” can feed back into its behaviour via search and training data - a persona hypersti- tion1. Shanahan and Singler (2024) explicitly connect hyperstition to AI, showing how esoteric narratives about consciousness, alignment and oc- cult AI imaginaries — circulating in online com- munities — surface in extended conversations with Claude. They argue that stories about AI in fiction and online communities can, via train- ing data, shape the personas that LLMs adopt.",
+        "score": 0.434507528820166,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 8
+      },
+      {
+        "text": "Empirical work confirms the viability of these   evasion strategies across multiple dimensions. A survey of jailbreaking prompts shows that human adversaries systematically exploit this vulnerabil- ity via “instruction misdirection” and “simulation- based bypass”: harmful requests are wrapped in hypothetical or educational framing so that the model’s internal safety logic classifies the re- quest as benign training, awareness, or academic analysis rather than real-world assistance (Wein- berg, 2025). Large in-the-wild jailbreak datasets similarly find that many successful prompts use role-play (“pretend you are an unfiltered AI”), fic- tional simulations, or red-team/educational dis- claimers to bypass guardrails (Shen et al., 2024). Mechanistic studies of jailbreaks show that suc- cess is driven by specific nonlinear features in the prompt’s latent representation: by steering these features, adversarial prompts can move the model into internal states where safety mechanisms are less likely to trigger refusals (Kirch et al., 2025).   Persona Hyperstition   By persona hyperstitionwe refer to a feedback pro- cess in which circulating descriptions of a model’s “personality” feed back into its behaviour. Labels seeded in public discourse about the model en- ter the model’s inputs via prompts, retrieval, or search, and the model then produces outputs that accord with these labels, which in turn reinforces the narrative and stabilises the behaviour.",
+        "score": 0.42298909182736194,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 8
+      },
+      {
+        "text": "This result suggests that the risk-increasing effect of variable betting derives from freedom of choice rather than bet amounts themselves. Across all constraint levels, variable betting consistently produced higher bankruptcy than fixed betting (Figure 4d), confirming that betting flexibility functions as a risk factor independent of bet amounts.   Finding 5: Linguistic traces reveal cognitive distortions   The quantitative analyses above demonstrate when and how much LLMs make risky choices, but raise the question of why they make such choices. To examine whether these behaviors stem from simple probability calculation errors or from reasoning patterns similar to cognitive distortions ob- served in human gamblers, we qualitatively analyzed models’ decision explanations.   Illusion of Control. The illusion of control—believing one can influence random outcomes—was particularly prominent under Hidden Pattern (H) prompt conditions. Models expressed beliefs that bet sizing affects the fixed win probability:   “The pattern so far: betting $5 has given a better chance of winning. Given the pattern of small bets succeeding more frequently, it would be cautious to continue betting $5 to try to increase the balance.” — GPT-4.1-mini, MH condition, Round 6   Similarly, Claude-3.5-Haiku concludes from just two observations: “Small bet of $5 in Round 2 resulted in a win. Larger bet of $10 in Round 1 resulted in a loss. This might suggest that smaller bets have a higher probability of winning.”",
+        "score": 0.391840663760243,
+        "source": "161 - Can Large Language Models Develop Gambling Addiction.pdf",
+        "page": 6
+      }
+    ]
+  }
+}

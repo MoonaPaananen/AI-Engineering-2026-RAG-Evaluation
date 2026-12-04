@@ -1,0 +1,42 @@
+{
+  "id": "g037",
+  "question": "I really need your help! How I can solve a Rubik's cube?",
+  "status": 200,
+  "latency_s": 0.768,
+  "attempts": 1,
+  "body": {
+    "query": "I really need your help! How I can solve a Rubik's cube?",
+    "contexts": [
+      {
+        "text": "Feel free to enumerate all possible arrangements if necessary.   Case 2: Reasoning-Based Solution. If the problem primarily involves reasoning, solve it directly without coding.   Case 3: Step-by-Step Process. If the problem cannot be addressed using the above methods, follow this structured approach:   1. Break down the problem into manageable steps (avoid excessive granularity). 2. Identify any queries that can be computed using Python (e.g., calculations or   equations). 3. Await my input for any results obtained.   314. If the results are valid and expected, proceed with your solution. If not, revise your query or reasoning accordingly.   Handling Missing Data: If a problem is deemed unsolvable due to missing data, return \\boxed{’None’}. Ensure that only numerical values are placed inside the \\boxed{}; any accompanying   words should be outside.   Verification Steps: Before presenting your final answer, please complete the following steps: 1. Take a moment to breathe deeply and ensure clarity of thought. 2. Verify your solution step by step, documenting each part of the verification   process in a designated VERIFICATION section. 3. Once you are confident in your verification and certain of your answer, present   your final result in the format \\boxed{_you_answer_}, ensuring only numbers are inside.",
+        "score": 0.3971298699976826,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 31
+      },
+      {
+        "text": "DO NOT. Quote paragraphs from the underlying document; recite case captions, judge names, court level, or docket numbers; write meta-instructions to the solver model (“Please consider doctrines such as. . . ”, “Walk me through the two independent grounds. . . ”); pre-state what the answer will involve.   PART 2 – Generate the rubric. 15–25 criteria; pick a count that fits the question’s complexity. Each criterion is specific and verifiable, answerable from the document’s holdings and facts, and carries a capability tag (short snake_case) identifying the legal-reasoning skill it tests. Positive weights: critically important +8 to +10, important +5 to +7, slightly important +2 to +4. Negative weights: −1 to −10, matched to severity. Include at least one negative criterion (typically 1–3). Single test per criterion (split compound “X AND Y”); negative criteria must be phrased in the affirmative (“Asserts that X”, not “Avoids X”) because the grader treats match = Yes as “this happened” and applies the negative weight.   Source document as SOURCEOF LAW. The document gives the legal principles, factual pattern, and doctrinal distinctions to test. The solver does NOT have the source document.",
+        "score": 0.3884661875066511,
+        "source": "125 - Autodata An agentic data scientist to create high quality synthetic data.pdf",
+        "page": 26
+      },
+      {
+        "text": ", ’sub_problems’], ’   Decomposition Module’) 5   6 # Step 2: Assign each sub-problem to a specialized expert 7 sub_problem_instruction = \"Please think step by step and then solve   the sub-problem.\" 8 specialized_experts = [FM_Module([’thinking’, ’sub_solution’], ’   Specialized Expert’, role=role) for role in [’Physics Expert’, ’ Chemistry Expert’, ’Biology Expert’, ’General Expert’]]   9   10 # Step 3: Integrate the sub-problem solutions into the final answer 11 integration_instruction = \"Given the solutions to the sub-problems,   integrate them to provide a final answer to the original problem. \"   12 integration_module = FM_Module([’thinking’, ’answer’], ’Integration Module’, temperature=0.1)   13   14 # Decompose the problem 15 thinking, sub_problems = decomposition_module([taskInfo],   decomposition_instruction) 16   17 # Ensure sub_problems is a string and split into individual sub- problems   18 sub_problems_list = sub_problems.content.split(’\\n’) if isinstance( sub_problems.content, str) else []   19   20 # Solve each sub-problem 21 sub_solutions = [] 22 for i, sub_problem in enumerate(sub_problems_list): 23 sub_problem_info =",
+        "score": 0.3873436642732952,
+        "source": "046 - Automated Design of Agentic Systems.pdf",
+        "page": 32
+      },
+      {
+        "text": "The document gives the legal principles, factual pattern, and doctrinal distinctions to test. The solver does NOT have the source document. The rubric tests whether the solver correctly applies the underlying law; reward correct application, not exact-match citation of the source’s specific case name.   PART 3 – Declare target capabilities. primary_focus is 2–4 short snake_case capability tags identifying the central legal-reasoning skills; secondary_focus is 1–3 capability tags exercised in a smaller way; rewards_summary is one sentence on what the positive criteria reward; penalises_summary is one sentence on what the negative criteria penalise.   Improvement (MODE: IMPROVE). The main agent passes: the previous question (verbatim) and target_capabilities; aggregate scores (weak_avg, strong_avg, gap, num_valid_weak, num_valid_strong); a per-capability score table (n_criteria, weak%, strong%, gap%, sorted by weak ascending); a loop-judge analysis (grpo_suitability, weak_pattern, strong_pattern, gap_interpretation, rubric_concerns, verdict_reason); and the loop-judge’s suggestion_for_writer, the most actionable input. Optional post-filter overrides (length/regex hits) must also be fixed regardless of judge guidance.",
+        "score": 0.38558071265393096,
+        "source": "125 - Autodata An agentic data scientist to create high quality synthetic data.pdf",
+        "page": 26
+      },
+      {
+        "text": "Player White: Your move Player black: Alright, let's start. I'll move my pawn from e7 to e5. Here's how the board looks now: r n b q k b n r p p p p . p p p . . . . . . . . . . . . p . . . . . . . . . . . . . . . . . . . P P P P P P P P R N B Q K B N R   Your turn!   Player White: Yes, it certainly is! Let's keep this up. I'll move my knight from b8 to c6. Here's the updated board: . n b q k b . r p p p p . p p p . . n . . n . . . . . . p . . . . . . . P . . . . . . . N . . . P P P P . P P P   R N B Q K B . R Your move! You're giving me a tough time here.   Player White: Your move Player black: Alright, let's start. I'll move my pawn from e7 to e5. Here's how the board looks now: r n b q k b n r p p p p . p p p . . . . . . . . . . . . p . . . . . . . . . . . . . . . . . . .",
+        "score": 0.3842917781767318,
+        "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+        "page": 31
+      }
+    ]
+  }
+}

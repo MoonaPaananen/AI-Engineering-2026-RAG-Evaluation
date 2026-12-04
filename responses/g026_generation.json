@@ -1,0 +1,67 @@
+{
+  "id": "g026",
+  "question": "Wut is the imprecive improvment in reasoning accuracy on the MATH benchmork when using the cloud-based LLM exlusively, and how does the number of sub-tasks affect reasoning efficiency for MATH tasks?",
+  "status": 200,
+  "latency_s": 1.33,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-0f2dadff-413c-4506-9a43-f2f8c23cc62c",
+    "object": "chat.completion",
+    "created": 1796371063,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The impressive improvement in reasoning accuracy on the MATH benchmark when using the cloud-based LLM exclusively is an increase from 63% to 78%. Regarding the number of sub-tasks, the document states that as the number of sub-tasks increases, the enhancement in efficiency becomes increasingly pronounced. This is demonstrated in the supplementary experiment where the model consistently maintains high reasoning efficiency across tasks with different numbers of sub-task nodes."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1713,
+      "completion_tokens": 89,
+      "total_tokens": 1802
+    },
+    "contexts": [
+      {
+        "text": "(g) P3   10.0 12.5 15.0 17.5 20.0 CTime(s)   70.0   72.5   75.0   77.5   80.0   82.5   85.0   Ac c   (% )   DoT DataShunt   (h) CSQA   Acc − CTime trade-off Figure 6: Acc − Cost trade-off curves on 4 benchmarks.   Moreover, We are surprised to discover that, without considering costs, using the cloud-based LLM exclusively can greatly improve the reasoning accuracy on the challenging MATH and CHAMP benchmarks, where accuracy increased from 63% to 78% and from 57% to 64%, respectively, compared to the best baseline.   5.5 Trade-off Between Accuracy and Cost The ablation study demonstrates that our on-graph reasoningmethod significantly enhances the reasoning capability of LLMs, though at a higher computational cost. In this section, we delve into the detailed relationship between cost and reasoning accuracy to identify the achievable performance upper bound under different budget con- straints. Based on our original task allocation strategy, we generate diverse model allocation schemes by proportionally assigning more sub-tasks to either the cloud-based LLM or the local deployed SLM according to the difficulty level of sub-tasks, resulting in the various data points shown in the figure.",
+        "score": 0.6111175482965878,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 8
+      },
+      {
+        "text": "trade-off curves on 4 benchmarks.   Moreover, We are surprised to discover that, without considering costs, using the cloud-based LLM exclusively can greatly improve the reasoning accuracy on the challenging MATH and CHAMP benchmarks, where accuracy increased from 63% to 78% and from 57% to 64%, respectively, compared to the best baseline.   5.5 Trade-off Between Accuracy and Cost The ablation study demonstrates that our on-graph reasoningmethod significantly enhances the reasoning capability of LLMs, though at a higher computational cost. In this section, we delve into the detailed relationship between cost and reasoning accuracy to identify the achievable performance upper bound under different budget con- straints. Based on our original task allocation strategy, we generate diverse model allocation schemes by proportionally assigning more sub-tasks to either the cloud-based LLM or the local deployed SLM according to the difficulty level of sub-tasks, resulting in the various data points shown in the figure. We also introduce DataShunt as a baseline, where the proportion of tasks handled by the LLMs is adjusted by tuning the LLM evaluation thresholds. We test our method on four benchmarks, plotting the trade-off curves for accu- racy versus API cost and accuracy versus time cost. As illustrated in Figure 6, our curve consistently remains above the baseline curve.",
+        "score": 0.6015998829590071,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 8
+      },
+      {
+        "text": "The experimental results demonstrate that our approach sig- nificantly reduces costs while maintaining accuracy within an ac- ceptable range of decline. Across seven benchmarks, the relative changes in accuracy compared to the best baseline results are: - 2.38%, -7.35%, -13.89%, -6.35%, 1.75%, 5.59%, and 0%. Notably, posi- tive improvements are observed in some cases, suggesting that our framework has the potential to enhance LLMs’ reasoning capability. This enhancement is further discussed in ablation study 5.4. At the same time, our approach achieves a substantial reduction in cost compared to the baseline with the highest accuracy, with an average time reduction of 66.12% and an average API cost reduction of 83.57% which far exceeded the decline in accuracy.   Moreover, on P3 and SCAN benchmarks, CoT achieves the best performance, indicating that a sequential linear reasoning structure is better suited for these task types. In contrast, on more complex mathematical reasoning benchmarks like MATH, CHAMP, and WebShop, ToT achieves the highest reasoning accuracy, demonstrat- ing the effectiveness of the multiple-proposal strategy.",
+        "score": 0.5675119442525551,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 6
+      },
+      {
+        "text": "Therefore, we utilize GPT-4o to evaluate the independence of task decomposition across the entire test set, with the results presented in Table 5. The results indicate that our task decomposition method achieves an average improvement of 15.7% in subtask independence compared to the baseline, demonstrating a clear advantage. Moreover, this improve- ment contributes to enhanced reasoning accuracy and reduced reasoning costs.   A.3 Impact of the Number of Sub-tasks on Reasoning Efficiency   As problems become more complex and the number of decomposed sub-tasks increases, whether our framework can achieve a signifi- cant improvement in reasoning efficiency while maintaining accu- racy remains a valuable research question. Therefore, we conduct supplementary experiment, where we compare our method with baseline that sequentially reason all sub-tasks on SLM and perform statistical analyses based on varying numbers of sub-tasks. The re- sults in Table 6 demonstrate that our model consistently maintains high reasoning efficiency across tasks with different numbers of sub-task nodes.   Furthermore, as the number of sub-tasks increases, the enhance- ment in efficiency becomes increasingly pronounced. When the   (a) Intra-category generalization: MATH   Train Test Acc Time API MATH MATH 59% 22.6 1.02¢   DROP, CHAMP MATH 58% 26.9 1.28¢ / MATH 32% 33.2 2.18¢   (",
+        "score": 0.5248790301904641,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 10
+      },
+      {
+        "text": "In contrast, on more complex mathematical reasoning benchmarks like MATH, CHAMP, and WebShop, ToT achieves the highest reasoning accuracy, demonstrat- ing the effectiveness of the multiple-proposal strategy. However,Division-of-Thoughts: Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents WWW ’25, April 28-May 2, 2025, Sydney, NSW, Australia   Methods SLM Ratio SR # Evaluation API Cost Zero-Shot LLM 53.11% 92.78% 1 $2.56 Binary-Search 69.46% 88.45% 8.456 $16.45 𝛼-tree (n=1) 85.53% 99.44% 3.4589 $7.34 𝛼-tree (n=2) 86.45% 96.34% 2.3445 $5.12   Table 2: Methods for Searching Optimal Allocation Scheme   our approach incurs less than half of CoT’s cost and only one-tenth of ToT’s cost while still achieving comparable performance, high- lighting the broad applicability of our graph-structured reasoning and the effectiveness of the edge-cloud collaboration.",
+        "score": 0.5151094735539655,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 6
+      }
+    ],
+    "sources": [
+      "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+      "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+      "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+      "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+      "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf"
+    ]
+  }
+}

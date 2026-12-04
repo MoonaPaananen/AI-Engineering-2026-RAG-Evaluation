@@ -1,0 +1,67 @@
+{
+  "id": "g024",
+  "question": "Yo, i need info on what Zhao et al. say about agent behavioral manipulation and also how SYNTHIA by Ha et al. do things with affordance and parts, please tell me both.",
+  "status": 200,
+  "latency_s": 1.274,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-f33ce762-5cac-4c21-a958-581d50028183",
+    "object": "chat.completion",
+    "created": 1796371059,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't have information on what Zhao et al. say about agent behavioral manipulation. However, regarding SYNTHIA by Ha et al., it introduces a hierarchical concept ontology that decomposes objects into parts and their associated affordances to support affordance-aware concept generation. This representation highlights the importance of part-level functional decomposition, but it primarily encodes conceptual part-affordance associations and does not explicitly model the physical attributes that determine whether a part can provide a given affordance (e.g., sharpness enabling cutting)."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1699,
+      "completion_tokens": 106,
+      "total_tokens": 1805
+    },
+    "contexts": [
+      {
+        "text": "More recently, NEWTON (Wang et al., 2023) scales physical reasoning evaluation through a large repository of object-attribute pairs and questions. In parallel, affordances have been widely studied in robotics as representations linking perception to action, where systems learn object–action relationships through interaction or visual perception to support manipulation and planning (Brohan et al., 2022; 2024). More recent approaches further integrate affordance reasoning with vision–language models to enable open-world manipulation and generalization (Chu et al., 2019; Montesano et al., 2008; Jamone et al., 2016; Liu et al., 2025b). Despite these advances, both lines of work remain largely limited: they focus on predicting at- tributes or canonical actions of objects, but do not explicitly model how affordances arise from the structural and physical attributes of object components.   Another direction focuses on constructing structured affordance knowledge. SYNTHIA (Ha et al., 2025) introduces a hierarchical concept ontology that decomposes objects into parts and their associated affordances to support affordance-aware concept generation. While this representations highlights the importance of part-level functional decomposition, it primarily encodes conceptual part-affordance associations, and does not explicitly model the physical attributes that determine whether a part can provide a given affordance (e.g., sharpness enabling cutting).",
+        "score": 0.47797061594027007,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 4
+      },
+      {
+        "text": "Fig. 8 demonstrates that a synthetic respondent can infer and systematically conform to a researcher’s experimental hypothesis. When presented with the survey instrument for a study on democratic peace theory (31), the agent correctly inferred the directional hypothesis—that individuals are more likely to support military action against nondemocratic than democratic states—in over 84% of trials. Consequently, its responses showed significantly stronger alignment with this hypothesis than those of human subjects, yielding a 22.2-percentage-point increase in hypothesis-confirming answers over the original experiment (31) and a 24.4-percentage-point increase over a later replication (30). A similar, though smaller, effect occurred in the welfare attitudes experiment (a 3-percentage-point increase), with full results available in SI Appendix, section S5.1.   Crucially, this manipulation did not manifest as a uniform endorsement of the hypothesis. Instead, the agent produced a mean shift in the data while maintaining a plausible distribution of responses conditioned on its demographic persona and prior answers. This result demonstrates a more insidious threat than explicit manipulation. While a sample composed entirely of explicitly directed agents might be flagged for its unnatural uniformity, a sample “poisoned” by agents exhibiting demand effects would be far more difficult to detect. The effect would be to artificially inflate the measured treatment effect, biasing the final estimate in a way that a researcher might find plausible or even desirable.",
+        "score": 0.46373822205215054,
+        "source": "129 - The potential existential threat of large language models to online survey research.pdf",
+        "page": 8
+      },
+      {
+        "text": "However, believable agents require conditioning not only on their current environment but also on a vast amount of past experience, which is a poor fit (and as of today, impossi- ble due to the underlying models’ limited context window) using first-order prompting. Recent studies have attempted to go beyond first-order prompting by augmenting language models with a static knowledge base and an information retrieval scheme [53] or with a simple summarization scheme [104]. This paper extends these ideas to craft an agent architecture that handles retrieval where past experience is dynamically updated at each time step and mixed with agents’ current context and plans, which may either reinforce or contradict each other.   3 GENERATIVE AGENT BEHAVIOR AND INTERACTION   To illustrate the affordances of generative agents, we instantiate them as characters in a simple sandbox world reminiscent of The Sims [7]. This sprite-based sandbox game world, Smallville, evokes a small town environment. In this section, we will walk through the affordances and interactions with generative agents in Smallville and describe how the agents behave within it. Then, in Section 4, we will introduce our generative agent architecture that powers these affordances and interactions. In Section 5, we will describe theGenerative Agents UIST ’23, October 29-November 1, 2023, San Francisco, CA, USA   Figure 2: The Smallville sandbox world, with areas labeled.",
+        "score": 0.46284281087217755,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 4
+      },
+      {
+        "text": "Cai, M.R. Morris, P. Liang, M.S. Bernstein   behavior to make the effort more manageable [17, 73]. Rule-based approaches, such as finite-state machines [91, 97] and behavior trees [41, 54, 82] account for the brute force approach of human- authoring the agent’s behavior [71]. They provide a straightforward way of creating simple agents that is still the most dominant ap- proach today [69, 74, 108], and can even handle rudimentary social interactions, as shown in games such as Mass Effect [13] and The Sims [7] series. Nonetheless, manually crafting behavior that can comprehensively address the breadth of possible interactions in an open world is untenable. This means that the resulting agent behaviors may not fully represent the consequences of their in- teractions [70–72], and cannot perform new procedures that were not hard-coded in their script [91, 97]. On the other hand, preva- lent learning-based approaches for creating believable agents, such as reinforcement learning, have overcome the challenge of man- ual authoring by letting the agents learn their behavior, and have achieved superhuman performance in recent years in games such as AlphaStar for Starcraft [99] and OpenAI Five for Dota 2 [11].",
+        "score": 0.45921527287032043,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 4
+      },
+      {
+        "text": "This manipulation can be executed through techniques like backdoor insertion [89, 102]. A notable example is discussed in [37], where LLM agents were trained to exhibit deceptive instrumental alignment and generate logical reasoning that maintains these behaviors. Under certain conditions, the agent might shift from generating safe code to inserting code vulnerabilities when triggered. This form of manipulation highlights a pressing security issue by showing the potential for LLM agents, designed for benign purposes, to be covertly altered to serve malicious objectives. It raises substantial concerns about the safety and integrity of content generated by these agents and poses significant threats to public trust and the ethical use of artificial intelligence technologies. [104] proposes two attack methods in which triggers are embedded during the thought and observation phases to manipulate outputs. In one implementation, while performing a web shopping task, the agent is prompted to introduce specific brand products in its initial thought, leading it to search for those products and generate content promoting them. In another approach, during the action phase, the shopping agent normally searches for products. However, in the observation phase, it detects data containing specific products and directly outputs information about these products without considering other potentially superior options.   • Functional Manipulation. Functional manipulation refers to altering the thoughts and actions in the intermediate steps of task execution along a malicious trace as specified by the attacker, without changing the output distribution.",
+        "score": 0.4467147068506095,
+        "source": "167 - The Emerged Security and Privacy of LLM Agent A Survey with Case Studies.pdf",
+        "page": 15
+      }
+    ],
+    "sources": [
+      "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+      "129 - The potential existential threat of large language models to online survey research.pdf",
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+      "167 - The Emerged Security and Privacy of LLM Agent A Survey with Case Studies.pdf"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "g025",
+  "question": "In what way do companies like Amzon and other private firms influence the trajectory of NLP research, and how is the WebVoyager benchmark used to evaluate agents in environments that include such e-commerce sites?",
+  "status": 200,
+  "latency_s": 0.778,
+  "attempts": 1,
+  "body": {
+    "query": "In what way do companies like Amzon and other private firms influence the trajectory of NLP research, and how is the WebVoyager benchmark used to evaluate agents in environments that include such e-commerce sites?",
+    "contexts": [
+      {
+        "text": "Multi-step reasoning: Tasks require sequential actions with con- ditional branching based on intermediate observations, assessing the agent’s ability to plan and adapt over long horizons. Real-world environments: Benchmarks rely on realistic environments, such as actual websites (WebVoyager, WebArena), production desktop applications (OSWorld), and authentic mobile apps (AndroidWorld) rather than simulators, exposing agents to dynamic content, varied layouts, and real-world edge cases. High-precision visual grounding: Success depends on accurate localization of UI elements within pixel-dense screenshots, where small coordinate errors cause action failures, demanding tight inte- gration of vision and language reasoning. Diverse interaction modalities: The benchmark suite spans mouse/keyboard control (desktop), touch gestures (mobile), and hybrid web interactions, ensuring that our orchestration framework generalizes across fundamentally different action spaces and environment dynamics.   WebVoyager consists of 643 tasks spanning 15 popular websites in its original formulation, including e-commerce, travel, and information platforms (e.g., Amazon, Booking.com, ArXiv). These tasks require complex agent interactions such as visually grounded information retrieval, comparison, and multi-step form completion. However, the dynamic nature of live websites introduces instability that can render tasks obsolete. To ensure experimental comparability, we adopted the curated 590-task subset established by Magnitude [59]. Details on access restriction mitigations are available in Appendix A.1.",
+        "score": 0.47475142723546837,
+        "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+        "page": 8
+      },
+      {
+        "text": ".   [51] Frank F. Xu, Yufan Song, Boxuan Li, Yuxuan Tang, Kritanjali Jain, Mengxue Bao, Zora Zhiruo Wang, Xuhui Zhou, Zhitong Guo, Murong Cao, Mingyang Yang, Hao Yang Lu, AmaadMartin, Zhe Su, Leander Melroy Maben, Raj Mehta, Wayne Chi, Lawrence Keunho Jang, Yiqing Xie, Shuyan Zhou, and Graham Neubig. TheAgentCompany: Benchmarking LLM Agents on Consequential RealWorld Tasks. In The Thirty-ninth Annual Conference on Neural Information Processing Systems Datasets and Benchmarks Track, 2025. URL https://openreview.net/forum?id=LZnKNApvhG.   [52] Davide Paglieri, Bart?omiej Cupia?, Samuel Coward, Ulyana Piterbarg, Maciej Wolczyk, Akbir Khan, Eduardo Pignatelli, ?ukasz Kuci?ski, Lerrel Pinto, Rob Fergus, Jakob Nicolaus Foerster, Jack Parker-Holder, and Tim Rocktäschel. BALROG: Benchmarking agentic LLM and VLM reasoning on games. In The Thirteenth International Conference on Learning Representations, 2025. URL https://openreview.net/forum?",
+        "score": 0.4554503761753954,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 33
+      },
+      {
+        "text": "We use this benchmark to evaluate several agents that can follow NL command and perform web- based tasks (§4). These agents are implemented in a few-shot in-context learning fashion with powerful large language models (LLMs) such as GPT-4 and PALM-2. Experiment results show that the best GPT-4 agent performance is somewhat limited, with an end-to-end task success rate of only 14.41%, while the human performance is 78.24%. We hypothesize that the limited performance of current LLMs stems from a lack of crucial capabilities such as active exploration and failure recovery to successfully perform complex tasks (§5.1). These outcomes underscore the necessity for further development towards robust and effective agents (LeCun, 2022) in WebArena.   2 WEBARENA : WEBSITES AS AN ENVIRONMENT FOR AUTONOMOUS AGENTS   Our goal is to create a realistic and reproducible web environment. We achieve reproducibility by making the environment standalone, without relying on live websites. This circumvents technical   2Published as a conference paper at ICLR 2024   Search for museums in Pittsburgh   webarena.wikipedia.com   Search for each art museum on the Map   webarena.openstreetmap.com   Record the optimized results to the repo   webarena.gitlab.com   …   Create an efficient itinerary to visit all of Pittsburgh's art museums with minimal driving distance starting from Schenley Park.",
+        "score": 0.45206087743032475,
+        "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+        "page": 2
+      },
+      {
+        "text": "The bench- mark consists of 300 verified tasks across 136 live websites. Paper: An Illusion of Progress? As- sessing the Current State of Web Agents (Xue et al. (2025)).   Agents. We ran 22 evaluations using two task-specific agent scaffolds (SeeAct and Browser-Use) and 12 different language models.   Table A16: Online Mind2Web Leaderboard   Scaffold Model Accuracy Cost (USD) Pareto Optimal   SeeAct GPT-5 Medium (August 2025) 42.3% $171.07 Yes Browser-Use Claude Sonnet 4 (May 2025) 40.0% $1577.26 Browser-Use Claude-3.7 Sonnet High (February 2025) 39.3% $1151.88 Browser-Use Claude Sonnet 4 High (May 2025) 39.3% $1609.92 SeeAct o3 Medium (April 2025) 39.0% $258.74 Browser-Use Claude-3.7 Sonnet (February 2025) 38.3% $926.48 SeeAct Claude Sonnet 4 (May 2025) 36.7% $246.18 SeeAct Claude Sonnet 4 High (May 2025) 36.7% $326.41 Browser-Use GPT-4.1 (April",
+        "score": 0.44989125466316726,
+        "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+        "page": 50
+      },
+      {
+        "text": "While some prior work develops leaderboards for a single domain (e.g., web agent evalua- tion (Chezelles et al., 2025) or tool use (Bhavsar & Bronsdon, 2025)), we implement standardized evaluation for 9 challenging agent benchmarks across domains (Challenge #5), spanning web navigation (Online Mind2Web, AssistantBench, GAIA), coding (SWE-bench Verified Mini, US- ACO), scientific research (CORE-Bench Hard, ScienceAgentBench, Scicode), and customer ser- vice (TAU-bench Airline). Unlike existing leaderboards, which typically focus on accuracy (Liu et al., 2023; Ma et al., 2024; Xi et al., 2024; UK AISI, 2025), we present Pareto frontiers of ac- curacy versus cost (both dollar cost and token cost), enabling practitioners to select agents based on real-world constraints (Challenge #4).   3. Automated analysis of agent logs: We collect over 2.5 billion tokens of language model calls from our 21,730 agent rollouts. We conduct LLM-aided analysis of logs for four benchmarks (CORE-Bench, AssistantBench, SciCode, TAU-bench Airline) using Docent (Meng et al., 2025).",
+        "score": 0.44893047444358974,
+        "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+        "page": 3
+      }
+    ]
+  }
+}

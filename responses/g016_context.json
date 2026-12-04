@@ -1,0 +1,42 @@
+{
+  "id": "g016",
+  "question": "What diffrence do Pan et al. and Fang et al. make in the context of agent harnesses and interaction affordances?",
+  "status": 200,
+  "latency_s": 0.781,
+  "attempts": 1,
+  "body": {
+    "query": "What diffrence do Pan et al. and Fang et al. make in the context of agent harnesses and interaction affordances?",
+    "contexts": [
+      {
+        "text": "Mohammadi et al. (2025) focus on how agent behavior should be measured; this survey treats evaluation infrastructure as itself a harness-level engineering problem, making the evaluation instrumentation (V-component) an object of study rather than merely a methodology.   The claim we make is therefore not “first systematic academic treatment of agents” but rather, to the authors’ knowledge, “the first systematic infrastructure-focused treatment of the agent execution harness as a unified architectural object”—a claim whose scope is precise, whose differentiation from adjacent work is explicit, and whose contribution is not diminished by the excellent capability- focused and evolution-focused surveys that precede it. We acknowledge that the pace of arXiv preprint publication in this area makes comprehensive contemporaneous coverage impossible; surveys published concurrently during this work’s preparation period may address adjacent concerns, and we welcome direct comparison.   Two recent works specifically address harness infrastructure and merit explicit positioning. Pan et al. (arXiv:2603.25723, 2026) introduce Natural-Language Agent Harnesses (NLAH), which express harness behavior in editable natural language rather than code, and an Intelligent Harness Runtime (IHR) that executes these specifications through explicit contracts. Their contribution is orthogonal to ours: NLAH addresses how harness logic should be represented (natural language vs. code), while this survey addresses what harness components must exist and how they interact.",
+        "score": 0.52600633118239,
+        "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 11
+      },
+      {
+        "text": "Mohammadi et al. (2025) focus on how agent behavior should be measured; this survey treats evaluation infrastructure as itself a harness-level engineering problem, making the evaluation instrumentation (V-component) an object of study rather than merely a methodology.   The claim we make is therefore not “first systematic academic treatment of agents” but rather, to the authors’ knowledge, “the first systematic infrastructure-focused treatment of the agent execution harness as a unified architectural object”—a claim whose scope is precise, whose differentiation from adjacent work is explicit, and whose contribution is not diminished by the excellent capability- focused and evolution-focused surveys that precede it. We acknowledge that the pace of arXiv preprint publication in this area makes comprehensive contemporaneous coverage impossible; surveys published concurrently during this work’s preparation period may address adjacent concerns, and we welcome direct comparison.   Two recent works specifically address harness infrastructure and merit explicit positioning. Pan et al. (arXiv:2603.25723, 2026) introduce Natural-Language Agent Harnesses (NLAH), which express harness behavior in editable natural language rather than code, and an Intelligent Harness Runtime (IHR) that executes these specifications through explicit contracts. Their contribution is orthogonal to ours: NLAH addresses how harness logic should be represented (natural language vs. code), while this survey addresses what harness components must exist and how they interact.",
+        "score": 0.52600633118239,
+        "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 11
+      },
+      {
+        "text": "Standardization is also unlikely to be uniform in practice: agent harnesses manage stateful execution across multiple layers, and vendors have strong competitive incentives to differentiate at the runtime layer. Whether the harness is locked or varied, the position is that the configuration must be disclosed and treated as part of the experimental condition.   Interaction effects are small enough to ignore. One might concede that HV is large but argue that the interaction term is small, so any one harness still recovers a stable ordering. SWE-bench Pro data refute this: under SEAL the top six frontier models span only 4.9 points, and adding the WarpGrep subagent flips MiniMax 2.5 versus Claude Opus 4.6 [25]. The LangChain Terminal-Bench result shows the same coupling, where a harness tuned around one model yields a lower score when paired with another [36]. Our controlled grid confirms this under matched conditions: six ranking reversals across nine model-pair / harness-pair comparisons.   The harness is part of the deployed agent, so separating is artificial. One might argue that since deployed agents are (model, harness) compositions, attributing performance to one factor is a category error. This argument is correct as a description of deployment, but deployment optimizes the agent as a whole while evaluation that compares models must isolate the model contribution. Harness improvements are real gains that deployments rightly capture.",
+        "score": 0.5237763032877069,
+        "source": "145 - Stop Comparing LLM Agents Without Disclosing the Harness.pdf",
+        "page": 9
+      },
+      {
+        "text": "Critically, no core thesis of this survey depends on a single preprint source. The central claim—that harness infrastructure is a co-determinant of agent reliability—is supported by convergent evidence spanning peer-reviewed studies (HAL, SWE-bench) and multiple independent preprints (AgencyBench, SkillsBench). Where preprint-only evidence is cited for specific quantitative claims (e.g., the 15–35% container escape rates from SandboxEscapeBench, or the 16.2 percentage-point skill effect from SkillsBench), we flag these explicitly as requiring peer-review corroboration before they should be treated as settled benchmarks for the field.   2. Definitions and Conceptual Framework 2.1. The Definition Problem   Before defining agent harnesses, it is worth asking why definition is hard. The term has circulated in practitioner communities for several years without converging on a stable meaning—not because the underlying phenomenon is contested, but because it sits at the intersection of several established concepts (framework, environment, scaffold, platform) that each capture part of it.",
+        "score": 0.499639026841858,
+        "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 12
+      },
+      {
+        "text": "Critically, no core thesis of this survey depends on a single preprint source. The central claim—that harness infrastructure is a co-determinant of agent reliability—is supported by convergent evidence spanning peer-reviewed studies (HAL, SWE-bench) and multiple independent preprints (AgencyBench, SkillsBench). Where preprint-only evidence is cited for specific quantitative claims (e.g., the 15–35% container escape rates from SandboxEscapeBench, or the 16.2 percentage-point skill effect from SkillsBench), we flag these explicitly as requiring peer-review corroboration before they should be treated as settled benchmarks for the field.   2. Definitions and Conceptual Framework 2.1. The Definition Problem   Before defining agent harnesses, it is worth asking why definition is hard. The term has circulated in practitioner communities for several years without converging on a stable meaning—not because the underlying phenomenon is contested, but because it sits at the intersection of several established concepts (framework, environment, scaffold, platform) that each capture part of it.",
+        "score": 0.499639026841858,
+        "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 12
+      }
+    ]
+  }
+}

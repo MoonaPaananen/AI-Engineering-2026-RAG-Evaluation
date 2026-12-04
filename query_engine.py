@@ -1,6 +1,7 @@
 import json
 import requests
 from time import perf_counter, sleep
+from sys import argv
 from os import getenv, environ
 from dotenv import load_dotenv
 from pathlib import Path
@@ -24,15 +25,17 @@ def call(route, payload):
         if response.status_code not in (429, 502) or q == 2:
             break
         sleep(8)
-        try:
-            body = response.json()
-        except ValueError:
-            body = response.text
-    return {"status": response.status_code, "latency_sec": round(latency, 3), "attempts": q, "body": body}
+    try:
+        body = response.json()
+    except ValueError:
+        body = response.text
+    return {"status": response.status_code, "latency_s": round(latency, 3), "attempts": q + 1, "body": body}
 
 def main():
-    tests = json.loads("tests.json").read_text(encoding="utf-8")
+    path = argv[1] if len(argv) > 1 else "testset.json"
+    tests = json.loads(Path(path).read_text(encoding="utf-8"))
     OUTPUTS.mkdir(exist_ok=True)
+
     for item in tests:
         q = item["question"]
         routes = {

@@ -1,0 +1,42 @@
+{
+  "id": "g036",
+  "question": "What is your favorite color?",
+  "status": 200,
+  "latency_s": 2.217,
+  "attempts": 1,
+  "body": {
+    "query": "What is your favorite color?",
+    "contexts": [
+      {
+        "text": "* **Accessibility:** A strong emphasis on distinguishing data not just by color, but by texture (patterns) and shape (markers) to support black-and -white printing and colorblind readers.   ---   ## 2. Detailed Style Options   ### **Color Palettes** * **Categorical Data:**   * **Soft Pastels:** Matte, low-saturation colors (salmon, sky blue, mint, lavender) are frequently used to prevent visual fatigue. * **Muted Earth Tones:** \"Academic\" palettes using olive, beige, slate grey, and navy.   28PaperBanana: Automating Academic Illustration for AI Scientists   * **High-Contrast Primaries:** Used sparingly when categories must be distinct (e.g., deep orange vs. vivid purple). * **Accessibility Mode:** A growing trend involves combining color   with **geometric patterns** (hatches, dots, stripes) to differentiate categories.",
+        "score": 0.37239497784437114,
+        "source": "098 - PaperBanana Automating Academic Illustration for AI Scientists.pdf",
+        "page": 28
+      },
+      {
+        "text": "**Functional Element Colors** * **For \"Active\" Modules (Encoders, MLP, Attention):** Medium saturation   is preferred. * *Common pairings:* Blue/Orange, Green/Purple, or Teal/Pink. * *Observation:* Colors are often used to distinguish **status**   rather than component type: * **Trainable Elements:** Often Warm tones (Red, Orange, Deep Pink   ). * **Frozen/Static Elements:** Often Cool tones (Grey, Ice Blue,   Cyan). * **For Highlights/Results:** High saturation (Primary Red, Bright Gold)   is strictly reserved for \"Error/Loss,\" \"Ground Truth,\" or the final output.   #### **B. Shapes & Containers** *Design Philosophy: \"Softened Geometry.\" Sharp corners are for data; rounded   corners are for processes.*   **Core Components** * **Process Nodes (The Standard):** Rounded Rectangles (Corner radius 5-10   px). This is the dominant shape (~80%) for generic layers or steps. * **Tensors & Data:**   * **3D Stacks/Cuboids:** Used to imply depth/volume (e.g., $B \\times H \\times W$). * **Flat Squares/Grids:** Used for matrices, tokens, or attention maps.   * **Cylinders:** Exclusively reserved for Databases, Buffers, or Memory.",
+        "score": 0.3707936721228941,
+        "source": "098 - PaperBanana Automating Academic Illustration for AI Scientists.pdf",
+        "page": 26
+      },
+      {
+        "text": "Requirements engineering stems as a field that focuses on generating and documenting requirements for software [65]. Good quality requirements need to be accurate and complete, without commission (inclusion of irrelevant or incorrect details) and omission (exclusion of necessary details) defects [1]. Previous studies have identified requirements engineering as a challenging skill to master. While training mechanisms have been developed to help students avoid commission and omission errors [47], a significant skill gap remains between graduates and professional engineers [18, 55].   Parallels can be drawn between PE and requirements engineering. For example, adapting LLMs to diverse scenarios demands well-specified requirements, and prompt authors often need to iterate on prompts that are too ambiguous for the LLM to interpret [51]. While PE training stresses the importance of clear requirements [42, 58, 59], this is often presented just as one of many prompting principles (e.g., 1 of 26 [7]), limiting its impact on prompt authors. In fact, little attention has been given to explicitly training end-users on requirements engineering in the context of prompt programs, including both natural-language-to-code and natural-language driven GPT applications. While several tools like EvalLM [26] and EvalGen [62] have explored extracting user criteria to support prompt evaluation, the concept of requirements has not yet been fully emphasized in the context of prompt construction.",
+        "score": 0.3661420495013662,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 6
+      },
+      {
+        "text": ".   2<RX�DUH�LQ�WKH�PLGGOH�RI�D�URRP � >���@�7DVN��FOHDQ�VRPH�SDQ�DQG�SXW � LW�LQ�FRXQWHUWRS�   ���'HFLVLRQ�PDNLQJ 7DVN��<RX�DUH�JLYHQ�D�OLVW�RI�WZR � VWULQJV�>���@�RI�RSHQ� � �RU�FORVH � � �SDUHQWKHVHV�RQO\\�>���@   ���3URJUDPPLQJ 7DVN��:KDW�SURIHVVLRQ�GRHV�-RKQ � /DQFKHVWHU�DQG�$ODQ�'HDQ�)RVWHU � KDYH�LQ�FRPPRQ\"   ���5HDVRQLQJ   >���@� $FWLRQ�WDNH�SDQ��IURP�VWRYHEXUQHU� 2EV�1RWKLQJ�KDSSHQV��>���@ $FWLRQ�FOHDQ�SDQ��ZLWK�VLQNEDVLQ",
+        "score": 0.3660676242152678,
+        "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+        "page": 2
+      },
+      {
+        "text": "The baseballs are white with red stitching, and the buckets have handles on the sides. The arrangement of the baseballs within each bucket is slightly different, but each bucket consistently holds five baseballs. The background is plain, emphasizing the buckets and their contents.   Output (structured result): {   \"The image shows four blue buckets, each containing five baseballs. The baseballs are white with red stitching, and the buckets have handles on the sides. The arrangement of the baseballs within each bucket is slightly different, but each bucket consistently holds five baseballs.",
+        "score": 0.3654468475000813,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 34
+      }
+    ]
+  }
+}

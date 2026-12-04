@@ -1,0 +1,67 @@
+{
+  "id": "g022",
+  "question": "How do the research focuses of Xi et al. and Li et al. differ regarding agent studies?",
+  "status": 200,
+  "latency_s": 1.047,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-f0f082db-3e0a-4c1d-bd03-f09e68a3862c",
+    "object": "chat.completion",
+    "created": 1796371055,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1585,
+      "completion_tokens": 7,
+      "total_tokens": 1592
+    },
+    "contexts": [
+      {
+        "text": "Single agent patterns perform well when given a defined persona and set of tools, opportunities for human feedback, and the ability to work iteratively towards their goal. When constructing an agent team that needs to collaborate on complex goals, it is beneficial to deploy agents with at least one of these key elements: clear leader(s), a defined planning phase and opportunities to refine the plan as new information is learned, intelligent message filtering, and dynamic teams whose agents possess specific skills relevant to the current sub-task. If an agent architecture employs at least one of these approaches it is likely to result in increased performance compared to a single agent architecture or a multi-agent architecture without these tactics.   6 Limitations of Current Research and Considerations for Future Research   6.1 Overview   In this section we examine some of the limitations of agent research today and identify potential areas for improving AI agent systems. While agent architectures have significantly enhanced the capability of language models in many ways, there are some major challenges around evaluations, overall reliability, and issues inherited from the language models powering each agent.   6.2 Challenges with Agent Evaluation   While LLMs are evaluated on a standard set of benchmarks designed to gauge their general understanding and reasoning capabilities, the benchmarks for agent evaluation vary greatly.   Many research teams introduce their own unique agent benchmarks alongside their agent implementation which makes comparing multiple agent implementations on the same benchmark challenging.",
+        "score": 0.4555769949423648,
+        "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+        "page": 10
+      },
+      {
+        "text": "Cai, X. Li, J. Guo, E. Xie, C. Meng, J.-Y. Zhu, and S. Han. SVDQuant: Absorbing outliers by low-rank components for 4-bit diffusion models. arXiv preprint arXiv:2411.05007, 2024b.   R. Li, L. Jing, C. Han, J. Zhou, and X. Du. Learning to generate research idea with dynamic control. In Advances in Neural Information Processing Systems Workshop, 2024c.   S. Li, K. Kallidromitis, A. Gokul, Y. Kato, K. Kozuka, and A. Grover. MobileWorldBench: Towards semantic world modeling for mobile agents. arXiv preprint arXiv:2512.14014, 2025c.   W. Li, H. Zhao, Z. Yu, Y. Du, Q. Zou, R. Hu, and K. Xu. PIN-WM: Learning physics-informed world models for non-prehensile manipulation. arXiv preprint arXiv:2504.16693, 2025d.   X. Li, Y. Liu, L. Lian, H. Yang, Z. Dong, D. Kang, S. Zhang, and K. Keutzer.",
+        "score": 0.448110407085315,
+        "source": "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+        "page": 65
+      },
+      {
+        "text": "Kong, Z., Li, Y., Zeng, F., Xin, L., Messica, S., Lin, X., Zhao, P., Kellis, M., Tang, H., and Zitnik, M. Token re- duction should go beyond efficiency in generative models – from vision, language to multimodality, 2026. URL https://arxiv.org/abs/2505.18227.   Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J., Zhang, H., and Stoica, I. Efficient memory management for large language model serving with pagedattention. In Proceedings of the 29th sym- posium on operating systems principles, pp. 611–626, 2023.   Li, B., Sun, X., Liu, J., Wang, Z., Wu, J., Yu, X., Chen, H., Barsoum, E., Chen, M., and Liu, Z. Latent visual reasoning. arXiv preprint arXiv:2509.24251, 2025a.   Li, G., Al Kader Hammoud, H. A., Itani, H., Khizbullin, D., and Ghanem, B. Camel: communicative agents for ”mind” exploration of large language model society.",
+        "score": 0.44141017698749496,
+        "source": "180 - Latent Collaboration in Multi-Agent Systems.pdf",
+        "page": 11
+      },
+      {
+        "text": "Moreover, agents have specifically been shown to be “less robust, prone to more harmful behaviors, and capable of generating stealthier content than LLMs, highlighting significant safety challenges” [25]. Other research has found “a tendency for LLM agents to conform to the model’s inherent social biases despite being directed to debate from certain political perspectives” [24]. This tendency can lead to faulty reasoning in any agent-based implementation.   As the complexity of tasks and agent involvement increases, more research is needed to identify and address biases within these systems. This poses a very large challenge to researchers, since scalable and novel benchmarks often involve some level of LLM involvement during creation. However, a truly robust benchmark for evaluating bias in LLM-based agents must include human evaluation.   7 Conclusion and Future Directions   The AI agent implementations explored in this survey demonstrate the rapid enhancement in language model powered reasoning, planning, and tool calling. Single and multi-agent patterns both show the ability to tackle complex multi-step problems that require advanced problem-solving skills. The key insights discussed in this paper suggest that the best agent architecture varies based on use case. Regardless of the architecture selected, the best performing agent systems tend to incorporate at least one of the following approaches: well defined system prompts, clear leadership and task division, dedicated reasoning / planning- execution - evaluation phases, dynamic team structures, human or agentic feedback, and intelligent message filtering.",
+        "score": 0.44074299006471906,
+        "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+        "page": 11
+      },
+      {
+        "text": "We study a total of 11,000 AI research agents’ trajectories across multiple agentic frameworks, LLM backbones, and machine learning tasks.   • We show that the choice of agentic scaffold significantly influences ideation diversity. Our results further reveal a significant correlation between ideation diversity and agent performance on MLE-bench tasks.   • Through a controlled experimental design, we establish a causal relationship, showing that increasing ideation diversity leads to improved performance on MLE-bench tasks.   • We confirm that these findings are robust when evaluatedwith alternative performancemetrics. 1Our main results in Section 4.2 are based on decreasing ideation diversity through the prompt shown to the agent. In the   Appendix A, we provide additional results where we control diversity via the sampling temperature parameter.   22 Research Agents andMLE-bench   Agents Broadly, Wooldridge and Jennings (1995) define an agent as a computer system that is situated in some environment and that is capable of autonomous action in this environment in order to meet its design objectives.",
+        "score": 0.440376026990553,
+        "source": "087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+      "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+      "180 - Latent Collaboration in Multi-Agent Systems.pdf",
+      "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+      "087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf"
+    ]
+  }
+}

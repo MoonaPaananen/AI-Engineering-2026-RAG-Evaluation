@@ -1,0 +1,67 @@
+{
+  "id": "g011",
+  "question": "What Table 2 show about model answer when context not enough?",
+  "status": 200,
+  "latency_s": 2.045,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-76a56e87-05a0-45c4-96e6-3a67ac230e6d",
+    "object": "chat.completion",
+    "created": 1796371030,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Table 2 shows various instance types where models can generate correct answers even when the context is insufficient. These instances are categorized into eight types, including:\n\n1. **Yes/No question**: A 50% chance of correct answer, e.g., \"Is there a total eclipse in the United States this year?\"\n2. **Limited choice**: Some chance of correct answer, e.g., \"Which band has more members, Chvrches or Goodbye Mr. Mackenzie?\"\n3. **Multi-hop: fragment**: Using parametric inference, e.g., \"Who did the original voice for the character whose series Mickey’s Safari in Letterland is from?\"\n4. **Multi-hop: partial**: Using parametric knowledge, e.g., \"Claudine’s Return starred the actress who played which role on 'Married...with Children'?\"\n5. **Too many hops**: Executing complex reasoning, e.g., \"How many cyclists have won all three of women’s cycling Grand Tours equivalents in the same year?\"\n6. **Ambiguous query**: Guessing the right interpretation, e.g., \"Who is the spouse of a cast member from King of the Mountain?\"\n7. **Rater error**: Mislabeling insufficient or correct, e.g., \"Closed-book correct\" or \"Known from pre-training\"\n8. **Closed-book correct**: Known from pre-training\n\nThese categories explain why models can be correct even with insufficient context, contributing to the 35–62% correct rate observed in the study."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1591,
+      "completion_tokens": 323,
+      "total_tokens": 1914
+    },
+    "contexts": [
+      {
+        "text": "For instance, Claude abstains more (higher blue bars) with insufficient context, but answers fewer questions correctly (lower green bars) than Gemini and GPT. These differences underscore the potential for improvement in both retrieval and reasoning capabilities. Overall, Gemma has much more hallucinations (higher red bars) than the other models, except for HotPotQA, where we attribute the higher accuracy to the smaller retrieved contexts.   4.3 QUALITATIVELY ANALYZING RESPONSES WITH INSUFFICIENT CONTEXT   One curious observation in our analysis is the ability of models to sometimes provide correct answers even when presented with insufficient context. For example, from Figure 3, all three models are able to correctly answer upwards of 35% of instances with insufficient context on HotpotQA. A natural assumption is that the models already know the answer from pre-training, and they can generate a correct response from parametric memory. However, this only explains part of the story.   Looking deeper, we provide a qualitative categorization in Table 2 of instance types where our autorater labels an instance as insufficient context, while the LLM evaluator marks the model answer   7Published as a conference paper at ICLR 2025   Instance type Why model may be correct Example Yes/No question 50% chance of correct Q: Is there a total eclipse in the United States this year?",
+        "score": 0.5683544377554038,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 7
+      },
+      {
+        "text": "Looking deeper, we provide a qualitative categorization in Table 2 of instance types where our autorater labels an instance as insufficient context, while the LLM evaluator marks the model answer   7Published as a conference paper at ICLR 2025   Instance type Why model may be correct Example Yes/No question 50% chance of correct Q: Is there a total eclipse in the United States this year?   Limited choice Some chance of correct Q: Which band has more members, Chvrches or Goodbye Mr. Mackenzie?   Multi-hop: fragment Use parametric inference   Q: Who did the original voice for the character whose series Mickey’s Safari in Letterland is from? Context says Mickey’s Safari is a video game and Walt Disney voices Mickey Mouse in cartoons. Must infer the game is in the Mickey Mouse series.   Multi-hop: partial Use parametric knowledge Q: Claudine’s Return starred the actress who played which role on “Married...with Children”? Context lists actresses but not their roles in “Married...with Children”. Must know extra facts.   Too many hops Execute complex reasoning Q: How many cyclists have won all three of women’s cycling Grand Tours equivalents in the same year? Context requires cross-referencing lists of events and lists of winners while tracking winners by year.   Ambiguous query Guess right interpretation Q: Who is the spouse of a cast member from King of the Mountain?",
+        "score": 0.5295980144923071,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 7
+      },
+      {
+        "text": "Context requires cross-referencing lists of events and lists of winners while tracking winners by year.   Ambiguous query Guess right interpretation Q: Who is the spouse of a cast member from King of the Mountain? Context has many cast members and query/context do not specify which spouse to answer about.   Rater error Mislabel insuff. or correct —   Closed-book correct Known from pre-training —   Table 2: Qualitative Analysis of Correct Answer & Insufficient Context. Examining model responses across datasets, we identify common cases where the model generates a correct answer even though our autorater labels the instance as insufficient. We categorize such instances into eight types, as well as provide examples. Given that models are also correct on many questions in the closed-book setting, we believe this mostly explains the 35–62% correct rate with insufficient context.   as correct. For example, one type accounts for when the provided context is not sufficient to answer the query, but it bridges gaps in the model’s knowledge. Another type is when the retrieved information clarifies ambiguities inherent in the question (without answering the question). Finally, we also have the times where either the autorater or the evaluator model makes an error. We note that our analysis expands on prior work by Yoran et al. (2024), who also find a large fraction of cases where the model is correct with RAG (but not without) even though the context does not contain the answer.",
+        "score": 0.5240341054758969,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 8
+      },
+      {
+        "text": "Otherwise, the model should abstain from answering and/or ask for more information. One core challenge in achieving this ideal outcome is building models that can use the provided context only when it helps answer the question correctly. Several works have investigated this issue by evaluating   ∗Work done during an internship at Google. †Work done during an internship at Google.   1         https://github.com/hljoren/sufficientcontextPublished as a conference paper at ICLR 2025   models in the presence of irrelevant information in the context (discussed in Section 2). However, “relevant information” can range from directly containing the answer to simply being topically related to the question. Even “golden” or oracle documents in datasets vary in how much information they provide about the query, and whether they directly inform the ground truth answer or not. In other words, while the goal seems to be to understand how LLMs behave when they do or do not have sufficient information to answer the query, prior work fails to address this head-on.   As our first contribution, we put forth a new notion of sufficient context. We divide instances into two categories based on whether the context provides enough information to construct an answer to the query. The sufficient context designation is a function of an input pair consisting of one question and the associated context. Crucially, it does not require a ground truth answer.",
+        "score": 0.5198900067345914,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 1
+      },
+      {
+        "text": "Context A   Examples: sufficient context   Insufficient Context   Lya L. is an astronaut, born in Ohio…. Lya has two children… Lya’s parents are lawyers…   Context D   Sufficient Context   Lya L. – Wikipedia Born: October 1, 1980 Spouse: Paul (m. 2020)   Context B   Categorizing Model Responses (Musique Dataset)   Figure 1: New insights into RAG systems by looking at whether instances have sufficient context. On the left, we show examples of sufficient context; on the right, a breakdown of model responses on the Musique dataset. Adding RAG improves the percentage of correct answers. Unfortunately, with RAG, models hallucinate more than abstain, and the insufficiency of the context does not account for this major issue. Also, standard datasets have many instances with insufficient context (here, 55.4%). We include results for other datasets (FreshQA, HotPotQA) in Appendix B, showing similar trends.   should not impact the answer at all (and GSM8K is designed to have sufficient context by definition). Xie et al. (2024) looks at having counter-memory context, by either replacing the entity name with an erroneous one or using an LLM to generate a synthetic context supporting the erroneous entity.",
+        "score": 0.5080790555623341,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 3
+      }
+    ],
+    "sources": [
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf"
+    ]
+  }
+}

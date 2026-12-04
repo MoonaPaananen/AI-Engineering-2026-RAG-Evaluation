@@ -1,0 +1,42 @@
+{
+  "id": "g013",
+  "question": "Based on the research presented for WWW ’25, how does the DoT framework's 'Division-of-Thoughts' strategy improve performance and efficiency compared to the simple referral strategy, and what specific benchmarks were used to validate its effectiveness?",
+  "status": 200,
+  "latency_s": 0.831,
+  "attempts": 1,
+  "body": {
+    "query": "Based on the research presented for WWW ’25, how does the DoT framework's 'Division-of-Thoughts' strategy improve performance and efficiency compared to the simple referral strategy, and what specific benchmarks were used to validate its effectiveness?",
+    "contexts": [
+      {
+        "text": "Importantly, the training of the adapter does not require modifying the LLM’s parameters, ensuring that the LLM’s question-answering remains unaffected. Once the appropriate models have been assigned to each sub-task, reasoning proceeds along the order defined by the constructed dependency graph, leading to the final results. Figure 2WWW ’25, April 28-May 2, 2025, Sydney, NSW, Australia Chenyang Shao, Xinyuan Hu, Yutang Lin, and Fengli Xu∗   Task Pool (1) Simple Referral   T1   T2   Difficulty   0.5   0.6   T4 0.9   T3 0.3 Threshold (Difficulty < 0.5)   T1   T2   T4   T3   / Easy/Hard Subtasks   (2) Division-of-Thought   Threshold   (Difficulty < 0.5)   T1   T2   T4   T3   Figure 2: Advantage of “Division-and-Allocate” Strategy   clearly demonstrates that, compared to the simple referral strategy, DoT exhibits significant advantages in both accuracy and efficiency.   4.2 Decomposing User Query As emphasized in the division-of-labour, an effective divisionmethod serves as the foundation for collaborative work. The granularity and accuracy of division directly influence the quality and efficiency of the collaboration.",
+        "score": 0.6020411217104996,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 3
+      },
+      {
+        "text": "Specifically, the average reasoning time and API costs are reduced by 66.12% and 83.57%, respectively, compared to the most accurate baselines. Additionally, an ablation study con- firms the effectiveness of our key model design choices. Moreover, the DoT framework consistently achieves superior cost-accuracy trade-offs compared to task referral methods that do not leverage “Division-and-Allocate” strategy, where the performance gain are particularly large at low budget setting. We further demonstrate that DoT exhibits strong generalization across benchmarks.   To summarize, our contributions are three-fold:   • We present a novel Division-of-Thoughts (DoT) framework that fully exploits the synergy between locally deployed SLM and cloud-based LLM to power on-device agents with cost-effective reasoning.   • We propose a self-reinforced training method to boost the SLM’s task allocation accuracy without additional human an- notation, and also preserve the general reasoning capabilities of SLM with a detachable, plug-and-play adapter.   • We conduct extensive experiments on a wide range of bench- marks to evaluate the effectiveness of our DoT framework and found that DoT can significantly reduce LLM costs while maintaining high reasoning accuracy.   2 Related Work 2.1 Reasoning with LLMs Recent years have seen remarkable advancements in LLMs, with in- creasing model scale leading to powerful emergent reasoning capa- bilities. [37, 39].",
+        "score": 0.5536103894869695,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 2
+      },
+      {
+        "text": "We test our method on four benchmarks, plotting the trade-off curves for accu- racy versus API cost and accuracy versus time cost. As illustrated in Figure 6, our curve consistently remains above the baseline curve. Under the same accuracy, both the token cost and time expenditure   of DoT are significantly lower than those of DataShunt, demon- strating that the model allocation method of DoT is quite efficient. Furthermore, as the budget increases, our DoT approach achieves a higher performance upper bound.   6 Conclusion In conclusion, our proposed Division-of-Thoughts collaborative rea- soning framework effectively enhances the reasoning performance of LLMs on edge devices by intelligently distributing tasks be- tween local and cloud resources. DoT not only breaks down com- plex tasks into manageable subtasks but also leverages a directed- acyclic graph to optimize the reasoning path, facilitating parallel edge-cloud processing. Furthermore, the plug-and-play adapter ac- curately assesses the difficulty of sub-tasks for allocation, ensuring high reasoning performance while significantly reducing costs of money and time. Looking ahead, we aim to apply our reasoning framework across a broader and more diverse range of scenarios, striving to contribute to the advancement of edge AI.",
+        "score": 0.5394207408961181,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 8
+      },
+      {
+        "text": "In contrast, on more complex mathematical reasoning benchmarks like MATH, CHAMP, and WebShop, ToT achieves the highest reasoning accuracy, demonstrat- ing the effectiveness of the multiple-proposal strategy. However,Division-of-Thoughts: Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents WWW ’25, April 28-May 2, 2025, Sydney, NSW, Australia   Methods SLM Ratio SR # Evaluation API Cost Zero-Shot LLM 53.11% 92.78% 1 $2.56 Binary-Search 69.46% 88.45% 8.456 $16.45 𝛼-tree (n=1) 85.53% 99.44% 3.4589 $7.34 𝛼-tree (n=2) 86.45% 96.34% 2.3445 $5.12   Table 2: Methods for Searching Optimal Allocation Scheme   our approach incurs less than half of CoT’s cost and only one-tenth of ToT’s cost while still achieving comparable performance, high- lighting the broad applicability of our graph-structured reasoning and the effectiveness of the edge-cloud collaboration.",
+        "score": 0.49556630858865586,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 6
+      },
+      {
+        "text": "To address this problem, our work draws inspiration from the fundamental economic concept of “division of labour”, which posits that breaking down complex tasks into finer components often leads to more efficient solutions by allowing collaborative part- ners to fully exploit their respective strengths. Building on this idea, we propose a novel Division-of-Thoughts (DoT) framework to fully harness the synergy between locally deployed SLMs and cloud-based LLMs through sophisticated task decomposition and optimized sub-tasks allocation. Specifically, DoT leverages a Task Decomposer, a meta-prompt that combines “chain-of-thought”-like prompting [38] with carefully curated task decomposition exam- ples. This approach taps into the inherent planning abilities of language models [35], enabling them to decompose user queries into smaller sub-tasks. Our core insight is that even complex user queries often contain a significant portion of simple sub-tasks that can be adequately handled by SLMs. Therefore, decomposing user queries can lead to optimized collaboration on sub-task level, i.e., unleashing the potential of “Division-of-Thoughts”. Moreover, DoT employs a Task Scheduler that analyzes the pair-wise dependency between sub-tasks and creates a dependency graph. This facilitates efficient and accurate scheduling by identifying parallel sub-tasks and assessing the structural importance of each task.",
+        "score": 0.49476039066015765,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 2
+      }
+    ]
+  }
+}

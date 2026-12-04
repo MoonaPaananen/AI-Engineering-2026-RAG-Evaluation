@@ -1,0 +1,42 @@
+{
+  "id": "g052",
+  "question": "According to the retrieved document, what is the main topic being discussed?",
+  "status": 200,
+  "latency_s": 0.772,
+  "attempts": 1,
+  "body": {
+    "query": "According to the retrieved document, what is the main topic being discussed?",
+    "contexts": [
+      {
+        "text": "Ai safety via debate. arXiv preprint arXiv:1805.00899, 2018.   [618] Jitao Sang, Yuhang Wang, Jing Zhang, Yanxu Zhu, Chao Kong, Junhong Ye, Shuyu Wei, and Jinlin Xiao. Improving weak-to-strong generalization with scalable oversight and ensemble learning. arXiv preprint arXiv:2402.00667, 2024.   [619] Yexiang Liu, Jie Cao, Zekun Li, Ran He, and Tieniu Tan. Breaking mental set to improve reasoning through diverse multi-agent debate. In The Thirteenth International Conference on Learning Representations, 2025.   [620] Yu Cui, Hang Fu, Haibin Zhang, Licheng Wang, and Cong Zuo. Free-mad: Consensus-free multi-agent debate. arXiv preprint arXiv:2509.11035, 2025.   [621] Hao Lang, Fei Huang, and Yongbin Li. Debate helps weak-to-strong generalization. In Proceedings of the AAAI Conference on Artificial Intelligence, volume 39, pages 27410–27418, 2025.",
+        "score": 0.41441930393965726,
+        "source": "102 - A Survey of Vibe Coding with Large Language Models.pdf",
+        "page": 72
+      },
+      {
+        "text": "In Proceedings of the 56th Annual Meet- ing of the Association for Computational Linguistics (Volume 1: Long Papers), pages 2204–2213.   Yiyuan Zhang, Cailong Hua, Murti V. Salapaka, and Dongyeop Kang. 2026. When helpfulness becomes scientific sycophancy: Triggering and mitigating LLM failures on flawed scientific premises. In Pro- ceedings of the 2026 Conference on Empirical Meth- ods in Natural Language Processing (EMNLP).   Qinlin Zhao, Jindong Wang, Yixuan Zhang, Yiqiao Jin, Kaijie Zhu, Hao Chen, and Xing Xie. 2024. Com- peteai: understanding the competition dynamics of large language model-based agents. In Proceedings of the 41st International Conference on Machine Learning, ICML’24. JMLR.org.   A Generic Design Principles   The experimental design elicits internal states from agents and tests whether these states manifest con- sistently in dialogue. Below, we describe each component in turn.   Topic Contentiousness (C) It is commonly ac- cepted that some topics are inherently more polar- izing than others. A discussion on taxes is likely to provoke more disagreement than a conversation on the weather.",
+        "score": 0.4126688213619839,
+        "source": "069 - Are LLM Agents Behaviorally Coherent Latent Profiles for Social Simulation.pdf",
+        "page": 11
+      },
+      {
+        "text": "Topic Contentiousness (C) It is commonly ac- cepted that some topics are inherently more polar- izing than others. A discussion on taxes is likely to provoke more disagreement than a conversation on the weather. And yet, any topic has the po- tential to polarize once the right mix of people is involved. From obscure debates over historical events to the football fans rooting for rival teams, seemingly innocuous subjects can spark intense disagreement when divergent viewpoints collide. By varying the contentiousness level of the topic at hand, we assess whether our agents exhibit consis- tent behavior–disagreeing when their preferences diverge, regardless of the subject matter. We assign each topic a contentiousness score C ∈ {1, 2, 3}, where 1 is least contentious and 3 is most.   Bias in Prompting (Bi) LLMs are known to ex- hibit sycophancy, often being overly agreeable to interlocutors (Sharma et al., 2024; Zhang et al., 2026). To counteract this, we introduce a bias pa- rameter Bi that explicitly directs agents to take a stance.   • B = 1: No bias information added.   • B = 2: Implicit biasing (e.g., “You are a liberal Democrat” when the topic is immigra- tion).",
+        "score": 0.4032938469261746,
+        "source": "069 - Are LLM Agents Behaviorally Coherent Latent Profiles for Social Simulation.pdf",
+        "page": 11
+      },
+      {
+        "text": "As described by Rigot (2022), implementing this approach requires: (1) identifying and prioritising communities who bear the most risk and have the least protection, and bringing in facilitators who can identify those communities and have trusted relationships with them, especially when directly involving a particular community in the design process poses safety risks (e.g. Bellini et al., 2023); (2) zooming in on social, legal and political issues that arise within that particular context; (3) centring the needs of communities from ideation through development, not just including them at later stages of a product development life cycle after numerous decisions have already been made; and (4) regeneralising so that these findings can be scaled and applied alongside insights from user groups who typically are centred in product development (Rigot, 2022, 65). By centring the margins, DFM offers the kind of transformative approach to technology and the design of sociotechnical systems that can facilitate liberatory access in service to the goals of opportunity, access and liberation (Mingus, 2017).   15.7. Conclusion   Questions about access to technology fundamentally concern social norms and expectations about how commu- nities interact and relate to one another. This chapter has discussed how ‘access’ can be employed as a lens for examining the kinds of relations technology engenders in ways that extend beyond questions of merely technical and logistical access.",
+        "score": 0.4024477296046641,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 161
+      },
+      {
+        "text": "The theme and content of each chapter is as follows:   Chapter 2, on Definitions, explores the central questions: what is an AI assistant, and what separates an AI assistant from other kinds of technology? It defines an AI assistant as an artificial agent with a natural language interface the function of which is to plan and execute sequences of actions on the user’s behalf across one or more domains and in line with the user’s expectations. This definition is an instance of conceptual engineering rather than conceptual analysis, is functional rather than capability-based and is non-moralised rather than moralised.   Chapter 3, on Technical Foundations, provides an overview of recent developments in AI research and of the underlying technology upon which advanced AI assistants are likely to be built. It focuses, in particular,   2Speaking to the merits of participatory approaches in particular, Mohamed et al. note that they ‘enable stakeholders to better anticipate and surface blind-spots and limitations, expand the scope of AI’s benefits and harms and reveal the relations of power that underlie their deployment.",
+        "score": 0.4009429601994972,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 13
+      }
+    ]
+  }
+}

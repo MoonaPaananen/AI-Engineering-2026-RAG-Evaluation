@@ -1,0 +1,42 @@
+{
+  "id": "g014",
+  "question": "how Surfer 2 agent work using Holo1.5 and what role does Holo1.5 play for pixel-level things in the system architecture?",
+  "status": 200,
+  "latency_s": 0.816,
+  "attempts": 1,
+  "body": {
+    "query": "how Surfer 2 agent work using Holo1.5 and what role does Holo1.5 play for pixel-level things in the system architecture?",
+    "contexts": [
+      {
+        "text": "In contrast, this work presents an alternative perspective: with proper orchestration and system design, existing state-of-the-art models can achieve human-level performance and exceed prior systems across multiple benchmarks.   Prior approaches require environment-specific adaptations, such as DOM parsers for web navigation, accessibility trees for mobile interfaces, or specialized APIs for desktop applications, limiting generalization across diverse digital environments. This work introduces Surfer 2, a unified, hierarchical agent architecture designed for complex tasks across desktop, web, and mobile environments using purely visual interaction.   Surfer 2 comprises three components: Orchestrator (optional high-level planner), a Navigator (low- level GUI executor), and a Validator (evaluation module). Surfer 2 integrates third-party frontier models and H Company’s Holo1.5 models [7] in a design that separates long-term strategic planning from short- term tactical execution. A key design insight in Surfer 2 is architectural flexibility. It can enable or bypass the Orchestrator to match task complexity. For long-horizon problems, the Orchestrator runs as a high- level planner in the plan-and-act style [8], where it decomposes the user task into verifiable goals, plans ahead, and delegates targeted subtasks to the Navigator. For simple tasks, the Orchestrator is bypassed and the Navigator is invoked directly.",
+        "score": 0.527792791538688,
+        "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+        "page": 3
+      },
+      {
+        "text": "This ablation underscores that the spatial grounding from Holo1.5 is crucial for end-to-end reliability.   Implications. Surfer 2 effectively manages complex multi-app, multi-step workflows. The remaining chal- lenges lie in (i) real-time perception, (ii) maintaining memory over long sequences, and (iii) stronger GUI semantics—particularly learning app-specific visual conventions and icon mappings.   6 Key Insights and Path Forward   Our empirical evaluation reveals critical factors for agent success. Prompt engineering proves surprisingly impactful, with minor wording changes yielding 5–10% accuracy swings, underscoring the sensitivity of LLM reasoning to input formatting. Model variance remains substantial even at temperature 0 for the judge, necessitating multi-sampling strategies to achieve robust performance. Persistent context across subtasks reduces navigation steps required by 30–40%, proving essential for multi-goal tasks that build on prior subtasks. Multi-stage validation intercepts 15–20% of errors before propagation, while Orchestrator’s hierarchical decomposition provides natural retry boundaries and improved interpretability.   Despite achieving human-level performance on complex tasks, several bottlenecks constrain practical deployment. Stochastic model outputs require expensive multi-sampling for reliability, with Orchestrator costs reaching $1–5 per complex task when using frontier reasoning models. Even state-of-the-art localiz- ers fail on 5–8% of UI elements due to dynamic content and ambiguous descriptions.",
+        "score": 0.5121435089629913,
+        "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+        "page": 12
+      },
+      {
+        "text": "Instead, our findings highlight that coordination and self-correction at the system level can substitute for learning at the model level. We show that even in-context learning, without any gradient updates, can achieve remarkable performance, similar to previous findings [55, 56].   3 Agent Architecture   We outline the components required to build Surfer 2 as shown in Figure 2.   3.1 Design Philosophy   The design of our architecture follows five core principles. First, we adopt a separation of concerns: high-level planning, managed by the Orchestrator, is decoupled from low-level execution handled by the Navigator, allowing each component to specialize and improve independently. Second, we employ an auto- matic hierarchical context mechanism, giving each component access to relevant global information such as the overarching goal, current plan, completed work, and immediate subtask while maintaining scope- specific focus. Third, we ensure a shared environment state, in which elements like browser sessions or open applications persist across subtasks and components, enabling incremental progress in dynamic en- vironments. Fourth, we emphasize explicit validation through multi-stage verification processes to limit error propagation and promote self-correction. Finally, we employ chain-of-thought reasoning with all modules except the Localizer, reasoning explicitly in natural language for better long-horizon performance.   3.2 Orchestrator   Main roles. The Orchestrator shoulders three key roles simultaneously.",
+        "score": 0.5019275210673264,
+        "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+        "page": 5
+      },
+      {
+        "text": "Within the same agentic framework, Holo1.5 72B Localizer achieved the highest performance, reaching 60.1% compared to 58.4% for Holo1.5 7B and 56.9% for UI-TARS 7B [27]. This confirms the importance of accurate spatial grounding for GUI reasoning: Holo1.5 generalizes more effectively to diverse Computer Use interfaces, enabling precise GUI interaction.   5.4 AndroidWorld   Surfer 2 achieves an accuracy of 87.1% across the 116 tasks, surpassing all previous approaches relying solely on visual interaction [60, 45]. Figure 6 shows the agent’s success rate across difficulty levels as defined in the original AndroidWorld paper. It achieves a near-perfect performance on Easy tasks (98.4%), maintains strong results on Medium tasks (86.1%), and shows a notable drop on Hard tasks (52.6%). This trend   10Figure 5: Surfer 2 performance per task category on the OSWorld benchmark.   Easy Medium Hard   Difficulty   0   20   40   60   80   100   Su cc   es s   ra te   (% )   98.4%   86.1%   52.6%   Figure 6: Surfer 2 accuracy per difficulty category on AndroidWorld.",
+        "score": 0.5008096671946638,
+        "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+        "page": 10
+      },
+      {
+        "text": "% 66.7%   50.0% 50.0%   37.5%   Figure 7: Surfer 2 accuracy by task category on AndroidWorld.   Localizer ablation. Substituting Holo1.5 with UI-TARS reduces pass@1 success from 87.1% to 81.9% (−5.2%) on AndroidWorld, indicating the localizer as performance bottleneck. A drop in accuracy in lo- calization of interactions with small targets and iconographic widgets cascades into incorrect actions. This ablation underscores that the spatial grounding from Holo1.5 is crucial for end-to-end reliability.   Implications. Surfer 2 effectively manages complex multi-app, multi-step workflows. The remaining chal- lenges lie in (i) real-time perception, (ii) maintaining memory over long sequences, and (iii) stronger GUI semantics—particularly learning app-specific visual conventions and icon mappings.   6 Key Insights and Path Forward   Our empirical evaluation reveals critical factors for agent success. Prompt engineering proves surprisingly impactful, with minor wording changes yielding 5–10% accuracy swings, underscoring the sensitivity of LLM reasoning to input formatting. Model variance remains substantial even at temperature 0 for the judge, necessitating multi-sampling strategies to achieve robust performance.",
+        "score": 0.4983646293696572,
+        "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+        "page": 12
+      }
+    ]
+  }
+}

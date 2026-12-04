@@ -1,0 +1,67 @@
+{
+  "id": "g017",
+  "question": "What is the task type for SWE-bench Verifed and what kind of peer-reviewed study supports the central claim about agent reliability regarding SWE-bench?",
+  "status": 200,
+  "latency_s": 1.514,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-54f5dda7-20ae-48af-97b7-8a95924d44b2",
+    "object": "chat.completion",
+    "created": 1796371044,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The task type for SWE-bench Verified is repository-level issue resolution, which involves generating a patch to address the underlying bug described in the input issue. The central claim about agent reliability regarding SWE-bench is supported by a peer-reviewed study titled \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\" by Jimenez et al. (2023). This study provides the dataset and methodology for evaluating the ability of language models to resolve real-world software engineering problems."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1795,
+      "completion_tokens": 103,
+      "total_tokens": 1898
+    },
+    "contexts": [
+      {
+        "text": "55.4%)   SWE-bench Veri- fied   Grok 4 SWE-agent ? xAI scaffold T, C, O +14?16pp   (58.6% ? 72?75%) TerminalBench 2.0 Fixed model Prompt + middleware + verif. C, S, V +13.7pp   (52.8% ? 66.5%) TerminalBench-2 Fixed model Automated harness opt. All 76.4% TerminalBench 2 GPT-5.4 (high) AHE harness evolution C, T, S, O +7.3pp   (69.7% ? 77.0%) Coding benchmarks Fixed model Context format + tool defs T, C ?10× Agent tasks (Vercel) Fixed model 15 tools ? 2 tools T 80%?100% SWE-bench Pro Various +WarpGrep search subagent T +2.1?2.2pp   Layers: E = Execution, T = Tool, C = Context, S = Scheduling, O = Observability, V = Verification. Sources: SWE-bench Pro data from Morph [25]. SWE-bench Verified scaffold reports from Vals AI and Anthropic [37, 32]. Terminal-Bench harness results from Trivedy, Meta-Harness, and AHE [36, 15, 17].",
+        "score": 0.5785771805711063,
+        "source": "145 - Stop Comparing LLM Agents Without Disclosing the Harness.pdf",
+        "page": 6
+      },
+      {
+        "text": "r a c y (   % )   Figure A32: Accuracy vs. model release date.   57Holistic Agent Leaderboard   A10.8 SWE-BENCH VERIFIED MINI   Benchmark. SWE-bench Verified (Mini) is a random subset of 50 tasks of the original SWE- bench Verified. It is a light-weight version of the original SWE-bench Verified and is thus cheaper to evaluate. The dataset is available on HuggingFace. All tasks are sourced from actual GitHub issues, representing real software engineering problems. Paper: SWE-bench: Can Language Models Resolve Real-World GitHub Issues?(Jimenez et al. (2023)).   Agents. We ran 27 evaluations using 14 different language models and 2 agent scaffolds (SWE- Agent and HAL Generalist Agent).   Table A19: SWE-bench Verified Mini Leaderboard   Scaffold Model Accuracy Cost (USD) Pareto Optimal   SWE-Agent o4-mini Low (April 2025) 54.0% $259.20 Yes SWE-Agent Claude-3.7 Sonnet High (February 2025) 54.0% $388.88 SWE-Agent Claude Opus 4.1 High (August 2025) 54.0% $1599.90 SWE-Agent Claude Opus 4.1 (August 2025) 54.0% $1789.67",
+        "score": 0.5646583359571192,
+        "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+        "page": 57
+      },
+      {
+        "text": "To benchmark agentic coding tasks, we evaluate on SWE-Bench-Verified (Jimenez et al., 2024), a repository-level issue resolution benchmark. The dataset consists of 500 high-quality test instances that have been manually verified. Each instance requires generating a patch to address the underlying bug described in the input issue. The objective is to modify the relevant portions of the codebase such that all provided test scripts execute successfully.   Metrics. We report the issue resolution rate on SWE-Bench-Verified as the primary evaluation metric. The resolution rate measures the percentage of issues successfully fixed across all data points, where an issue is deemed resolved if the submitted patch passes all test scripts. To evaluate the patch application rate, we attempt to apply the generated patches to the repository using the standard patch program, counting only successful applications. Our implementation follows the official evaluation scripts.7 For efficiency, we additionally report the average number of steps performed by the agent per instance, following web-browsing tasks.   Implementation. We implement ReasoningBank for SWE-Bench following the setting of mini- SWE-Agent (Yang et al., 2024), which enforces the Bash-Only environment with no tools and no special scaffold structure. It assumes a simple ReAct agent loop (Yao et al., 2023). Similar to previous experiments, we compare ReasoningBank against (i) No memory and (ii) Synapse. 8   C.",
+        "score": 0.5641394260862285,
+        "source": "056 - ReasoningBank Scaling Agent Self-Evolving with Reasoning Memory.pdf",
+        "page": 26
+      },
+      {
+        "text": "(38.80%) Agentless Claude 3.5 Sonnet (20241022) 254 (50.80%)   Similar to SWE-bench Lite-? and inspired by similar concerns in Section 6.1, OpenAI has produced a newly filtered dataset of SWE-bench Verified [Chowdhury et al. 2024] validated by human developers to ensure each issue has sufficient amounts of information to be solved. Table 6 shows   Proc. ACM Softw. Eng., Vol. 2, No. FSE, Article FSE037. Publication date: July 2025.FSE037:20 Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang   the performance of Agentless comparedwith prior agent-based approaches on SWE-benchVerified. We directly select the top performing techniques on the official SWE-bench leaderboard [Jimenez et al. 2024b] as of October 2024. Similar to the results on SWE-bench Lite, Agentless maintains its strong performance and is able to solve 194 out of 500 problems (38.80%). Moreover, we note that Agentless performs the best among all techniques that use GPT-4o. Additionally, Agentless achieves more than 50% solve rate on SWE-bench Verified when using the new Claude 3.5 Sonnet model.   7 Threats to Validity   Internal.",
+        "score": 0.5575575829397352,
+        "source": "045 - Agentless.pdf",
+        "page": 19
+      },
+      {
+        "text": "Many agent benchmarks focus on software engineering tasks including SWE-Bench (Jimenez et al., 2024), SWE-Bench Multimodal (Yang et al., 2025b), SWE-Lancer (Miserendino et al., 2025), HumanEval (Chen et al., 2021), and DevEval (Li et al., 2025a). Others measure tool-use, including τ -Bench (Yao et al., 2025) and the Berkeley Function Calling Leader- board (Patil et al., 2025). Computer use is another popular area of benchmark research including WebArena (Zhou et al., 2024), Visual Web Arena (Koh et al., 2024), AppWorld (Trivedi et al., 2024), and OS World (Xie et al., 2024). A fourth category is benchmarks for scientific discovery, including ReplicationBench (Ye et al., 2025), MLGym-Bench (Nathani et al., 2025), and Auto-Bench (Chen et al., 2025). Terminal-Bench is distinct in is its emphasis on diverse, long-horizon tasks collected from experts. This ensures that the tasks are hard enough for frontier models, realistic, and econom- ically valuable.",
+        "score": 0.5568279648102001,
+        "source": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+        "page": 11
+      }
+    ],
+    "sources": [
+      "145 - Stop Comparing LLM Agents Without Disclosing the Harness.pdf",
+      "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+      "056 - ReasoningBank Scaling Agent Self-Evolving with Reasoning Memory.pdf",
+      "045 - Agentless.pdf",
+      "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf"
+    ]
+  }
+}

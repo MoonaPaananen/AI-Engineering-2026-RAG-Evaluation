@@ -1,0 +1,42 @@
+{
+  "id": "g032",
+  "question": "What is the purpose of the SCAN benchmark and which other datasets are included in the cross-category generalization evaluation for CSQA?",
+  "status": 200,
+  "latency_s": 0.721,
+  "attempts": 1,
+  "body": {
+    "query": "What is the purpose of the SCAN benchmark and which other datasets are included in the cross-category generalization evaluation for CSQA?",
+    "contexts": [
+      {
+        "text": "(e) Cross-category generalization: MATH   Train Test Acc Time API MATH MATH 59% 22.6 1.02¢   DROP,CHAMP,P3,SCAN,Webshop,CSQA MATH 53% 29.1 1.34¢ / MATH 32% 33.2 2.18¢   (f) Cross-category generalization: CHAMP   Train Test Acc Time API CHAMP CHAMP 58% 16.1 0.84¢   DROP,MATH,P3,SCAN,Webshop,CSQA CHAMP 50% 19.6 1.35¢ / CHAMP 27% 28.4 2.46¢   (g) Cross-category generalization: P3   Train Test Acc Time API P3 P3 41% 23.5 1.58¢   DROP,CHAMP,MATH,SCAN,Webshop,CSQA P3 33% 29.3 1.73¢ / P3 15% 35.1 2.38¢   Table 4: Evaluation of Generalizability   number of subtasks exceeds eight, the reduction in reasoning time surpasses even 30%.",
+        "score": 0.4841582974377254,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 10
+      },
+      {
+        "text": "DROP. For DROP tasks, we adapt our approach to accommodate the format of questions based on given texts. The prompt for each step incorporates relevant background information provided in the dataset while maintaining the core implementation structure used in other benchmarks.   P3. The Programming Puzzle tasks present a unique challenge, requiring the LLM to generate inputs that yield a ’True’ output for a given function. In addition to the puzzle description, we provide the LLM with the expected data type of the final input. The evalua- tion process for P3 differs from other benchmarks: we execute the program using the LLM-generated input and assess the correctness based on the program’s output.   SCAN. For SCAN tasks focused on translating natural language instructions into action sequences, the steps until evaluation stay the same. The final phase involves converting the model’s natural language outputs into standardized action sequences using few-shot examples. The evaluation is conducted by directly comparing these sequences with the true answers, ensuring the outputs accurately match the expected actions.   COMMONSENSEQA. For CSQA tasks, presented as multiple- choice questions based on common sense, our implementation has an identical structure as other tasks, while both the problem and its options are presented to the LLM for the following task decomposition and reasoning. The Final Evaluation consists of the LLM choosing the most plausible answer from the provided options. This selected answer is cleaned and will directly compare with the correct choice.   WebShop.",
+        "score": 0.4734718361964883,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 12
+      },
+      {
+        "text": "1.28¢ / MATH 32% 33.2 2.18¢   (b) Intra-category generalization: CHAMP   Train Test Acc Time API CHAMP CHAMP 58% 16.1 0.84¢   MATH, DROP CHANP 56.5% 20.2 1.32¢ / CHANP 27% 28.4 2.46¢   (c) Intra-category generalization: DROP   Train Test Acc Time API DROP DROP 85% 4.9 0.32¢   MATH, CHAMP DROP 81.0% 6.4 0.43¢ / DROP 72.0% 7.2 0.49¢   (d) Cross-category generalization: CSQA   Train Test Acc Time API CSQA CSQA 82% 9.9 0.49¢   DROP,CHAMP,MATH.P3,SCAN,Webshop CSQA 76% 12.5 0.58¢ / CSQA 70% 15.2 0.84¢   (e) Cross-category generalization: MATH   Train Test Acc Time API MATH MATH 59% 22.6 1.02¢   DROP,CHAMP,P3,SCAN,Webshop,CSQA MATH 53% 29.1 1.34¢ /",
+        "score": 0.46779820866570737,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 10
+      },
+      {
+        "text": "baselines on 7 benchmarks. CTime and CAPI are averaged expense for each task, where time consumption is measured in seconds, and API cost is measured in US dollar cents (¢). N/A appears in experiments where reasoning is conducted solely using LlaMA without invoking the OpenAI’s API key. In each benchmark, the highest reasoning accuracy is highlighted in bold. The results of the baseline with the highest Acc are underlined which will be used to compute the \"Improvement\" in the last row.   randomly extract 200 questions from each benchmark to constitute our test set. The benchmarks are categorized into four groups:   • Logical Reasoning. We select P3 [30] and SCAN [20] for evaluation. These benchmarks place a stronger emphasis on logic, involving challenges such as traversal, backward reasoning, and anomaly detection, which require a higher level of logical coherence and rigor.   • Math Problems Solving. This category of benchmarks pri- marily addresses mathematical problems, involving compu- tation, mathematical knowledge, and problem-solving tech- niques. It is widely regarded as a crucial test of LLMs’ reason- ing abilities. We select three benchmarks for this category: MATH [14], CHAMP [25], and DROP [9].   • Commonsense Reasoning. CSQA [36] is a widely used commonsense reasoning dataset that places less emphasis on reasoning capabilities but requires a broader knowledge base.",
+        "score": 0.45773708959024806,
+        "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+        "page": 6
+      },
+      {
+        "text": "Given a complex scientific question like “How is diversity typically evaluated in recommendation systems?” the task is to identify relevant prior work and compose a long-form answer report that appropriately cites sources. ScholarQA-CS2 is a new benchmark that builds upon the recent ScholarQA-CS (Asai et al., 2024) by incorporating real scientific queries and introducing four facets for coverage and precision evaluation of both answers and their attributions, using LLM- as-judge. The average of these four facet scores is the final evaluation metric. For more detail, see appendix E.3.   ArxivDIGESTables-Clean The ArxivDIGESTables-Clean benchmark tests an agent’s ability to create a literature review table—one whose rows are publications and whose columns consist of aspects used to compare and contrast a set of papers. Given a set of related papers and a caption describing the table’s intent (e.g., “Overview of LLM pretraining benchmarks”), the task is to automatically output a complete literature review table. We release a new benchmark that builds on ArxivDIGESTables, the first high-quality dataset for literature review table generation created by Newman et al. (2024) by extracting review tables from ArXiv papers. Our evaluation includes two key improvements: (i) we curate a small clean subset of instances from the original test set, and (ii) we introduce an end-to-end evaluation methodology for the task.",
+        "score": 0.45376571742311345,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 32
+      }
+    ]
+  }
+}

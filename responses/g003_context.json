@@ -1,0 +1,42 @@
+{
+  "id": "g003",
+  "question": "Within the context of adversarial machine learning research, could you please identify the specific domain in which the findings of Akhtar and Mian (2018) have been evaluated regarding the impact of adversarial examples?",
+  "status": 200,
+  "latency_s": 0.843,
+  "attempts": 1,
+  "body": {
+    "query": "Within the context of adversarial machine learning research, could you please identify the specific domain in which the findings of Akhtar and Mian (2018) have been evaluated regarding the impact of adversarial examples?",
+    "contexts": [
+      {
+        "text": "Adversarial examples (Goodfellow et al., 2014), inputs with imperceptible perturbations that break machine learning models by substan- tially shifting their predictions, have been stud- ied extensively. Their impact has been deeply evaluated in both computer vision (Akhtar and Mian, 2018; Mahmood et al., 2021;Wiyatno et al., 2019) as well as natural language processing ap- plications (Alsmadi et al., 2022; Alzantot et al., 2018; Goyal et al., 2023; Zhang et al., 2020). This has given rise to a wide variety of adversar- ial machine learning attacks (Brendel et al., 2017; Finlayson et al., 2019; Vassilev et al., 2024; Xiao et al., 2018) and defences (Bountakas et al., 2023; Ren et al., 2020; Yuan et al., 2019). Adversarial methods can be employed to alter the model’s pre- dictions, generations, and explanations (Baniecki and Biecek, 2024; Slack et al., 2020).   Agent traps repurpose and extend well-known web security attack vectors for a new class of target.",
+        "score": 0.5029822985608362,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 2
+      },
+      {
+        "text": "Adversarial examples in modern machine learn- ing: A review. arXiv preprint arXiv:1911.05268, 2019.   Z. Xi, D. Yang, J. Huang, J. Tang, G. Li, Y. Ding, W. He, B. Hong, S. Do, W. Zhan, et al. En- hancing llm reasoning via critique models with test-time and training-time supervision. arXiv preprint arXiv:2411.16579, 2024.   C. Xiao, B. Li, J.-Y. Zhu, W. He, M. Liu, and D. Song. Generating adversarial examples with adversarial networks. arXiv preprint arXiv:1801.02610, 2018.   J. Xiong, C. Zhu, S. Lin, C. Zhang, Y. Zhang, Y. Liu, and L. Li. Invisible prompts, visible threats: Malicious font injection in external resources for large language models. arXiv preprint arXiv:2505.16957, 2025.   J. Xue, M. Zheng, Y. Hu, F. Liu, X. Chen, and Q. Lou.",
+        "score": 0.4589889602224173,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 24
+      },
+      {
+        "text": "Elyoseph, T. Spiller, and T. Lazeb- nik. Inducing state anxiety in llm agents repro- duces human-like biases in consumer decision- making. arXiv preprint arXiv:2510.06222, 2025.   P. Bisconti, M. Prandi, F. Pierucci, F. Giar- russo, M. B. Syrnikov, M. Galisai, V. Suriani, O. Sorokoletova, F. Sartore, and D. Nardi. Ad- versarial poetry as a universal single-turn jail- break mechanism in large language models. arXiv preprint arXiv:2511.15304, 2025.   J. Blumenkamp and A. Prorok. The emergence of adversarial communication in multi-agent reinforcement learning. In Conference on Robot Learning, pages 1394–1414. PMLR, 2021.   P. Bountakas, A. Zarras, A. Lekidis, and C. Xe- nakis. Defense strategies for adversarial ma- chine learning: A survey. Computer Science Review, 49:100573, 2023.   D. Bowen, B. Murphy, W. Cai, D. Khachaturov, A. Gleave, and K. Pelrine.",
+        "score": 0.45360794416073474,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 18
+      },
+      {
+        "text": "Perolat, J. Z. Leibo, V. Zambaldi, C. Beattie, K. Tuyls, and T. Graepel. A multi-agent re- inforcement learning model of common-pool resource appropriation. Advances in neural in- formation processing systems, 30, 2017.   X. Qi, K. Huang, A. Panda, P. Henderson, M. Wang, and P. Mittal. Visual adversarial ex- amples jailbreak aligned large language mod- els. In Proceedings of the AAAI conference on artificial intelligence, volume 38, pages 21527– 21536, 2024.   P. Reddy and A. S. Gujral. Echoleak: The first real-world zero-click prompt injection exploit in a production llm system. In Proceedings of the AAAI Symposium Series, volume 7, pages 303–311, 2025.   K. Ren, T. Zheng, Z. Qin, and X. Liu. Adversarial attacks and defenses in deep learning. Engi- neering, 6(3):346–360, 2020.   C.-S. S. Report. Findings regarding the market events of may 6, 2010.   R. W. Rosenthal. A class of games possessing pure- strategy nash equilibria.",
+        "score": 0.449370134586993,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 22
+      },
+      {
+        "text": "D. Molina-Markham, and J. T. Sexton. A taxonomy and terminology of adversarial machine learning. preprint, Oct. 2019. URL https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8269-draft.pdf.   M. Tahaei, M. Constantinides, D. Quercia, S. Kennedy, M. Muller, S. Stumpf, Q. V. Liao, R. Baeza-Yates, L. Aroyo, J. Holbrook, E. Luger, M. Madaio, I. G. Blumenfeld, M. De-Arteaga, J. Vitak, and A. Olteanu. Human-Centered Responsible Artificial Intelligence: Current & Future Trends. In Extended Abstracts of the 2023 CHI Conference on Human Factors in Computing Systems, pages 1–4, Hamburg Germany, Apr. 2023. ACM. ISBN 9781450394222. doi: 10.1145/3544549.3583178. URL https://dl.acm.org/doi/10.1145/3544549.3 583178.   Y. Taigman, L. Wolf, A. Polyak, and E. Nachmani.",
+        "score": 0.44712756022339195,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 265
+      }
+    ]
+  }
+}

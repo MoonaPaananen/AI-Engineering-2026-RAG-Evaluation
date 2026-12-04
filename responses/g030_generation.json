@@ -1,0 +1,67 @@
+{
+  "id": "g030",
+  "question": "What role Gu et al. play in labeling outcomes for memory extraction and how is the Spider semantic parsing task, mentioned in Yu et al., used to show task contamination evidence?",
+  "status": 200,
+  "latency_s": 1.542,
+  "attempts": 1,
+  "body": {
+    "id": "chatcmpl-2f39153f-30a8-40da-adea-a609c5957ccd",
+    "object": "chat.completion",
+    "created": 1796371072,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context does not provide information on the role Gu et al. play in labeling outcomes for memory extraction. However, it does mention that a membership inference attack was conducted for the Spider semantic parsing task (Yu et al. 2019) to show evidence of task contamination. The strong correlation (R=.88) between the number of extracted examples and the accuracy of the model on the final task (Fig. 6) indicates that the performance increase in zero-shot performance on this task is due to task contamination."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1589,
+      "completion_tokens": 108,
+      "total_tokens": 1697
+    },
+    "contexts": [
+      {
+        "text": "Importantly, we find that for classification tasks with no possibility of task contamination, models rarely demonstrate statistically sig- nificant improvements over simple majority baselines across a range of tasks, in both zero and few-shot settings (Fig. 2).   As a case study, we also attempt to conduct a membership inference attack for a semantic parsing task (Spider, Yu et al. 2019) for all models in our analysis. We find a strong cor- relation (R=.88) between the number of extracted examples and the accuracy of the model on the final task (Fig. 6). This is strong evidence that the performance increase in zero-shot performance on this task is due to task contamination.   Additionally, we look closely at the GPT-3 series mod- els. We find that training examples can be extracted from the GPT-3 models, and that the number of extractable train- ing examples increased from each version from davinci to GPT-3.5-turbo, and closely tracks the increase in zero-shot performance of the GPT-3 models on that task (Fig. 2). This is strong evidence that the increase in perfor- mance on these tasks across GPT-3 models from davinci to GPT-3.5-turbo is due to task contamination.   2 Overview We employ four methods of measuring task contamination. 1.",
+        "score": 0.5353664722519272,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 2
+      },
+      {
+        "text": "This is strong evidence that the increase in perfor- mance on these tasks across GPT-3 models from davinci to GPT-3.5-turbo is due to task contamination.   2 Overview We employ four methods of measuring task contamination. 1. Training data inspection: Search through the training   data to find task training examples. 2. Task example extraction: Extract task examples from   an existing model. Extraction is only possible with instruction-tuned models. This analysis can also be done for training data or testing data extraction (Sainz et al. 2023b). Note: For the purposes of detecting task con- tamination, the extracted task examples need not exactly match existing training data examples. Any examples   demonstrating the task indicate possible contamination for zero and few-shot learning.   3. Membership inference: This method only applies to generation tasks. Check if the model generated content for an input instance is exactly the same as the original dataset (Hu et al. 2022a). If there is an exact match, we can infer it is a member of the LLM?s training data. This differs from task example extraction because generated output is checked for an exact match. Exact matches for an open-ended generation task strongly indicate the model has seen those examples during training. The model is not just good, it is psychic: it has knowledge of the exact phrasing used in the data.",
+        "score": 0.5294897737232792,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 2
+      },
+      {
+        "text": "Prior work (Sainz et al. 2023b) has tested if there exists testing data contamination by prompting an LLM to generate examples for a task. If the LLM can generate examples that exactly match examples in the test data, it is evidence that the test set of the task has been seen during training by the LLM. Inspired by their method, we adopt a similar approach to test for task contamination. Instead of attempting to generate test data, we prompt the model to generate training examples, since for zero- or few- shot evaluation, the model should not be trained on any task examples. If an LLM can generate training examples based on the prompt, this is evidence of task contamination. Note we do not require an exact match of the generated examples with the training data for the task, since any examples for the task seen during training indicate possible task contamina- tion. Our prompts for task example extraction are given in Appendix H.   Table 4 shows the task example extraction results on all tasks across all models. For all pre-collection datasets, GPT-3 series models starting from davinci-001 can gen- erate task specific training examples. There are some post- collection datasets that have evidence of contamination for the GPT-3 series. These datasets may have been contami- nated if the authors of these datasets experimented with the GPT-3 series before releasing the dataset.",
+        "score": 0.5096696859227199,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 6
+      },
+      {
+        "text": "Note models without in- struction tuning cannot follow the instructions directing them to generate task examples, so this analysis is not conclusive for these models.   Comparison to Training Data Inspection   Comparing Tables 3 and 4, we find that training data inspec- tion (TDI) and task example extraction (TEE) both suffer from low recall. TDI has demonstrated task contamination in Alpaca for SST-2 and NewsMet datasets, but TEE failed to catch this contamination. Similarly, TEE has demonstrated task contamination for Vicuna for NewsMTSC, but TDI has failed to catch it. Both suffer from low recall, and highlight the difficulties of employing these methods for detecting task contamination.   7 LLM Performance on Tasks With No Contamination   We find that for tasks without demonstrated possibility of task contamination, LLMs rarely show statistically signifi- cant improvements over majority baselines. In Table 4, for the 51 model/dataset combinations that are post-collection and have no extracted task examples, only 1 out of 51, or 2%, demonstrate a statistically significant improvements over the majority baseline for either zero or few-shot settings. This combination is davinci-001 on MTSC-RW, which shows a statistically significant improvement over the ma- jority baseline (Tables 8 and 9 in the Appendix) but does not generate task examples with our prompt.",
+        "score": 0.4968318603683835,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 7
+      },
+      {
+        "text": "Due to their inherent trade-offs, we employ all four meth- ods for detecting task contamination. With all four methods, we find strong evidence of task contamination for some com- binations of models and datasets. We begin with a chrono- logical analysis for all models and datasets we tested, since it has the highest potential for catching possible contamina- tion (�. We then look for further evidence of task contam- ination using training data inspection (� and task example extraction (�. Next we look at the performance of LLMs on tasks without contamination (�, and conclude with ad- ditional analysis using a membership inference attack (�.   3 Models and Datasets Models We experimented with 12 models. Table 1 lists these models, along with the collection dates of the training data and release dates for each model.3 The 12 models we use can be further categorized into two broad groups: (1) five proprietary GPT-3 series models (\"closed\") and (2) seven open models with free access to their weights (\"open\").",
+        "score": 0.49562193947717803,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+      "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+      "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+      "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+      "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf"
+    ]
+  }
+}
